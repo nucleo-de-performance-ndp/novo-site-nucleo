@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta name="robots" content="noindex, nofollow, noarchive"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="pt-BR"><head><meta name="robots" content="noindex, nofollow, noarchive"><meta charset=utf8><script async src="/js/medicao.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Caixa de pergunta em uma linha, na coluna do texto: barra de chat com borda Chiclete chapada; cursor é o Ponto Luna. */
 .ask-wrap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:600px}
 .ask-lab{display:flex;align-items:center;gap:12px;font:500 15px "Outfit",system-ui,sans-serif;color:#B9CCE0}
@@ -584,6 +584,7 @@ select.inp{appearance:none;-webkit-appearance:none;text-align:left;text-overflow
     lead={nome:nome,email:em,dom:m[1],fat:+fat.value,tel:tel.value};
     lead.qualificado=lead.fat>CONFIG.classeX;
     atual(); lead.pergunta=pergunta;
+    try{(window.dataLayer=window.dataLayer||[]).push({event:"lead_auditoria_geo",faixa_faturamento:FAIXAS[lead.fat],qualificado:lead.qualificado,tem_pergunta:!!pergunta});}catch(err){}
     if(lead.qualificado){$("dom").value=lead.dom; if(pergunta&&!$("ctx").value.trim())$("ctx").value="Pergunta que o cliente faz à IA: "+pergunta; show("v-site"); prog(2); $("dom").focus();}
     else{
       var pn=esc(nome.split(" ")[0]); show("v-out"); prog(3);
@@ -615,7 +616,8 @@ select.inp{appearance:none;-webkit-appearance:none;text-align:left;text-overflow
     var fim=false; if(pedido) pedido.then(function(){fim=true;},function(){fim=true;});
     for(var i=0;i<rows.length;i++){rows[i].className="run"; if(i===rows.length-1&&pedido)break; var t=PRODUCAO?ETAPAS[i][1]*1000:520; for(var k=0;k<t&&!fim;k+=250) await wait(250); rows[i].className="done";}
     try{ if(pedido) destino=await pedido; rows[rows.length-1].className="done"; }
-    catch(e){ show("v-ready"); $("r-title").textContent="Não conseguimos gerar agora"; $("r-sub").textContent="Um especialista vai rodar a auditoria de "+lead.site+" e enviar para "+lead.email+"."; $("r-go").hidden=true; return; }
+    catch(e){ try{(window.dataLayer=window.dataLayer||[]).push({event:"auditoria_falhou"});}catch(err){} show("v-ready"); $("r-title").textContent="Não conseguimos gerar agora"; $("r-sub").textContent="Um especialista vai rodar a auditoria de "+lead.site+" e enviar para "+lead.email+"."; $("r-go").hidden=true; return; }
+    try{(window.dataLayer=window.dataLayer||[]).push({event:"auditoria_gerada"});}catch(err){}
     show("v-ready");
     $("r-sub").textContent=PRODUCAO?"Feita para "+lead.site+" no auditor da Núcleo.":"Protótipo: o botão abre uma auditoria de exemplo do auditor. Em produção, abre a de "+lead.site+".";
     $("r-go").href=destino;
