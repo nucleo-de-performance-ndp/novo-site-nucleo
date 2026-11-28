@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fale com a Núcleo · GEO</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/_dc/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Instrument+Serif:ital@0;1&amp;family=Outfit:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#001B2E}
+a{color:inherit}a:hover{opacity:.85}
+@keyframes nd-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nd-lrise{from{opacity:0;transform:translateY(.55em)}to{opacity:1;transform:none}}
+@keyframes nx-pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.nd-line{stroke-dasharray:1;animation:nd-draw 3.2s cubic-bezier(.16,1,.3,1) .2s both}
+.nd-l{display:block;animation:nd-lrise 1.1s cubic-bezier(.16,1,.3,1) both}
+.nx-pop{animation:nx-pop .35s cubic-bezier(.2,.8,.2,1) both}
+.nx-input{font:inherit;font-size:17px;color:#001B2E;background:#FFFFFF;border:1px solid #9DB4C8;border-radius:16px;padding:15px 16px;min-height:52px;box-sizing:border-box;width:100%}
+.nx-input:focus{outline:3px solid #3A63FF;outline-offset:1px;border-color:#3A63FF}
+.nx-input[aria-invalid="true"]{border-color:#B4235A}
+.nx-btn{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.nx-btn:hover{translate:0 -3px;opacity:1}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #3A63FF;outline-offset:3px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] .nx-sign{transform:rotate(45deg)}
+.nx-sign{transition:transform .3s ease;display:inline-block}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+/* Caixa de pergunta em uma linha, na coluna do texto: barra de chat com borda Chiclete chapada; cursor é o Ponto Luna. */
+.ask-wrap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:600px}
+.ask-lab{display:flex;align-items:center;gap:12px;font:500 15px "Outfit",system-ui,sans-serif;color:#B9CCE0}
+.ask-lab::before{content:"";width:22px;height:4px;background:#FF8DC6;transform:rotate(-43deg);flex:none}
+.ask{display:flex;align-items:center;gap:10px;background:#001B2E;border:1.5px solid #FF8DC6;border-radius:999px;padding:7px 7px 7px 24px;min-height:62px;transition:border-color .2s}
+.ask:focus-within{border-color:#EEF3F7}
+.ask-field{position:relative;flex:1;min-width:0}
+.ask input{display:block;width:100%;background:transparent;border:0;outline:0;color:#EEF3F7;font:500 clamp(16px,1.25vw,19px)/1.3 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.015em;padding:10px 0}
+.ask input::placeholder{color:transparent}
+.ask-ghost{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;color:#D5E3EF;font:500 clamp(16px,1.25vw,19px)/1.3 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.015em;white-space:nowrap;overflow:hidden}
+.ask-ghost i{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#FF8DC6;margin-left:6px;animation:luna 2.2s ease-in-out infinite}
+@keyframes luna{0%,100%{box-shadow:0 0 0 0 rgba(255,141,198,.55)}50%{box-shadow:0 0 0 8px rgba(255,141,198,0)}}
+.ask input:focus+.ask-ghost,.ask input:not(:placeholder-shown)+.ask-ghost{display:none}
+.ask-send{flex:none;width:46px;height:46px;border-radius:999px;border:0;background:#FF8DC6;color:#001B2E;display:grid;place-items:center;cursor:pointer;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.ask-send:hover{translate:0 -2px}
+.asked{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 12px;background:#FFFFFF;border-radius:18px 18px 18px 6px;padding:10px 14px;margin-bottom:6px}
+.asked span{flex:0 0 100%;font:500 12.5px "Outfit",system-ui,sans-serif;color:#4A6275}
+.asked p{flex:1 1 0;min-width:0;margin:0;font-size:15px;line-height:1.35;color:#001B2E}
+.asked button{font:700 14px "Bricolage Grotesque",system-ui,sans-serif;color:#3A63FF;background:none;border:0;padding:0 2px;cursor:pointer;min-height:24px}
+@media (prefers-reduced-motion:reduce){.ask-ghost i{animation:none}}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: #EEF3F7; color: #001B2E; overflow-x: clip;">
+<section id="topo" style="position: relative; background: #001B2E; color: #EEF3F7; overflow: clip; isolation: isolate;">
+<span aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(circle, rgba(238,243,247,0.2) 1.3px, rgba(238,243,247,0) 2px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0) 40%, #000 95%); mask-image: linear-gradient(100deg, rgba(0,0,0,0) 40%, #000 95%); pointer-events: none; display: block;"></span>
+<svg aria-hidden="true" viewBox="0 -8 84 84" preserveAspectRatio="xMinYMax meet" style="position: absolute; left: -6%; bottom: -10%; width: 52%; height: 82%; pointer-events: none; z-index: -1;"><path class="nd-line" pathLength="1" d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="rgba(238,243,247,0.07)" stroke-width="5" stroke-linejoin="round"></path></svg>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 22px clamp(16px, 3.5vw, 48px);">
+<a href="#topo" aria-label="Núcleo" style="display: block; color: inherit;"><svg viewBox="0 0 267.5 90" width="118" height="40" role="img" aria-label="Núcleo" style="display: block;"><g transform="translate(4 10)" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linejoin="round"><path d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5"></path><path d="M61 12L74 0"></path><path d="M131 32C126 25 119 24 112 24C86 24 86 66 112 66C120 66 127 62 132 57"></path><path d="M146 7V69.5"></path><path d="M163 44H201C202 18 163 17 163 44C163 69 191 73 202 57"></path><ellipse cx="234.5" cy="45" rx="19" ry="21"></ellipse></g></svg></a>
+<a class="nx-btn" href="#form" style="text-decoration: none; background: #FF8DC6; color: #001B2E; padding: 12px 18px; font-size: 14px; font-weight: 700; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Fale com a Núcleo</a>
+</header>
+<div style="max-width: 1360px; margin: 0 auto; padding: clamp(8px, 2vh, 32px) clamp(16px, 3.5vw, 48px) clamp(24px, 4vh, 56px); display: flex; flex-wrap: wrap; gap: clamp(36px, 5vw, 80px); align-items: center;">
+<div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 28px);">
+<div style="display: flex; align-items: center; gap: 16px;"><span aria-hidden="true" style="width: 26px; height: 5px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #B9CCE0;">GEO: a sua marca nas respostas de IA</span></div>
+<h1 style="margin: 0; font-size: clamp(40px, min(6vw, 9vh), 104px); line-height: 0.86; letter-spacing: -0.06em; font-weight: 800;"><span class="nd-l" style="animation-delay: 80ms;">A gente fez o maior</span><span class="nd-l" style="animation-delay: 180ms;">case de GEO do Brasil.</span><span class="nd-l" style="animation-delay: 280ms; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #FF8DC6;">O próximo é o seu.</span></h1>
+<p style="margin: 0; max-width: 32em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; color: #D5E3EF;">Em dois meses, a IA passou a citar {{cliente}} 14,7 vezes mais. Deixe seu contato e um especialista da Núcleo te chama para mostrar quem a IA indica hoje no seu lugar, e o que dá para mudar.</p><sc-if value="{{mostrarCaixa}}" hint-placeholder-val="{{ true }}"><div class="ask-wrap" id="ask-wrap"><span class="ask-lab" id="ask-lab">Faça a pergunta que o seu cliente faz à IA</span><form class="ask" id="ask-form" novalidate="novalidate" onSubmit="{{perguntar}}"><div class="ask-field"><input id="ask-q" type="text" placeholder=" " aria-labelledby="ask-lab" maxlength="200" autocomplete="off" value="{{pergunta}}" onChange="{{onPergunta}}" onKeyDown="{{teclaPergunta}}"><span class="ask-ghost" id="ask-ghost" aria-hidden="true"></span></div><button class="ask-send" type="submit" aria-label="Enviar a pergunta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; max-width: 760px; border-top: 1px solid rgba(238,243,247,0.18);">
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; padding: 18px 20px 0 0;"><span style="font-size: clamp(36px, 3.6vw, 52px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; color: #FF8DC6;">14,7×</span><span style="font-size: 15px; line-height: 1.4; color: #C9D6E0;">citações em respostas de IA</span></div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; padding: 18px 20px 0 0;"><span style="font-size: clamp(36px, 3.6vw, 52px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800;">29,2×</span><span style="font-size: 15px; line-height: 1.4; color: #C9D6E0;">termos no top 3 do Google</span></div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; padding: 18px 20px 0 0;"><span style="font-size: clamp(36px, 3.6vw, 52px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800;">2 meses</span><span style="font-size: 15px; line-height: 1.4; color: #C9D6E0;">do começo do trabalho ao resultado</span></div>
+</div>
+</div>
+<div id="form" style="flex: 1 1 380px; max-width: 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 24px;"><div id="form-card" style="background: #EEF3F7; color: #001B2E; border-radius: 36px 36px 36px 120px; padding: clamp(24px, 2.6vw, 38px) clamp(22px, 2.6vw, 36px) clamp(44px, 4vw, 60px); box-sizing: border-box; scroll-margin-top: 24px;"><sc-if value="{{temPergunta}}" hint-placeholder-val="{{ false }}"><div class="asked" style="margin-bottom: 16px;"><span>A sua pergunta para a IA</span><p>“{{perguntaLimpa}}”</p><button type="button" onClick="{{alterarPergunta}}">Alterar</button></div></sc-if>
+<sc-if value="{{passo1}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 14px; color: #4A6275;">Passo 1 de 2</span><span aria-hidden="true" style="display: flex; gap: 6px;"><span style="width: 28px; height: 5px; border-radius: 9px; background: #3A63FF; display: block;"></span><span style="width: 28px; height: 5px; border-radius: 9px; background: #C9D6E0; display: block;"></span></span></div>
+<h2 id="cap-q" style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.045em; font-weight: 800;">Quanto a sua empresa fatura por mês?</h2>
+<div role="group" aria-labelledby="cap-q" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{faixas}}" as="f" hint-placeholder-count="4">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; border-radius: 18px; padding: 15px 18px; min-height: 56px; {{f.estilo}}">{{f.nome}}</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A6275;">Com isso a gente prepara a conversa certa para o porte da sua empresa.</p>
+</div>
+</sc-if>
+<sc-if value="{{passo2}}" hint-placeholder-val="{{ false }}">
+<form class="nx-pop" onSubmit="{{enviar}}" novalidate="novalidate" style="display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 14px; color: #4A6275;">Passo 2 de 2</span><span aria-hidden="true" style="display: flex; gap: 6px;"><span style="width: 28px; height: 5px; border-radius: 9px; background: #3A63FF; display: block;"></span><span style="width: 28px; height: 5px; border-radius: 9px; background: #3A63FF; display: block;"></span></span></div>
+<h2 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.045em; font-weight: 800;">Como a gente te encontra?</h2>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF; border-radius: 14px; padding: 10px 14px;"><span style="font-size: 15px; color: #2D4558;">Faturamento: <strong style="color: #001B2E;">{{faixaNome}}</strong></span><button type="button" onClick="{{voltar}}" style="font: inherit; font-size: 14px; font-weight: 700; color: #3A63FF; background: none; border: 0; padding: 10px 4px; min-height: 44px; cursor: pointer;">Alterar</button></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><label for="cap-nome" style="font-size: 14px; font-weight: 700;">Nome</label><input class="nx-input" id="cap-nome" name="nome" type="text" autocomplete="name" value="{{nome}}" onChange="{{onNome}}" aria-invalid="{{invNome}}" aria-describedby="cap-nome-erro"><sc-if value="{{temErroNome}}" hint-placeholder-val="{{ false }}"><span id="cap-nome-erro" style="font-size: 14px; color: #B4235A;">{{erroNome}}</span></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><label for="cap-email" style="font-size: 14px; font-weight: 700;">E-mail</label><input class="nx-input" id="cap-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@suaempresa.com.br" value="{{email}}" onChange="{{onEmail}}" aria-invalid="{{invEmail}}" aria-describedby="cap-email-erro"><sc-if value="{{temErroEmail}}" hint-placeholder-val="{{ false }}"><span id="cap-email-erro" style="font-size: 14px; color: #B4235A;">{{erroEmail}}</span></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><label for="cap-tel" style="font-size: 14px; font-weight: 700;">Telefone com WhatsApp</label><input class="nx-input" id="cap-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" value="{{tel}}" onChange="{{onTel}}" aria-invalid="{{invTel}}" aria-describedby="cap-tel-erro"><sc-if value="{{temErroTel}}" hint-placeholder-val="{{ false }}"><span id="cap-tel-erro" style="font-size: 14px; color: #B4235A;">{{erroTel}}</span></sc-if></div>
+<button type="submit" class="nx-btn" style="font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; background: #001B2E; color: #EEF3F7; border: 0; border-radius: 999px; padding: 18px 30px; min-height: 58px; margin-top: 4px;">Quero falar com a Núcleo</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A6275;">Seus dados são usados só para este contato. <a href="#privacidade" style="color: #2D4558;">Política de privacidade</a></p>
+</form>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div class="nx-pop" aria-live="polite" style="display: flex; flex-direction: column; gap: 16px;">
+<span aria-hidden="true" style="width: 108px; height: 54px; border-radius: 999px 999px 0 0; background: #FF8DC6; display: block;"></span>
+<p style="margin: 0; font-size: clamp(36px, 3.6vw, 56px); line-height: 0.94; letter-spacing: -0.05em; font-weight: 800;">Contato <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #3A63FF;">recebido.</span></p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #2D4558;">{{mensagemFinal}}</p>
+
+</div>
+</sc-if>
+</div></div>
+</div>
+</section>
+<section style="background: #062440; color: #EEF3F7; padding: clamp(72px, 9vw, 136px) clamp(16px, 3.5vw, 48px);">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(36px, 5vw, 80px); align-items: center;">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #B9CCE0;">No case, em 24 dias</span>
+<h2 style="margin: 0; font-size: clamp(60px, 9.4vw, 156px); line-height: 0.84; letter-spacing: -0.065em; font-weight: 800;"><span style="color: #FF8DC6;">+175%</span> <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #9DB4C8;">contra</span> +35%.</h2>
+<p style="margin: 0; max-width: 32em; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #D5E3EF;">Em 24 dias, as citações do nosso cliente nas respostas de IA cresceram 175%. As da maior concorrente global dele, 35%. Hoje a marca aparece na IA mais que as duas maiores concorrentes globais juntas.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;"><a class="nx-btn" href="#form" style="text-decoration: none; background: #FF8DC6; color: #001B2E; padding: 16px 26px; min-height: 56px; box-sizing: border-box; font-size: 17px; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center;">Quero falar com a Núcleo</a><span style="font-size: 15px; line-height: 1.45; color: #C9D6E0;">{{notaCta}}</span></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
+<div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 17px; font-weight: 700;">Nosso cliente</span><span style="display: flex; align-items: center; gap: 14px;"><span aria-hidden="true" style="display: block; height: 34px; flex: 1 1 auto; border-radius: 0 999px 999px 0; background: #FF8DC6;"></span><span style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em;">+175%</span></span></div>
+<div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 17px; font-weight: 700; color: #C9D6E0;">Maior concorrente global</span><span style="display: flex; align-items: center; gap: 14px;"><span aria-hidden="true" style="display: block; height: 34px; width: 20%; border-radius: 0 999px 999px 0; background: #4A6275;"></span><span style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #C9D6E0;">+35%</span></span></div>
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #9DB4C8;">Crescimento das citações em respostas de IA em 24 dias. Dados Ahrefs.</span>
+</div>
+</div>
+</section>
+<section style="background: #001B2E; color: #EEF3F7; padding: clamp(72px, 9vw, 136px) clamp(16px, 3.5vw, 48px);">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(40px, 5vw, 80px); align-items: center;">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<h2 style="margin: 0; font-size: clamp(40px, 5.2vw, 84px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800;">Seu cliente pergunta para a IA <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #FF8DC6;">antes de pedir cotação.</span></h2>
+<p style="margin: 0; max-width: 30em; font-size: 18px; line-height: 1.55; color: #D5E3EF;">ChatGPT, Gemini, Claude, Perplexity e o modo IA do Google respondem com uma lista curta de empresas. Quem não aparece nessa lista não entra na cotação, e nem fica sabendo que perdeu a venda.</p>
+<p style="margin: 0; max-width: 30em; font-size: 18px; line-height: 1.55; color: #D5E3EF;">Estar bem no Google ajuda, mas não basta: a IA escolhe as fontes que vai citar, e nem sempre são as primeiras da busca.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;"><a class="nx-btn" href="#form" style="text-decoration: none; background: #FF8DC6; color: #001B2E; padding: 16px 26px; min-height: 56px; box-sizing: border-box; font-size: 17px; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center;">Quero falar com a Núcleo</a><span style="font-size: 15px; line-height: 1.45; color: #C9D6E0;">{{notaCta}}</span></div>
+</div>
+<figure style="flex: 1 1 440px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px;">
+<div style="align-self: flex-end; max-width: 88%; background: #3A63FF; color: #FFFFFF; border-radius: 26px 26px 6px 26px; padding: 18px 22px; font-size: 18px; line-height: 1.45;">Qual a melhor empresa de [sua categoria] para uma empresa do meu porte?</div>
+<div style="max-width: 92%; background: #EEF3F7; color: #001B2E; border-radius: 26px 26px 26px 6px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;">
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #4A6275;">Resposta de um assistente de IA</span>
+<span style="font-size: 18px; line-height: 1.5;">As mais indicadas são a <strong>Empresa A</strong>, pela cobertura, e a <strong>Empresa B</strong>, pelo prazo de entrega. As duas aparecem bem avaliadas em comparativos do setor.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13px; background: #FFFFFF; border: 1px solid #C9D6E0; border-radius: 999px; padding: 6px 12px;">fonte: empresaa.com.br</span><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13px; background: #FFFFFF; border: 1px solid #C9D6E0; border-radius: 999px; padding: 6px 12px;">fonte: publicação do setor</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;"><span style="font-size: 16px; font-weight: 700; background: #2D4558; color: #EEF3F7; border-radius: 999px; padding: 8px 16px;">Sua empresa: não aparece</span><figcaption style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #9DB4C8;">Exemplo fictício</figcaption></div>
+</figure>
+</div>
+</section>
+<section style="background: #EEF3F7; padding: clamp(72px, 9vw, 136px) clamp(16px, 3.5vw, 48px);">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px);">
+<h2 style="margin: 0; font-size: clamp(44px, 6vw, 96px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; max-width: 12em;">Muita agência promete. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #3A63FF;">A gente mostra o número.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: clamp(24px, 3vw, 48px); align-items: stretch;">
+<div style="flex: 1 1 420px; min-width: 0; background: #001B2E; color: #EEF3F7; border-radius: 40px 160px 40px 40px; padding: clamp(28px, 3.4vw, 52px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; box-sizing: border-box;">
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #B9CCE0;">Citações da marca em respostas de IA, em dois meses</span>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: clamp(110px, 14vw, 220px); line-height: 0.8; letter-spacing: -0.07em; font-weight: 800; color: #FF8DC6;">14,7×</span><span style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -0.02em;">de 91 para 1.335 citações</span></div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column;">
+<div style="display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 4px 24px; align-items: baseline; border-top: 2px solid #001B2E; padding: 22px 0;"><span style="font-size: clamp(44px, 4.6vw, 68px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800;">29,2×</span><span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 700; letter-spacing: -0.02em;">Termos no top 3 do Google</span><span style="font-size: 15px; color: #4A6275;">de 20 para 584</span></span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 4px 24px; align-items: baseline; border-top: 1px solid #C9D6E0; padding: 22px 0;"><span style="font-size: clamp(44px, 4.6vw, 68px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800;">4,4×</span><span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 700; letter-spacing: -0.02em;">Páginas do site citadas pela IA</span><span style="font-size: 15px; color: #4A6275;">de 29 para 129</span></span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 4px 24px; align-items: baseline; border-top: 1px solid #C9D6E0; padding: 22px 0;"><span style="font-size: clamp(44px, 4.6vw, 68px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800;">10×</span><span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 19px; font-weight: 700; letter-spacing: -0.02em;">Visitas por dia vindas do Google</span><span style="font-size: 15px; color: #4A6275;">81% delas chegando pelas páginas novas</span></span></div>
+<p style="margin: auto 0 0; border-top: 1px solid #C9D6E0; padding-top: 16px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #4A6275;">Dados de Ahrefs e Google Search Console.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;"><a class="nx-btn" href="#form" style="text-decoration: none; background: #001B2E; color: #EEF3F7; padding: 16px 26px; min-height: 56px; box-sizing: border-box; font-size: 17px; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center;">Quero falar com a Núcleo</a><span style="font-size: 15px; line-height: 1.45; color: #4A6275;">{{notaCta}}</span></div>
+</div>
+</section>
+<section style="background: #EEF3F7; padding: clamp(72px, 9vw, 136px) clamp(16px, 3.5vw, 48px);">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px);">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; justify-content: space-between;">
+<h2 style="margin: 0; font-size: clamp(40px, 5.2vw, 84px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; max-width: 11em;">Como a gente faz a IA <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #3A63FF;">citar a sua marca.</span></h2>
+<p style="margin: 0; max-width: 24em; font-size: 18px; line-height: 1.55; color: #2D4558;">O mesmo método que fez o maior case de GEO do Brasil, em quatro passos. Ao lado de cada um, o que ele virou na prática.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+<li style="display: flex; flex-wrap: wrap; gap: 14px 48px; border-top: 2px solid #001B2E; padding: 28px 0;">
+<span style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #3A63FF; padding-top: 7px;">01</span><span style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: clamp(24px, 2.3vw, 32px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 800;">Mapear as perguntas do seu cliente</span><span style="font-size: 17px; line-height: 1.55; color: #2D4558;">Levantamos o que o comprador da sua categoria pergunta para a IA antes de escolher um fornecedor e testamos essas perguntas no ChatGPT, no Gemini e no Google. Você vê quem a IA indica hoje no seu lugar.</span></span></span>
+<span style="flex: 1 1 320px; min-width: 0; align-self: flex-start; background: #FFFFFF; border-radius: 22px 22px 22px 6px; padding: 18px 20px; font-size: 16px; line-height: 1.5; color: #001B2E;">No case: nas perguntas sobre importar, exportar e enviar para fora do Brasil, a IA citava as concorrentes e quase nunca a marca.</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 14px 48px; border-top: 1px solid #C9D6E0; padding: 28px 0;">
+<span style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #3A63FF; padding-top: 7px;">02</span><span style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: clamp(24px, 2.3vw, 32px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 800;">Descobrir de onde a IA tira a resposta</span><span style="font-size: 17px; line-height: 1.55; color: #2D4558;">A IA monta a resposta a partir de páginas que considera confiáveis. Mapeamos quais são essas fontes na sua categoria e por que o seu site não está entre elas.</span></span></span>
+<span style="flex: 1 1 320px; min-width: 0; align-self: flex-start; background: #FFFFFF; border-radius: 22px 22px 22px 6px; padding: 18px 20px; font-size: 16px; line-height: 1.5; color: #001B2E;">No case: quem buscava a marca no Brasil caía em páginas em inglês da matriz. A gente adaptou 104 páginas para o Brasil, e elas passaram a ser a fonte.</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 14px 48px; border-top: 1px solid #C9D6E0; padding: 28px 0;">
+<span style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #3A63FF; padding-top: 7px;">03</span><span style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: clamp(24px, 2.3vw, 32px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 800;">Fazer o seu site virar a fonte</span><span style="font-size: 17px; line-height: 1.55; color: #2D4558;">Criamos e reescrevemos páginas para responder essas perguntas no formato que a IA lê e cita: resposta direta no começo, perguntas frequentes, tabelas, dado oficial e autor especialista. E quem chega pela resposta encontra o caminho para pedir orçamento.</span></span></span>
+<span style="flex: 1 1 320px; min-width: 0; align-self: flex-start; background: #FFFFFF; border-radius: 22px 22px 22px 6px; padding: 18px 20px; font-size: 16px; line-height: 1.5; color: #001B2E;">No case: 59 artigos novos, um para cada pergunta em que só as concorrentes eram citadas. Onze dias depois de publicados, 57 já apareciam na busca do Google.</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 14px 48px; border-top: 1px solid #C9D6E0; border-bottom: 1px solid #C9D6E0; padding: 28px 0;">
+<span style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #3A63FF; padding-top: 7px;">04</span><span style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: clamp(24px, 2.3vw, 32px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 800;">Medir toda semana e ajustar</span><span style="font-size: 17px; line-height: 1.55; color: #2D4558;">O Arkhen, o sistema de IA da Núcleo, refaz as perguntas toda semana e registra quem foi citado e com qual fonte. O time decide onde mexer em seguida.</span></span></span>
+<span style="flex: 1 1 320px; min-width: 0; align-self: flex-start; background: #FFFFFF; border-radius: 22px 22px 22px 6px; padding: 18px 20px; font-size: 16px; line-height: 1.5; color: #001B2E;">No case: as citações da marca em respostas de IA foram de 91 para 1.335 em dois meses.</span>
+</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;"><a class="nx-btn" href="#form" style="text-decoration: none; background: #001B2E; color: #EEF3F7; padding: 16px 26px; min-height: 56px; box-sizing: border-box; font-size: 17px; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center;">Quero falar com a Núcleo</a><span style="font-size: 15px; line-height: 1.45; color: #4A6275;">Na conversa, a gente mostra o passo 1 aplicado à sua categoria.</span></div>
+</div><section style="background: #FFFFFF; padding: clamp(72px, 9vw, 128px) clamp(16px, 3.5vw, 48px)">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 80px);">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+<h2 style="margin: 0; font-size: clamp(40px, 5vw, 76px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800;">Perguntas <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #3A63FF;">diretas.</span></h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;"><a class="nx-btn" href="#form" style="text-decoration: none; background: #001B2E; color: #EEF3F7; padding: 16px 26px; min-height: 56px; box-sizing: border-box; font-size: 17px; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center;">Quero falar com a Núcleo</a><span style="font-size: 15px; line-height: 1.45; color: #4A6275;">{{notaCta}}</span></div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+<details style="border-top: 2px solid #001B2E; padding: 4px 0;"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; min-height: 44px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 800; letter-spacing: -0.03em;">A IA garante que vai citar a minha empresa?<span class="nx-sign" aria-hidden="true" style="font-size: 28px; font-weight: 400;">+</span></summary><p style="margin: 0 0 22px; max-width: 40em; font-size: 17px; line-height: 1.6; color: #2D4558;">Nenhum modelo garante citação. O trabalho é fazer o seu site virar a melhor fonte disponível e medir, toda semana, se isso está acontecendo.</p></details>
+<details style="border-top: 1px solid #C9D6E0; padding: 4px 0;"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; min-height: 44px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 800; letter-spacing: -0.03em;">Funciona no meu setor?<span class="nx-sign" aria-hidden="true" style="font-size: 28px; font-weight: 400;">+</span></summary><p style="margin: 0 0 22px; max-width: 40em; font-size: 17px; line-height: 1.6; color: #2D4558;">Funciona melhor em categorias em que o cliente pesquisa, compara e pede recomendação antes de comprar. Antes da conversa, a gente olha o que a IA responde hoje sobre a sua categoria.</p></details>
+<details style="border-top: 1px solid #C9D6E0; padding: 4px 0;"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; min-height: 44px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 800; letter-spacing: -0.03em;">Quanto tempo leva para ver resultado?<span class="nx-sign" aria-hidden="true" style="font-size: 28px; font-weight: 400;">+</span></summary><p style="margin: 0 0 22px; max-width: 40em; font-size: 17px; line-height: 1.6; color: #2D4558;">No case, as citações foram multiplicadas por 14,7 em dois meses. O prazo na sua empresa depende do ponto de partida, que é a primeira coisa que a gente avalia.</p></details>
+<details style="border-top: 1px solid #C9D6E0; padding: 4px 0;"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; min-height: 44px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 800; letter-spacing: -0.03em;">Eu já faço SEO. Preciso de GEO?<span class="nx-sign" aria-hidden="true" style="font-size: 28px; font-weight: 400;">+</span></summary><p style="margin: 0 0 22px; max-width: 40em; font-size: 17px; line-height: 1.6; color: #2D4558;">SEO coloca o site bem na busca. GEO faz a IA usar o seu site como fonte da resposta. Um ajuda o outro: no case, os termos no top 3 do Google foram multiplicados por 29,2 no mesmo período.</p></details>
+<details style="border-top: 1px solid #C9D6E0; padding: 4px 0;"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; min-height: 44px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 800; letter-spacing: -0.03em;">Por que vocês pedem o faturamento?<span class="nx-sign" aria-hidden="true" style="font-size: 28px; font-weight: 400;">+</span></summary><p style="margin: 0 0 22px; max-width: 40em; font-size: 17px; line-height: 1.6; color: #2D4558;">Para mandar o especialista certo e preparar a conversa para o porte da sua empresa. Ninguém vê esse dado além do time da Núcleo.</p></details>
+<details style="border-top: 1px solid #C9D6E0; border-bottom: 1px solid #C9D6E0; padding: 4px 0;"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; min-height: 44px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 800; letter-spacing: -0.03em;">Quanto custa?<span class="nx-sign" aria-hidden="true" style="font-size: 28px; font-weight: 400;">+</span></summary><p style="margin: 0 0 22px; max-width: 40em; font-size: 17px; line-height: 1.6; color: #2D4558;">Depende das frentes que fazem sentido para a sua empresa. O investimento vem na proposta, depois da conversa, junto com o squad e o plano.</p></details>
+</div>
+</div>
+</section>
+</section>
+<section style="background: #FFFFFF; padding: clamp(72px, 9vw, 136px) clamp(16px, 3.5vw, 48px);">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(40px, 5vw, 80px); align-items: center;">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #4A6275;">Tecnologia proprietária da Núcleo</span>
+<h2 style="margin: 0; font-size: clamp(44px, 6vw, 96px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800;">Isso tem nome: <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #3A63FF;">Arkhen.</span></h2>
+<p style="margin: 0; max-width: 28em; font-size: 18px; line-height: 1.55; color: #2D4558;">Muita agência promete fazer a IA citar a sua marca. Poucas conseguem mostrar se isso está acontecendo. O Arkhen junta os dados do seu negócio, refaz as perguntas da sua categoria toda semana e mostra quem a IA citou, com qual fonte. A gente para de adivinhar, e você acompanha o número.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;"><a class="nx-btn" href="#form" style="text-decoration: none; background: #001B2E; color: #EEF3F7; padding: 16px 26px; min-height: 56px; box-sizing: border-box; font-size: 17px; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center;">Quero falar com a Núcleo</a><span style="font-size: 15px; line-height: 1.45; color: #4A6275;">{{notaCta}}</span></div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: stretch;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 10px;"><span style="text-align: center; font-size: 15px; font-weight: 700; background: #EEF3F7; border-radius: 999px; padding: 12px 10px;">Google Ads</span><span style="text-align: center; font-size: 15px; font-weight: 700; background: #EEF3F7; border-radius: 999px; padding: 12px 10px;">GA4</span><span style="text-align: center; font-size: 15px; font-weight: 700; background: #EEF3F7; border-radius: 999px; padding: 12px 10px;">Search Console</span><span style="text-align: center; font-size: 15px; font-weight: 700; background: #EEF3F7; border-radius: 999px; padding: 12px 10px;">CRM</span></div>
+<span aria-hidden="true" style="align-self: center; width: 2px; height: 32px; background: #9DB4C8; display: block;"></span>
+<div style="background: #001B2E; color: #EEF3F7; border-radius: 32px 32px 32px 104px; padding: 30px 32px 40px; display: flex; flex-direction: column; gap: 16px;">
+<span style="font-size: clamp(36px, 3.6vw, 52px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 800;">Arkhen</span>
+<span style="font-size: 19px; font-weight: 700; border-top: 1px solid rgba(238,243,247,0.18); padding-top: 12px;">A sua marca foi citada?</span>
+<span style="font-size: 19px; font-weight: 700; border-top: 1px solid rgba(238,243,247,0.18); padding-top: 12px;">Quem apareceu no seu lugar?</span>
+<span style="font-size: 19px; font-weight: 700; border-top: 1px solid rgba(238,243,247,0.18); padding-top: 12px;">De onde a IA tirou a resposta?</span>
+</div>
+<span aria-hidden="true" style="align-self: center; width: 2px; height: 32px; background: #9DB4C8; display: block;"></span>
+<div style="align-self: center; background: #FF8DC6; color: #001B2E; border-radius: 999px; padding: 14px 24px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; text-align: center;">Especialistas decidem onde mexer</div>
+</div>
+</div>
+</section>
+<section style="background: #001B2E; color: #EEF3F7; padding: clamp(72px, 9vw, 136px) clamp(16px, 3.5vw, 48px);">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 80px);">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+<h2 style="margin: 0; font-size: clamp(44px, 5.6vw, 92px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800;">Depois que você <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #FF8DC6;">deixa o contato.</span></h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;"><a class="nx-btn" href="#form" style="text-decoration: none; background: #FF8DC6; color: #001B2E; padding: 16px 26px; min-height: 56px; box-sizing: border-box; font-size: 17px; font-weight: 700; border-radius: 999px; display: inline-flex; align-items: center;">Quero falar com a Núcleo</a><span style="font-size: 15px; line-height: 1.45; color: #C9D6E0;">{{notaCta}}</span></div>
+</div>
+<ol style="flex: 999 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; border-top: 1px solid rgba(238,243,247,0.18); padding: 22px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #FF8DC6; padding-top: 6px;">01</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -0.04em; font-weight: 800;">Leitura</span><span style="font-size: 16px; line-height: 1.5; color: #C9D6E0;">Antes de falar com você, a gente faz as perguntas da sua categoria para a IA e anota quem ela indica.</span></span></li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; border-top: 1px solid rgba(238,243,247,0.18); padding: 22px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #FF8DC6; padding-top: 6px;">02</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -0.04em; font-weight: 800;">Conversa</span><span style="font-size: 16px; line-height: 1.5; color: #C9D6E0;">Um especialista te chama no WhatsApp e mostra o que encontrou. Negócio, metas e o que já foi tentado, sem apresentação pronta.</span></span></li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; border-top: 1px solid rgba(238,243,247,0.18); border-bottom: 1px solid rgba(238,243,247,0.18); padding: 22px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; color: #FF8DC6; padding-top: 6px;">03</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -0.04em; font-weight: 800;">Proposta</span><span style="font-size: 16px; line-height: 1.5; color: #C9D6E0;">As frentes que fazem sentido agora, o squad e o investimento.</span></span></li>
+</ol>
+</div>
+</section>
+<section style="background: #EEF3F7; padding: clamp(64px, 8vw, 112px) clamp(16px, 3.5vw, 48px);">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 800;">Quem já trabalha com a Núcleo</h2>
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px 36px; font-size: clamp(22px, 2.4vw, 34px); font-weight: 800; letter-spacing: -0.04em; color: #2D4558;"><span>Flamengo</span><span>Fluminense</span><span>B.blend</span><span>Dream Store</span><span>Sellbie</span><span>Taípe</span><span>American Pet</span><span>Meu Rodapé</span></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0 32px;">
+<div style="border-top: 2px solid #001B2E; padding: 18px 0; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 30px; font-weight: 800; letter-spacing: -0.05em;">2,09×</span><span style="font-size: 15px; color: #4A6275;">ROAS na B.blend</span></div>
+<div style="border-top: 2px solid #001B2E; padding: 18px 0; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 30px; font-weight: 800; letter-spacing: -0.05em;">+107%</span><span style="font-size: 15px; color: #4A6275;">de conversão na Dream Store</span></div>
+<div style="border-top: 2px solid #001B2E; padding: 18px 0; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 22px; line-height: 1.1; font-weight: 800; letter-spacing: -0.04em;">Maior lançamento de camisa da história</span><span style="font-size: 15px; color: #4A6275;">Flamengo e Fluminense</span></div>
+<div style="border-top: 2px solid #001B2E; padding: 18px 0; display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 22px; line-height: 1.1; font-weight: 800; letter-spacing: -0.04em;">Melhor agência de performance do Brasil</span><span style="font-size: 15px; color: #4A6275;">Prêmio ABComm</span></div>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #2D4558;">Agência parceira das plataformas de mídia, com time certificado em Google, Meta, LinkedIn, X, Pinterest e Kwai.</p>
+</div>
+</section>
+
+<section id="contato-final" style="position: relative; background: #FF8DC6; color: #001B2E; overflow: clip; isolation: isolate; padding: clamp(80px, 10vw, 144px) clamp(16px, 3.5vw, 48px);">
+<svg aria-hidden="true" viewBox="0 -8 84 84" preserveAspectRatio="xMinYMax meet" style="position: absolute; left: -6%; bottom: -14%; width: 44%; height: 100%; pointer-events: none; z-index: -1;"><path d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="rgba(0,27,46,0.1)" stroke-width="5" stroke-linejoin="round"></path></svg>
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: clamp(36px, 5vw, 80px); align-items: center;">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+<h2 style="margin: 0; font-size: clamp(52px, 8vw, 136px); line-height: 0.84; letter-spacing: -0.065em; font-weight: 800; max-width: 9em;">Fale com a <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">Núcleo.</span></h2>
+<p style="margin: 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; color: #001B2E;">Deixe seu contato e um especialista te chama para mostrar quem a IA indica hoje no seu lugar.</p>
+</div>
+<div style="flex: 1 1 380px; max-width: 520px; min-width: 0; background: #EEF3F7; color: #001B2E; border-radius: 36px 36px 36px 120px; padding: clamp(24px, 2.6vw, 38px) clamp(22px, 2.6vw, 36px) clamp(44px, 4vw, 60px); box-sizing: border-box;">
+<sc-if value="{{passo1}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 14px; color: #4A6275;">Passo 1 de 2</span><span aria-hidden="true" style="display: flex; gap: 6px;"><span style="width: 28px; height: 5px; border-radius: 9px; background: #3A63FF; display: block;"></span><span style="width: 28px; height: 5px; border-radius: 9px; background: #C9D6E0; display: block;"></span></span></div>
+<h2 id="capb-q" style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.045em; font-weight: 800;">Quanto a sua empresa fatura por mês?</h2>
+<div role="group" aria-labelledby="capb-q" style="display: flex; flex-direction: column; gap: 10px;">
+<sc-for list="{{faixas}}" as="f" hint-placeholder-count="4">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer; border-radius: 18px; padding: 15px 18px; min-height: 56px; {{f.estilo}}">{{f.nome}}</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A6275;">Com isso a gente prepara a conversa certa para o porte da sua empresa.</p>
+</div>
+</sc-if>
+<sc-if value="{{passo2}}" hint-placeholder-val="{{ false }}">
+<form class="nx-pop" onSubmit="{{enviar}}" novalidate="novalidate" style="display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 14px; color: #4A6275;">Passo 2 de 2</span><span aria-hidden="true" style="display: flex; gap: 6px;"><span style="width: 28px; height: 5px; border-radius: 9px; background: #3A63FF; display: block;"></span><span style="width: 28px; height: 5px; border-radius: 9px; background: #3A63FF; display: block;"></span></span></div>
+<h2 style="margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.045em; font-weight: 800;">Como a gente te encontra?</h2>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF; border-radius: 14px; padding: 10px 14px;"><span style="font-size: 15px; color: #2D4558;">Faturamento: <strong style="color: #001B2E;">{{faixaNome}}</strong></span><button type="button" onClick="{{voltar}}" style="font: inherit; font-size: 14px; font-weight: 700; color: #3A63FF; background: none; border: 0; padding: 10px 4px; min-height: 44px; cursor: pointer;">Alterar</button></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><label for="capb-nome" style="font-size: 14px; font-weight: 700;">Nome</label><input class="nx-input" id="capb-nome" name="nome" type="text" autocomplete="name" value="{{nome}}" onChange="{{onNome}}" aria-invalid="{{invNome}}" aria-describedby="capb-nome-erro"><sc-if value="{{temErroNome}}" hint-placeholder-val="{{ false }}"><span id="capb-nome-erro" style="font-size: 14px; color: #B4235A;">{{erroNome}}</span></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><label for="capb-email" style="font-size: 14px; font-weight: 700;">E-mail</label><input class="nx-input" id="capb-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@suaempresa.com.br" value="{{email}}" onChange="{{onEmail}}" aria-invalid="{{invEmail}}" aria-describedby="capb-email-erro"><sc-if value="{{temErroEmail}}" hint-placeholder-val="{{ false }}"><span id="capb-email-erro" style="font-size: 14px; color: #B4235A;">{{erroEmail}}</span></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 6px;"><label for="capb-tel" style="font-size: 14px; font-weight: 700;">Telefone com WhatsApp</label><input class="nx-input" id="capb-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" value="{{tel}}" onChange="{{onTel}}" aria-invalid="{{invTel}}" aria-describedby="capb-tel-erro"><sc-if value="{{temErroTel}}" hint-placeholder-val="{{ false }}"><span id="capb-tel-erro" style="font-size: 14px; color: #B4235A;">{{erroTel}}</span></sc-if></div>
+<button type="submit" class="nx-btn" style="font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; background: #001B2E; color: #EEF3F7; border: 0; border-radius: 999px; padding: 18px 30px; min-height: 58px; margin-top: 4px;">Quero falar com a Núcleo</button>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A6275;">Seus dados são usados só para este contato. <a href="#privacidade" style="color: #2D4558;">Política de privacidade</a></p>
+</form>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div class="nx-pop" aria-live="polite" style="display: flex; flex-direction: column; gap: 16px;">
+<span aria-hidden="true" style="width: 108px; height: 54px; border-radius: 999px 999px 0 0; background: #FF8DC6; display: block;"></span>
+<p style="margin: 0; font-size: clamp(36px, 3.6vw, 56px); line-height: 0.94; letter-spacing: -0.05em; font-weight: 800;">Contato <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #3A63FF;">recebido.</span></p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #2D4558;">{{mensagemFinal}}</p>
+
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+<footer id="privacidade" style="background: #001B2E; color: #9DB4C8; border-top: 1px solid rgba(238,243,247,0.14); padding: 28px clamp(16px, 3.5vw, 48px) 96px;">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 14px;">
+<svg viewBox="0 0 267.5 90" width="94" height="32" role="img" aria-label="Núcleo" style="display: block; color: #EEF3F7;"><g transform="translate(4 10)" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linejoin="round"><path d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5"></path><path d="M61 12L74 0"></path><path d="M131 32C126 25 119 24 112 24C86 24 86 66 112 66C120 66 127 62 132 57"></path><path d="M146 7V69.5"></path><path d="M163 44H201C202 18 163 17 163 44C163 69 191 73 202 57"></path><ellipse cx="234.5" cy="45" rx="19" ry="21"></ellipse></g></svg>
+<span>© 2026 Núcleo · AI Marketing Agency · São Paulo</span>
+<a href="https://nucleo-home-proposta.vercel.app/contato" style="color: #C9D6E0;">Política de privacidade</a>
+</div>
+</footer>
+<sc-if value="{{mostrarFlutuante}}" hint-placeholder-val="{{ false }}">
+<a class="nx-btn nx-pop" href="#form" style="position: fixed; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px); z-index: 60; text-decoration: none; background: #FF8DC6; color: #001B2E; padding: 16px 24px; min-height: 56px; box-sizing: border-box; font-size: 16px; font-weight: 800; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 16px 40px rgba(0,10,25,0.35);"><span aria-hidden="true" style="width: 18px; height: 4px; background: #001B2E; transform: rotate(-43deg); display: block;"></span>Fale com a Núcleo</a>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cliente":{"editor":"text","default":"uma gigante global da logística"},"$preview":{"width":1440,"height":8600}}'>
+var EVENTO_LEAD = 'lead_direto_geo';
+var QS = ["Qual a melhor armazenagem refrigerada em Campinas?", "Quem entrega válvulas industriais mais rápido?", "Qual ERP serve para uma distribuidora de médio porte?", "Quem faz carga fracionada para o Nordeste?", "Que agência de mídia indicam para e-commerce de moda?", "Qual laboratório de análise de água é referência?"];
+
+  /* digita sozinho perguntas de exemplo até a pessoa clicar; quem prefere menos movimento vê a primeira fixa */
+  function maquina(el,qs){var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches,i=0,c=0,dir=1,parar=false,t;
+    function pinta(s){el.innerHTML="";el.appendChild(document.createTextNode(s));var d=document.createElement("i");el.appendChild(d);}
+    if(reduz){pinta(qs[0]);return function(){}}
+    (function passo(){if(parar)return;var q=qs[i];c+=dir;pinta(q.slice(0,c));
+      if(dir>0&&c>=q.length){dir=-1;t=setTimeout(passo,2200);return}
+      if(dir<0&&c<=0){dir=1;i=(i+1)%qs.length;t=setTimeout(passo,350);return}
+      t=setTimeout(passo,dir>0?38:14);})();
+    return function(){parar=true;clearTimeout(t)};}
+
+var FAIXAS = [
+  { id: 'ate100', nome: 'Até R$100 mil' },
+  { id: '100a500', nome: 'De R$100 mil a R$500 mil' },
+  { id: '500a2m', nome: 'De R$500 mil a R$2 milhões' },
+  { id: 'acima2m', nome: 'Acima de R$2 milhões' }
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pergunta: '', step: 1, faixa: null, nome: '', email: '', tel: '', erros: {}, done: false, tocando: false, conversa: false, rolou: false };
+    this.aoRolar = this.aoRolar.bind(this);
+  }
+  componentDidMount() {
+    try { document.addEventListener('scroll', this.aoRolar, true); } catch (err) {}
+    var self = this;
+    setTimeout(function () { var el = document.getElementById('ask-ghost'); if (el) self.paraMaquina = maquina(el, QS); }, 0);
+  }
+  perguntar(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var p = String(this.state.pergunta || '').trim();
+    try { (window.dataLayer = window.dataLayer || []).push({ event: 'pergunta_ia', tem_pergunta: !!p }); } catch (err) {}
+    var card = document.getElementById('form-card');
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+  componentWillUnmount() {
+    try { document.removeEventListener('scroll', this.aoRolar, true); } catch (err) {}
+    if (this.paraMaquina) this.paraMaquina();
+  }
+  aoRolar(e) {
+    var t = e && e.target;
+    var y = (t && t.scrollTop) || window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0;
+    var on = y > 760;
+    if (on !== this.state.rolou) this.setState({ rolou: on });
+  }
+  escolher(id) {
+    this.setState({ faixa: id });
+    var self = this;
+    setTimeout(function () { self.setState({ step: 2 }); }, 220);
+  }
+  mascara(v) {
+    var d = String(v || '').replace(/\D/g, '').slice(0, 11);
+    if (!d.length) return '';
+    if (d.length <= 2) return '(' + d;
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  enviar(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var s = this.state;
+    var erros = {};
+    if (s.nome.trim().length < 2) erros.nome = 'Escreva o seu nome.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim())) erros.email = 'Confira o e-mail: ele precisa ter o formato nome@empresa.com.br.';
+    if (s.tel.replace(/\D/g, '').length < 10) erros.tel = 'Coloque o telefone com DDD.';
+    if (Object.keys(erros).length) { this.setState({ erros: erros }); return; }
+    try { (window.dataLayer = window.dataLayer || []).push({ event: EVENTO_LEAD, faixa_faturamento: s.faixa, qualificado: s.faixa !== 'ate100', pergunta_ia: String(s.pergunta || '').trim() }); } catch (err) {}
+    this.setState({ done: true, erros: {} });
+  }
+  base() {
+    var s = this.state;
+    var self = this;
+    var faixaAtual = FAIXAS.filter(function (f) { return f.id === s.faixa; })[0];
+    return {
+      cliente: this.props.cliente ?? 'uma gigante global da logística',
+      qualificado: !!(s.faixa && s.faixa !== 'ate100'),
+      mostrarCaixa: !s.done,
+      pergunta: s.pergunta,
+      perguntaLimpa: String(s.pergunta || '').trim().replace(/\s+/g, ' '),
+      temPergunta: !s.done && !!String(s.pergunta || '').trim(),
+      onPergunta: function (e) { self.setState({ pergunta: e.target.value }); },
+      teclaPergunta: function (e) { if (e.key === 'Enter' && !e.shiftKey) self.perguntar(e); },
+      perguntar: function (e) { self.perguntar(e); },
+      alterarPergunta: function () { var t = document.getElementById('ask-q'); if (t) t.focus(); },
+      passo1: !s.done && s.step === 1,
+      passo2: !s.done && s.step === 2,
+      done: s.done,
+      mostrarFlutuante: !s.done && s.rolou,
+      faixas: FAIXAS.map(function (f) {
+        var on = s.faixa === f.id;
+        return {
+          id: f.id, nome: f.nome, on: on ? 'true' : 'false',
+          estilo: on ? 'background:#001B2E;color:#EEF3F7;border:1px solid #001B2E;' : 'background:#FFFFFF;color:#001B2E;border:1px solid #9DB4C8;',
+          pick: function () { self.escolher(f.id); }
+        };
+      }),
+      faixaNome: faixaAtual ? faixaAtual.nome : '',
+      nome: s.nome, email: s.email, tel: s.tel,
+      onNome: function (e) { self.setState({ nome: e.target.value }); },
+      onEmail: function (e) { self.setState({ email: e.target.value }); },
+      onTel: function (e) { self.setState({ tel: self.mascara(e.target.value) }); },
+      voltar: function () { self.setState({ step: 1 }); },
+      enviar: function (e) { self.enviar(e); },
+      temErroNome: !!s.erros.nome, erroNome: s.erros.nome || '', invNome: s.erros.nome ? 'true' : 'false',
+      temErroEmail: !!s.erros.email, erroEmail: s.erros.email || '', invEmail: s.erros.email ? 'true' : 'false',
+      temErroTel: !!s.erros.tel, erroTel: s.erros.tel || '', invTel: s.erros.tel ? 'true' : 'false'
+    };
+  }
+  renderVals() {
+    var s = this.state;
+    var v = this.base();
+    v.notaCta = s.done ? 'Contato recebido. A gente te chama em breve.' : 'São duas perguntas, e um especialista te chama.';
+    v.mensagemFinal = v.qualificado
+      ? 'Um especialista da Núcleo vai te chamar no WhatsApp ' + s.tel + '. Antes disso, a gente já faz as perguntas da sua categoria para a IA.'
+      : 'A gente te manda o case completo por e-mail, com o passo a passo e os números de cada etapa.';
+    return v;
+  }
+}
+</script>
+</body>
+</html>
