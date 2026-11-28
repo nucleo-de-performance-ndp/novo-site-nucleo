@@ -21,3 +21,5 @@ for name,u in slug.items():
   open(f"{D}/index.html" if u=="/" else f"{D}{u}.html","w",encoding="utf-8").write(s)
 miss=[b for b in blobs if not os.path.exists(f"{D}/img/{b}.jpg")]
 print("ok; imagens faltando:",miss)
+# fontes locais, preloads, imagens WebP e ajustes de celular (ver pos_build.py)
+import subprocess;subprocess.run([sys.executable,os.path.join(D,"pos_build.py")],check=True)
