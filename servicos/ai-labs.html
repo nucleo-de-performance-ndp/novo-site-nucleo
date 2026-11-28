@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AI Labs · serviços da Núcleo</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/_dc/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Instrument+Serif:ital@0;1&amp;family=Outfit:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#001B2E}
+a{color:inherit}a:hover{opacity:.8}
+@keyframes nd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes nd-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nd-rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes nd-fill{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes nd-open{from{clip-path:circle(0% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+@keyframes nd-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,141,198,.6)}50%{box-shadow:0 0 0 12px rgba(255,141,198,0)}}
+@keyframes nd-turn{from{transform:rotate(0deg)}to{transform:rotate(300deg)}}
+@keyframes nd-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes nd-unspin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes nd-lrise{from{opacity:0;transform:translateY(.55em)}to{opacity:1;transform:none}}
+@keyframes nd-crev{from{opacity:0;transform:translateY(64px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes nx-bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes nx-grow{from{transform:scale(.4)}to{transform:scale(1)}}
+@keyframes nx-wide{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nd-fill{background:linear-gradient(90deg,#001B2E 0 50%,rgba(0,27,46,.13) 50% 100%);background-size:200% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-fill-l{background:linear-gradient(90deg,#EEF3F7 0 50%,rgba(238,243,247,.16) 50% 100%);background-size:200% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.nd-hero-line{stroke-dasharray:1;animation:nd-draw 3.2s cubic-bezier(.16,1,.3,1) .2s both}
+.nd-dot{animation:nd-pulse 2.2s ease-in-out infinite}
+.nd-l{display:block;animation:nd-lrise 1.1s cubic-bezier(.16,1,.3,1) both}
+.nx-spin{animation:nd-spin 60s linear infinite}
+.nx-unspin{animation:nd-unspin 60s linear infinite}
+.nx-spin-b{animation:nd-unspin 90s linear infinite}
+.nx-unspin-b{animation:nd-spin 90s linear infinite}
+.nx-spin-c{animation:nd-spin 130s linear infinite}
+.nx-unspin-c{animation:nd-unspin 130s linear infinite}
+.nx-bob{animation:nx-bob 6s ease-in-out infinite}
+.nx-card{transition:translate .5s cubic-bezier(.2,.8,.2,1),scale .5s cubic-bezier(.2,.8,.2,1)}
+.nx-card:hover{translate:0 -9px;scale:1.008;opacity:1}
+.nx-row{transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.nx-row:hover{padding-left:20px;opacity:1}
+.nx-row .nx-go{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nx-row:hover .nx-go{transform:translateX(10px) rotate(-43deg)}
+.nx-btn{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.nx-btn:hover{translate:0 -3px;opacity:1}
+.nx-nav a,.nx-nav button{position:relative}
+.nx-mega a{display:block;text-decoration:none;padding:7px 0;font-size:19px;font-weight:700;letter-spacing:-.02em;transition:padding .3s ease}
+.nx-mega a:hover{padding-left:10px;opacity:1}
+.nx-input{font:inherit;font-size:17px;color:#001B2E;background:#FFFFFF;border:1px solid #9DB4C8;border-radius:16px;padding:15px 16px;min-height:52px;box-sizing:border-box;width:100%}
+.nx-input:focus{outline:3px solid #3A63FF;outline-offset:1px;border-color:#3A63FF}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #3A63FF;outline-offset:3px}
+@supports (animation-timeline: view()){
+.nd-turn{animation:nd-turn linear both;animation-timeline:view()}
+.nd-crev{animation:nd-crev linear both;animation-timeline:view()}
+.nd-crev-1{animation-range:entry 0% entry 55%}
+.nd-crev-2{animation-range:entry 12% entry 70%}
+.nd-crev-3{animation-range:entry 24% entry 85%}
+.nd-reveal{animation:nd-rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+.nd-fill,.nx-fill-l{animation:nd-fill linear both;animation-timeline:view();animation-range:entry 70% cover 50%}
+.nd-open{animation:nd-open linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+.nd-draw-scroll{stroke-dasharray:1;animation:nd-draw linear both;animation-timeline:view();animation-range:entry 10% cover 55%}
+.nx-grow{animation:nx-grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.nx-wide{transform-origin:left center;animation:nx-wide linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+}
+@media (max-width:900px){.nx-hide-m{display:none !important}.nx-stack-m{position:static !important;transform:none !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}.nd-fill,.nx-fill-l{background-position:0 0}}
+
+@keyframes nd-fade{from{opacity:0}to{opacity:1}}
+.nd-dots{animation:nd-fade 2.4s ease .3s both}
+@keyframes nd-tick{0%{opacity:0;scale:0 1}22%{opacity:1;scale:1 1}68%{opacity:1;scale:1 1}100%{opacity:0;scale:1 1}}
+@keyframes nd-say{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes nd-rule{from{border-top-color:rgba(255,141,198,0)}to{border-top-color:#FF8DC6}}
+.nd-luna-tick{position:absolute;left:9px;top:-5px;display:block;width:13px;height:3px;background:currentColor;rotate:-43deg;transform-origin:0 50%;opacity:0;animation:nd-tick linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+.nd-luna-tick-t{animation:nd-tick 2.4s ease 1.4s both;animation-timeline:auto}
+.nd-luna-say{animation:nd-say linear both;animation-timeline:view();animation-range:cover 14% cover 38%}
+.nd-luna-note{animation:nd-rule linear both;animation-timeline:view();animation-range:cover 14% cover 38%}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: #EEF3F7; color: #001B2E; overflow-x: clip;">
+
+<!-- HERO -->
+<section style="position: relative; background: #001B2E; color: #EEF3F7; overflow: clip; min-height: min(100vh, 940px); display: flex; flex-direction: column; isolation: isolate;"><span aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(circle, rgba(238,243,247,0.2) 1.3px, rgba(238,243,247,0) 2px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0) 34%, #000 90%); mask-image: linear-gradient(100deg, rgba(0,0,0,0) 34%, #000 90%); pointer-events: none; display: block;"></span>
+<header style="position: relative; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 22px clamp(16px, 3.5vw, 48px);"><a href="/" aria-label="Núcleo, página inicial" style="display: block; color: inherit;"><svg viewBox="0 0 267.5 90" width="118" height="40" role="img" aria-label="Núcleo" style="display: block;"><g transform="translate(4 10)" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linejoin="round"><path d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5"></path><path d="M61 12L74 0"></path><path d="M131 32C126 25 119 24 112 24C86 24 86 66 112 66C120 66 127 62 132 57"></path><path d="M146 7V69.5"></path><path d="M163 44H201C202 18 163 17 163 44C163 69 191 73 202 57"></path><ellipse cx="234.5" cy="45" rx="19" ry="21"></ellipse></g></svg></a><nav class="nx-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; font-size: 15px; font-weight: 500;"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuAria}}" aria-controls="nx-mega" style="font: inherit; font-size: 15px; font-weight: 500; color: inherit; background: none; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; display: flex; align-items: center; gap: 7px; text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px;">Serviços<span aria-hidden="true" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; display: inline-block; width: 10px;">{{menuSign}}</span></button><a href="/como-operamos" style="text-decoration: none;">Como operamos</a><a href="/arkhen" style="text-decoration: none;">Arkhen</a><a href="/conteudos" style="text-decoration: none;">Conteúdos</a><a href="/a-nucleo" style="text-decoration: none;">A Núcleo</a></nav><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;"><a href="/contato" style="text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; opacity: 0.8;">Área do cliente</a><a class="nx-btn" href="/contato" style="text-decoration: none; background: #FF8DC6; color: #001B2E; padding: 12px 18px; font-size: 14px; font-weight: 700; border-radius: 999px;">Fale com a Núcleo</a></div><div id="nx-mega" class="nx-mega" style="display: none; position: absolute; z-index: 30; left: clamp(16px, 3.5vw, 48px); right: clamp(16px, 3.5vw, 48px); top: calc(100% - 6px); background: #EEF3F7; color: #001B2E; border-radius: 32px; padding: clamp(22px, 2.6vw, 36px); box-shadow: 0 30px 70px rgba(0,10,25,0.45); box-sizing: border-box; {{menuStyle}}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 26px 22px;"><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #FF8DC6; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">01 · Aquisição e visibilidade</span><a href="/servicos/midia-paga">Mídia paga</a><a href="/servicos/seo">SEO</a><a href="/servicos/geo">GEO</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #3A63FF; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">02 · Marca e conteúdo</span><a href="/servicos/branding-design">Branding &amp; Design</a><a href="/servicos/social-conteudo">Social &amp; Conteúdo</a><a href="/servicos/campanhas-ativacoes">Campanhas &amp; Ativações</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #FF8DC6; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">03 · Experiência e conversão</span><a href="/servicos/sites-ecommerce">Sites &amp; e-commerce</a><a href="/servicos/cro">CRO</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #3A63FF; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">04 · Relacionamento</span><a href="/servicos/crm-automacao">CRM &amp; automação</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #FF8DC6; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">05 · Dados e mensuração</span><a href="/servicos/dados-analytics">Dados &amp; Analytics</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #3A63FF; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">06 · Engenharia de IA</span><a href="/servicos/ai-labs">AI Labs</a></div></div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 26px; border-top: 1px solid #C9D6E0; padding-top: 16px; font-size: 15px;"><span style="display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Todos os serviços operam com o mesmo squad e a mesma inteligência.</span><span style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700;"><a href="/servicos" style="display: inline; padding: 0; font-size: 15px;">Ver todos os serviços →</a><a href="/como-operamos" style="display: inline; padding: 0; font-size: 15px;">Como operamos →</a></span></div></div></header>
+<nav aria-label="Você está aqui" style="position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0 clamp(16px, 3.5vw, 48px); font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; color: #9DB4C8; font-variant-numeric: tabular-nums;"><a href="/" style="text-decoration: none;">Núcleo</a><span aria-hidden="true" style="opacity: 0.5;">/</span><a href="/servicos" style="text-decoration: none;">Serviços</a><span aria-hidden="true" style="opacity: 0.5;">/</span><span aria-current="page" style="opacity: 0.7;">AI Labs</span></nav>
+<div style="position: relative; z-index: 3; flex: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px 48px; padding: clamp(32px, 5vh, 72px) clamp(16px, 3.5vw, 48px) clamp(44px, 7vh, 84px);">
+<div style="flex: 1 1 600px; min-width: 0;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #B9CCE0; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>06 · Engenharia de IA</p>
+<h1 style="margin: 16px 0 0 -0.03em; font-size: clamp(90px, 16vw, 300px); line-height: 0.84; letter-spacing: -0.065em; font-weight: 800;"><span class="nd-l" style="animation-delay: 80ms;">AI Labs</span></h1>
+<p class="nd-l" style="animation-delay: 240ms; margin: 22px 0 0; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(26px, 3vw, 46px); line-height: 1.04; letter-spacing: -0.02em; color: #FF8DC6; max-width: 15em;">A engenharia do Arkhen, a serviço do seu negócio.</p>
+<p style="margin: 24px 0 0; max-width: 34em; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: #D5E3EF;">O time que constrói o Arkhen também constrói para clientes: agentes de IA sob medida, automações e projetos de IA dentro da sua empresa.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px;"><span style="border: 1px solid rgba(238,243,247,0.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;">Agentes customizados</span><span style="border: 1px solid rgba(238,243,247,0.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;">IA in company</span><span style="border: 1px solid rgba(238,243,247,0.45); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;">Automação de processos</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 30px;">
+<a class="nx-btn" href="/contato" style="text-decoration: none; background: #FF8DC6; color: #001B2E; padding: 17px 26px; border-radius: 999px; font-size: 16px; font-weight: 700;">Fale com a Núcleo</a>
+<a href="#sv-escopo" style="font-size: 16px; font-weight: 600;">Ver o que entregamos ↓</a>
+</div>
+</div>
+<div style="flex: 0 1 440px; min-width: min(100%, 260px); padding-bottom: 8px;"><div aria-hidden="true" style="position: relative; width: min(400px, 76%); aspect-ratio: 1 / 1; margin: 0 auto;"><svg viewBox="0 -8 84 84" style="position: absolute; inset: 0 8%; width: 84%; height: 100%; overflow: visible;"><path class="nd-hero-line" pathLength="1" d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="#FF8DC6" stroke-width="5" stroke-linejoin="round"></path><path d="M61 12L74 0" fill="none" stroke="#3A63FF" stroke-width="5"></path><circle cx="8" cy="69.5" r="3.2" fill="#EEF3F7" stroke="#FF8DC6" stroke-width="1.4"></circle><circle cx="25" cy="23.75" r="3.2" fill="#EEF3F7" stroke="#FF8DC6" stroke-width="1.4"></circle><circle cx="59" cy="66.25" r="3.2" fill="#EEF3F7" stroke="#FF8DC6" stroke-width="1.4"></circle><circle cx="76" cy="20.5" r="3.2" fill="#EEF3F7" stroke="#FF8DC6" stroke-width="1.4"></circle></svg></div></div>
+</div>
+</section>
+
+<!-- O PROBLEMA -->
+<section style="position: relative; background: #FF8DC6; color: #001B2E; padding: clamp(100px, 12vw, 180px) clamp(16px, 3.5vw, 48px) clamp(90px, 10vw, 150px); overflow: clip;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #001B2E; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #001B2E; transform: rotate(-43deg);"></span>O problema</p>
+<h2 style="margin: 28px 0 0; font-size: clamp(46px, 7.4vw, 136px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800; max-width: 11.5em;"><span class="nd-fill">Toda empresa quer usar IA. Poucas sabem </span><span class="nd-fill" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">por onde.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; margin-top: clamp(48px, 6vw, 88px); align-items: flex-start;">
+<p class="nd-reveal" style="margin: 0; flex: 1 1 480px; max-width: 30em; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; font-weight: 500;">Ferramentas contratadas que ninguém adotou, pilotos que não viraram processo e uma pergunta sem dono: quem constrói, integra e mantém? O AI Labs parte do gargalo do negócio e entrega sistemas em produção.</p>
+<div class="nd-reveal" style="flex: 0 1 380px; border-top: 2px solid #FF8DC6; padding-top: 16px; display: flex; flex-direction: column; gap: 8px;">
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0;">Feito para</span>
+<span style="font-size: 19px; line-height: 1.4; font-weight: 600;">Empresas com processos repetitivos que travam o crescimento, ou com dados que poderiam trabalhar mais.</span>
+</div>
+</div>
+</section>
+
+<!-- O QUE ENTREGAMOS -->
+<section id="sv-escopo" style="position: relative; background: #EEF3F7; color: #001B2E; padding: clamp(96px, 11vw, 160px) clamp(16px, 3.5vw, 48px) clamp(64px, 7vw, 100px);">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px;">
+<div style="flex: 1 1 520px; min-width: 0;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #4A6275; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Escopo</p>
+<h2 class="nd-reveal" style="margin: 18px 0 0; font-size: clamp(48px, 6.4vw, 112px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800;">O que <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #3A63FF;">entregamos.</span></h2>
+</div>
+<p style="margin: 0; flex: 0 1 26em; font-size: 17px; line-height: 1.55; color: #2D4558;">O escopo é composto com você. Estas são as entregas que formam esta frente; o plano define quais entram, em que ordem e com que intensidade.</p>
+</div>
+<ol style="list-style: none; margin: clamp(44px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 0 48px;">
+<li class="nx-row nd-reveal" style="display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; border-top: 1px solid #9DB4C8; padding: 20px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #3A63FF; padding-top: 7px;">01</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(22px, 2.1vw, 30px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800;">Mapeamento de oportunidades</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Onde a IA elimina gargalo, com estimativa de esforço e de retorno.</span></span></li><li class="nx-row nd-reveal" style="display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; border-top: 1px solid #9DB4C8; padding: 20px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #3A63FF; padding-top: 7px;">02</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(22px, 2.1vw, 30px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800;">Agentes customizados</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Agentes que executam tarefas do seu processo, integrados aos seus sistemas.</span></span></li><li class="nx-row nd-reveal" style="display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; border-top: 1px solid #9DB4C8; padding: 20px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #3A63FF; padding-top: 7px;">03</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(22px, 2.1vw, 30px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800;">Automação de processos</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Fluxos entre ferramentas, com regras, registros e pontos de aprovação humana.</span></span></li><li class="nx-row nd-reveal" style="display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; border-top: 1px solid #9DB4C8; padding: 20px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #3A63FF; padding-top: 7px;">04</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(22px, 2.1vw, 30px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800;">Integrações e dados</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Conectores, bases de conhecimento e rotinas que alimentam os agentes.</span></span></li><li class="nx-row nd-reveal" style="display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; border-top: 1px solid #9DB4C8; padding: 20px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #3A63FF; padding-top: 7px;">05</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(22px, 2.1vw, 30px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800;">IA in company</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Formação do time, definição de governança e acompanhamento da adoção.</span></span></li><li class="nx-row nd-reveal" style="display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; border-top: 1px solid #9DB4C8; padding: 20px 0;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #3A63FF; padding-top: 7px;">06</span><span style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: clamp(22px, 2.1vw, 30px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800;">Evolução e suporte</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Monitoramento, ajustes e novas capacidades depois da entrega.</span></span></li>
+</ol>
+</section>
+
+<!-- COMO TRABALHAMOS NESTA FRENTE -->
+<section style="position: relative; background: #EEF3F7; color: #001B2E; padding: clamp(64px, 7vw, 100px) clamp(16px, 3.5vw, 48px) clamp(96px, 11vw, 160px);">
+<div style="border-top: 1px solid #9DB4C8; padding-top: clamp(48px, 6vw, 84px);">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #4A6275; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>IA e especialistas</p>
+<h2 class="nd-reveal" style="margin: 18px 0 0; font-size: clamp(40px, 5.2vw, 88px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 800; max-width: 12em;">Como trabalhamos <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">nesta frente.</span></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 14px; margin-top: clamp(40px, 5vw, 64px);">
+<div class="nd-crev nd-crev-1" style="background: #001B2E; color: #EEF3F7; border-radius: 36px 120px 36px 36px; padding: clamp(26px, 3vw, 42px); display: flex; flex-direction: column; gap: 22px; min-height: 460px; box-sizing: border-box;">
+<span style="display: flex; align-items: center; gap: 8px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #B9CCE0; max-width: 80%;"><span class="nd-dot" style="flex: none; width: 9px; height: 9px; border-radius: 50%; background: #FF8DC6; display: block;"></span>Claude · Codex · integrações sob medida</span>
+<span style="font-size: clamp(38px, 4.2vw, 68px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; max-width: 8em;">Os princípios do Arkhen</span>
+<ul style="list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column;"><li style="display: flex; align-items: baseline; gap: 12px; border-top: 1px solid rgba(238,243,247,0.2); padding: 13px 0; font-size: 17px; line-height: 1.35; font-weight: 600;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span><span>Código calcula; modelos de linguagem interpretam</span></li><li style="display: flex; align-items: baseline; gap: 12px; border-top: 1px solid rgba(238,243,247,0.2); padding: 13px 0; font-size: 17px; line-height: 1.35; font-weight: 600;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span><span>Regras escritas definem o que o agente pode fazer</span></li><li style="display: flex; align-items: baseline; gap: 12px; border-top: 1px solid rgba(238,243,247,0.2); padding: 13px 0; font-size: 17px; line-height: 1.35; font-weight: 600;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span><span>Toda ação fica registrada e pode ser auditada</span></li><li style="display: flex; align-items: baseline; gap: 12px; border-top: 1px solid rgba(238,243,247,0.2); padding: 13px 0; font-size: 17px; line-height: 1.35; font-weight: 600;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span><span>Pontos de aprovação humana onde o risco pede</span></li></ul>
+</div>
+<div class="nd-crev nd-crev-2" style="background: #3A63FF; color: #FFFFFF; border-radius: 120px 36px 36px 36px; padding: clamp(26px, 3vw, 42px); display: flex; flex-direction: column; gap: 22px; min-height: 460px; box-sizing: border-box;">
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; text-align: right;">Squad Núcleo · responde pelo resultado</span>
+<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(40px, 4.4vw, 72px); line-height: 0.92; letter-spacing: -0.03em; text-align: right; margin-left: auto; max-width: 8em;">Engenheiros do AI Labs</span>
+<ul style="list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column;"><li style="display: flex; align-items: baseline; gap: 12px; border-top: 1px solid rgba(255,255,255,0.32); padding: 13px 0; font-size: 17px; line-height: 1.35; font-weight: 600;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FFFFFF; transform: rotate(-43deg);"></span><span>Mapeiam o processo com quem o executa</span></li><li style="display: flex; align-items: baseline; gap: 12px; border-top: 1px solid rgba(255,255,255,0.32); padding: 13px 0; font-size: 17px; line-height: 1.35; font-weight: 600;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FFFFFF; transform: rotate(-43deg);"></span><span>Projetam, constroem e testam</span></li><li style="display: flex; align-items: baseline; gap: 12px; border-top: 1px solid rgba(255,255,255,0.32); padding: 13px 0; font-size: 17px; line-height: 1.35; font-weight: 600;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FFFFFF; transform: rotate(-43deg);"></span><span>Integram aos sistemas que a empresa já usa</span></li><li style="display: flex; align-items: baseline; gap: 12px; border-top: 1px solid rgba(255,255,255,0.32); padding: 13px 0; font-size: 17px; line-height: 1.35; font-weight: 600;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FFFFFF; transform: rotate(-43deg);"></span><span>Acompanham a adoção e evoluem o que foi entregue</span></li></ul>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 28px 14px; margin-top: 36px;">
+<div style="display: flex; flex-direction: column; gap: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; color: #4A6275;">Tecnologia nesta frente</span><div style="display: flex; flex-wrap: wrap; gap: 8px;"><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 8px 14px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">Claude</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 8px 14px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">Codex</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 8px 14px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">Lovable</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 8px 14px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">APIs de modelos de linguagem</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 8px 14px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">Integrações sob medida</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; color: #4A6275;">O que acompanhamos</span><div style="display: flex; flex-wrap: wrap; gap: 8px;"><span style="background: #001B2E; color: #EEF3F7; border-radius: 999px; padding: 9px 15px; font-size: 14px; font-weight: 600;">Horas devolvidas ao time</span><span style="background: #001B2E; color: #EEF3F7; border-radius: 999px; padding: 9px 15px; font-size: 14px; font-weight: 600;">Tempo de ciclo do processo</span><span style="background: #001B2E; color: #EEF3F7; border-radius: 999px; padding: 9px 15px; font-size: 14px; font-weight: 600;">Taxa de erro</span><span style="background: #001B2E; color: #EEF3F7; border-radius: 999px; padding: 9px 15px; font-size: 14px; font-weight: 600;">Adoção</span></div></div>
+</div>
+</section>
+
+<section style="position: relative; background: #FF8DC6; color: #001B2E; padding: clamp(84px, 9vw, 130px) clamp(16px, 3.5vw, 48px); overflow: clip;"><div style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-end;"><div style="flex: 1 1 560px; min-width: 0;"><p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #001B2E; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #001B2E; transform: rotate(-43deg);"></span>Empresa do grupo</p><h2 class="nd-reveal" style="margin: 18px 0 0; font-size: clamp(44px, 6vw, 104px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800; max-width: 9em;">Agentes de venda e atendimento: <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">Solabs.</span></h2></div><div style="flex: 0 1 30em; min-width: 0; display: flex; flex-direction: column; gap: 20px;"><p style="margin: 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5;">Quando a necessidade é um agente de IA que vende ou atende o seu cliente, a frente é da Solabs Tecnologia &amp; Inovação, empresa do mesmo grupo da Núcleo. O AI Labs faz a ponte e, quando faz sentido, os dois projetos caminham juntos.</p><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;"><a class="nx-btn" href="/contato" style="text-decoration: none; background: #001B2E; color: #EEF3F7; padding: 16px 24px; border-radius: 999px; font-size: 16px; font-weight: 700;">Falar sobre agentes de venda e atendimento</a><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px;">[link do site da Solabs]</span></div></div></div></section>
+
+<!-- COMO SE CONECTA AO RESTO -->
+<section style="position: relative; background: #3A63FF; color: #FFFFFF; padding: clamp(96px, 11vw, 160px) clamp(16px, 3.5vw, 48px); overflow: clip;">
+<span aria-hidden="true" style="position: absolute; left: -120px; bottom: 90px; width: 300px; height: 200px; background: #001B2E; border-radius: 160px 160px 28px 28px; transform: rotate(-18deg); display: block;"></span>
+<div style="position: relative;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #FFFFFF; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Inteligência cross-vertical</p>
+<h2 class="nd-reveal" style="margin: 18px 0 0; font-size: clamp(48px, 6.4vw, 112px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800;">Como se conecta <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">ao resto.</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 28px 56px; margin-top: clamp(44px, 5vw, 72px);">
+<div class="nd-reveal" style="border-top: 2px solid #FFFFFF; padding-top: 16px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0;">O que esta frente entrega às outras</span><span style="font-size: clamp(24px, 2.4vw, 36px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700;">O AI Labs é a engenharia da casa: constrói e evolui o Arkhen e os sistemas que as outras frentes usam.</span></div>
+<div class="nd-reveal" style="border-top: 2px solid #FFFFFF; padding-top: 16px; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0;">O que recebe das outras</span><span style="font-size: clamp(24px, 2.4vw, 36px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700;">Clientes de marketing aproveitam o contexto que o Arkhen já organiza para começar um projeto de IA mais adiante.</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-top: 36px;">
+<p style="margin: 0; max-width: 32em; font-size: 17px; line-height: 1.5;">A passagem de conhecimento entre as verticais é o centro do modelo da Núcleo: o que uma aprende, as outras usam.</p>
+<a href="/como-operamos" style="font-size: 17px; font-weight: 700;">Como operamos →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 14px; margin-top: clamp(44px, 5vw, 72px);">
+<a class="nx-card" href="/servicos/dados-analytics" style="text-decoration: none; background: #EEF3F7; color: #001B2E; border-radius: 999px 999px 32px 32px; padding: 92px 34px 34px; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; justify-content: center;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Serviço relacionado</span><span style="font-size: clamp(34px, 3.6vw, 56px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 800;">Dados &amp; Analytics</span><span style="font-size: 16px; line-height: 1.45; opacity: 0.9;">Agentes dependem de dados íntegros.</span><span style="font-size: 15px; font-weight: 700;">Ver Dados &amp; Analytics →</span></a><a class="nx-card" href="/servicos/crm-automacao" style="text-decoration: none; background: #EEF3F7; color: #001B2E; border-radius: 32px 32px 999px 999px; padding: 34px 34px 92px; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; justify-content: center;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Serviço relacionado</span><span style="font-size: clamp(34px, 3.6vw, 56px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 800;">CRM &amp; automação</span><span style="font-size: 16px; line-height: 1.45; opacity: 0.9;">Automação de marketing de relacionamento.</span><span style="font-size: 15px; font-weight: 700;">Ver CRM &amp; automação →</span></a>
+</div>
+</div>
+</section>
+
+<!-- PROVA -->
+<section style="position: relative; background: #EEF3F7; color: #001B2E; padding: clamp(96px, 11vw, 160px) clamp(16px, 3.5vw, 48px) clamp(64px, 7vw, 100px);">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #4A6275; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Prova</p>
+<h2 class="nd-reveal" style="margin: 18px 0 0; font-size: clamp(40px, 5.2vw, 88px); line-height: 0.92; letter-spacing: -0.055em; font-weight: 800;">O que já <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">assinamos.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: clamp(40px, 5vw, 64px);">
+<div style="flex: 6 1 480px; min-height: 340px; border: 2px dashed #9DB4C8; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-sizing: border-box;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275;">Espaço reservado · case</span><span style="font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; max-width: 16em;">[Case de AI Labs: cliente, desafio, o que foi feito e resultado observado]</span><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #4A6275;">Entra aqui um case autorizado desta frente.</span></div><div style="flex: 4 1 320px; min-height: 340px; border: 2px dashed #9DB4C8; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-sizing: border-box;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275;">Espaço reservado · depoimento</span><span style="font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700;">[Depoimento de cliente de AI Labs: frase, nome, cargo e empresa]</span><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #4A6275;">Enquanto não houver, a seção pode sair do ar sem prejuízo da página.</span></div>
+</div>
+</section>
+
+<!-- PERGUNTAS -->
+<section style="position: relative; background: #EEF3F7; padding: clamp(40px, 5vw, 64px) clamp(16px, 3.5vw, 48px) clamp(96px, 11vw, 160px);">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start; border-top: 1px solid #9DB4C8; padding-top: clamp(48px, 6vw, 84px);">
+<div style="flex: 0 1 380px; min-width: 0;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #4A6275; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Antes de conversar</p>
+<h2 style="margin: 18px 0 0; font-size: clamp(40px, 4.6vw, 76px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 800;">Perguntas <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em;">diretas.</span></h2>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column;">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="3">
+<div style="border-top: 1px solid #9DB4C8;">
+<button type="button" onClick="{{f.pick}}" aria-expanded="{{f.on}}" style="font: inherit; color: inherit; background: none; border: 0; width: 100%; text-align: left; cursor: pointer; padding: 20px 0; min-height: 44px; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: clamp(19px, 1.7vw, 24px); font-weight: 700; letter-spacing: -0.02em;"><span>{{f.q}}</span><span aria-hidden="true" style="flex: none; font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 500;">{{f.sign}}</span></button>
+<p style="margin: 0; padding: 0 0 22px; max-width: 38em; font-size: 17px; line-height: 1.55; color: #2D4558; {{f.aStyle}}">{{f.a}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Empresas que atendemos" style="background: #EEF3F7; color: #001B2E; border-top: 1px solid #C9D6E0; border-bottom: 1px solid #C9D6E0; overflow: hidden; padding: 24px 0;"><div style="display: flex; width: max-content; align-items: center; gap: 48px; animation: nd-marquee 44s linear infinite; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; padding-left: 48px;"><span>B.blend</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>DHL</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Flamengo</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Taípe</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Dream Store</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>American Pet</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Marvel</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Meu Rodapé</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Sellbie</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Fluminense</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">B.blend</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">DHL</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Flamengo</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Taípe</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Dream Store</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">American Pet</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Marvel</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Meu Rodapé</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Sellbie</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Fluminense</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span></div></section>
+<section style="position: relative; background: #FF8DC6; color: #001B2E; padding: clamp(110px, 13vw, 190px) clamp(16px, 3.5vw, 48px) clamp(90px, 10vw, 140px); overflow: clip;"><svg aria-hidden="true" viewBox="0 -8 84 84" style="position: absolute; right: -2%; top: 8%; width: min(46vw, 640px); height: auto; aspect-ratio: 1 / 1; pointer-events: none;"><path class="nd-draw-scroll" pathLength="1" d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="#EEF3F7" stroke-width="5" stroke-linejoin="round"></path><path class="nd-draw-scroll" pathLength="1" d="M61 12L74 0" fill="none" stroke="#001B2E" stroke-width="5"></path></svg><div style="position: relative;"><h2 style="margin: 0; font-size: clamp(52px, 8vw, 150px); line-height: 0.86; letter-spacing: -0.06em; font-weight: 800; max-width: 9.6em;">Qual processo da sua empresa <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">já deveria rodar com IA?</span></h2><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; margin-top: clamp(44px, 5vw, 72px);"><a class="nx-btn" href="/contato" style="text-decoration: none; background: #001B2E; color: #EEF3F7; padding: 20px 30px; border-radius: 999px; font-size: 18px; font-weight: 700;">Fale com a Núcleo</a><p style="margin: 0; max-width: 30em; font-size: 17px; line-height: 1.5;">Conte o momento da sua empresa. A conversa começa pelo negócio e chega ao escopo de AI Labs que faz sentido para ele.</p></div></div></section>
+<footer style="background: #001B2E; color: #9DB4C8; padding: 72px clamp(16px, 3.5vw, 48px) 40px;"><p style="margin: 0; font-size: clamp(48px, 8vw, 140px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800; color: #EEF3F7;">Núcleo. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #FF8DC6;">Crescimento que se sustenta.</span></p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 28px 22px; margin-top: 64px; border-top: 1px solid rgba(238,243,247,0.14); padding-top: 32px;"><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Aquisição e visibilidade</span><a href="/servicos/midia-paga" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Mídia paga</a><a href="/servicos/seo" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">SEO</a><a href="/servicos/geo" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">GEO</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Marca e conteúdo</span><a href="/servicos/branding-design" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Branding &amp; Design</a><a href="/servicos/social-conteudo" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Social &amp; Conteúdo</a><a href="/servicos/campanhas-ativacoes" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Campanhas &amp; Ativações</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Experiência e conversão</span><a href="/servicos/sites-ecommerce" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Sites &amp; e-commerce</a><a href="/servicos/cro" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">CRO</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Relacionamento</span><a href="/servicos/crm-automacao" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">CRM &amp; automação</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Dados e mensuração</span><a href="/servicos/dados-analytics" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Dados &amp; Analytics</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Engenharia de IA</span><a href="/servicos/ai-labs" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">AI Labs</a></div></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; margin-top: 48px; font-size: 14px;"><nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 10px 28px;"><a href="/servicos" style="text-decoration: none;">Serviços</a><a href="/como-operamos" style="text-decoration: none;">Como operamos</a><a href="/arkhen" style="text-decoration: none;">Arkhen</a><a href="/conteudos" style="text-decoration: none;">Conteúdos</a><a href="/a-nucleo" style="text-decoration: none;">A Núcleo</a><a href="/a-nucleo" style="text-decoration: none;">Carreiras</a><a href="/contato" style="text-decoration: none;">Contato</a><a href="/contato" style="text-decoration: none;">Área do cliente</a><a href="/contato" style="text-decoration: none;">Privacidade</a></nav><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px;">© 2026 Núcleo · AI Marketing Agency · São Paulo</span></div></footer>
+<a href="https://wa.me/551151044880?text=Ol%C3%A1%2C%20N%C3%BAcleo%21%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20o%20marketing%20da%20minha%20empresa." target="_blank" rel="noopener" aria-label="Falar com a Núcleo pelo WhatsApp" title="Falar pelo WhatsApp" style="position: fixed; right: clamp(16px, 2vw, 28px); bottom: clamp(16px, 2vw, 28px); z-index: 61; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 12px 32px rgba(0,10,25,0.35);"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ menu: false, isStatic: true, tick: 0, steps: {} }, { faq: 0 });
+    this.onScroll = this.onScroll.bind(this);
+  }
+  componentDidMount() {
+    var self = this;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this._reduce = reduce;
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this._t = setTimeout(function () { self.measure(); }, 60);
+    this._t2 = setTimeout(function () { self.measure(); }, 700);
+    this.onMove = function (e) { self._mx = e.clientX; self._my = e.clientY; self._mAt = Date.now(); };
+    window.addEventListener('mousemove', this.onMove, { passive: true });
+    this._born = Date.now();
+    var tickMs = 0;
+    if (!reduce && tickMs) this._i = setInterval(function () { self.setState({ tick: self.state.tick + 1 }); }, tickMs);
+    if (!reduce) this.glowLoop();
+  }
+  glowLoop() {
+    var self = this;
+    var x = null, y = null;
+    var step = function () {
+      self._graf = requestAnimationFrame(step);
+      var el = document.getElementById('nx-glow');
+      if (!el) return;
+      var vh = window.innerHeight || 800;
+      if (vh > 1500 || document.hidden) return;
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh || r.width < 10) return;
+      var now = Date.now();
+      var t = (now - self._born) / 1000;
+      var inside = self._mAt && (now - self._mAt) < 2600 && self._mx >= r.left && self._mx <= r.right && self._my >= r.top && self._my <= r.bottom;
+      var tx, ty;
+      if (inside) { tx = self._mx - r.left; ty = self._my - r.top; }
+      else { tx = r.width * (0.64 + 0.2 * Math.sin(t * 0.31)); ty = r.height * (0.46 + 0.24 * Math.sin(t * 0.43 + 1)); }
+      if (x === null) { x = tx; y = ty; }
+      x += (tx - x) * 0.085; y += (ty - y) * 0.085;
+      el.style.setProperty('--gx', x.toFixed(1) + 'px');
+      el.style.setProperty('--gy', y.toFixed(1) + 'px');
+    };
+    step();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    clearTimeout(this._t); clearTimeout(this._t2); clearInterval(this._i);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._graf) cancelAnimationFrame(this._graf);
+    if (this.onMove) window.removeEventListener('mousemove', this.onMove);
+  }
+  onScroll() {
+    var self = this;
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(function () { self._raf = 0; self.measure(); });
+  }
+  measure() {
+    var de = document.documentElement;
+    var vh = window.innerHeight || 800;
+    var vw = window.innerWidth || 1440;
+    var scrollable = de.scrollHeight - vh > 40;
+    var isStatic = !!(this._reduce || vw < 900 || vh > 1500 || !scrollable);
+    var rs = de.style;
+    var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+    var steps = {};
+    var i, el, id, r, span, p, n, k;
+    var ps = document.querySelectorAll('[data-prog]');
+    for (i = 0; i < ps.length; i++) {
+      el = ps[i]; id = el.getAttribute('data-prog');
+      r = el.getBoundingClientRect(); span = r.height - vh;
+      p = isStatic ? 1 : (span <= 0 ? 1 : clamp(-r.top / span));
+      rs.setProperty('--p-' + id, p.toFixed(4));
+      n = parseInt(el.getAttribute('data-steps') || '0', 10);
+      if (n > 0) steps[id] = isStatic ? n - 1 : Math.min(n - 1, Math.floor(p * n * 0.9999));
+    }
+    var es = document.querySelectorAll('[data-enter]');
+    for (i = 0; i < es.length; i++) {
+      el = es[i]; id = el.getAttribute('data-enter');
+      r = el.getBoundingClientRect();
+      k = isStatic ? 1 : clamp((vh * 0.92 - r.top) / (vh * 0.62));
+      k = k * k * (3 - 2 * k);
+      rs.setProperty('--e-' + id, k.toFixed(4));
+    }
+    var prev = this.state.steps || {};
+    var changed = this.state.isStatic !== isStatic;
+    for (k in steps) { if (prev[k] !== steps[k]) changed = true; }
+    if (changed) this.setState({ isStatic: isStatic, steps: steps });
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var isStatic = st.isStatic;
+    var S = function (id, d) { var v = (st.steps || {})[id]; return (v === undefined || v === null) ? d : v; };
+    var base = {
+      toggleMenu: function () { self.setState({ menu: !self.state.menu }); },
+      menuStyle: st.menu ? 'display: block;' : '',
+      menuAria: st.menu ? 'true' : 'false',
+      menuSign: st.menu ? '×' : '+'
+    };
+    var page = (function () {
+
+      var fd = [
+        { q: 'Um projeto de IA exige contrato de marketing com a Núcleo?', a: 'Não. O AI Labs atende projetos independentes. Para clientes de marketing, os projetos aproveitam o contexto que o Arkhen já organiza.' },
+        { q: 'O que diferencia um agente de uma automação comum?', a: 'A automação segue um roteiro fixo. Um agente interpreta a situação, escolhe o próximo passo dentro das regras e registra o que fez. Usamos cada um onde faz sentido, sempre com pontos de aprovação humana.' },
+        { q: 'Por onde um projeto começa?', a: 'Por um mapeamento curto dos processos e dos dados disponíveis. Dele sai uma lista priorizada de oportunidades, com esforço e retorno estimados, antes de qualquer desenvolvimento.' }
+      ];
+      var faqs = fd.map(function (f, k) {
+        var open = st.faq === k;
+        return { q: f.q, a: f.a, on: open ? 'true' : 'false', sign: open ? '–' : '+', aStyle: open ? 'display: block;' : 'display: none;',
+          pick: function () { self.setState({ faq: self.state.faq === k ? -1 : k }); } };
+      });
+      return { faqs: faqs };
+
+    })();
+    return Object.assign(base, page || {});
+  }
+}
+</script>
+</body>
+</html>

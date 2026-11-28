@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Como operamos · Núcleo</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/_dc/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Instrument+Serif:ital@0;1&amp;family=Outfit:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#001B2E}
+a{color:inherit}a:hover{opacity:.8}
+@keyframes nd-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes nd-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nd-rise{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+@keyframes nd-fill{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes nd-open{from{clip-path:circle(0% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+@keyframes nd-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,141,198,.6)}50%{box-shadow:0 0 0 12px rgba(255,141,198,0)}}
+@keyframes nd-turn{from{transform:rotate(0deg)}to{transform:rotate(300deg)}}
+@keyframes nd-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes nd-unspin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes nd-lrise{from{opacity:0;transform:translateY(.55em)}to{opacity:1;transform:none}}
+@keyframes nd-crev{from{opacity:0;transform:translateY(64px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes nx-bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes nx-grow{from{transform:scale(.4)}to{transform:scale(1)}}
+@keyframes nx-wide{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.nd-fill{background:linear-gradient(90deg,#001B2E 0 50%,rgba(0,27,46,.13) 50% 100%);background-size:200% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx-fill-l{background:linear-gradient(90deg,#EEF3F7 0 50%,rgba(238,243,247,.16) 50% 100%);background-size:200% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.nd-hero-line{stroke-dasharray:1;animation:nd-draw 3.2s cubic-bezier(.16,1,.3,1) .2s both}
+.nd-dot{animation:nd-pulse 2.2s ease-in-out infinite}
+.nd-l{display:block;animation:nd-lrise 1.1s cubic-bezier(.16,1,.3,1) both}
+.nx-spin{animation:nd-spin 60s linear infinite}
+.nx-unspin{animation:nd-unspin 60s linear infinite}
+.nx-spin-b{animation:nd-unspin 90s linear infinite}
+.nx-unspin-b{animation:nd-spin 90s linear infinite}
+.nx-spin-c{animation:nd-spin 130s linear infinite}
+.nx-unspin-c{animation:nd-unspin 130s linear infinite}
+.nx-bob{animation:nx-bob 6s ease-in-out infinite}
+.nx-card{transition:translate .5s cubic-bezier(.2,.8,.2,1),scale .5s cubic-bezier(.2,.8,.2,1)}
+.nx-card:hover{translate:0 -9px;scale:1.008;opacity:1}
+.nx-row{transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.nx-row:hover{padding-left:20px;opacity:1}
+.nx-row .nx-go{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.nx-row:hover .nx-go{transform:translateX(10px) rotate(-43deg)}
+.nx-btn{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.nx-btn:hover{translate:0 -3px;opacity:1}
+.nx-nav a,.nx-nav button{position:relative}
+.nx-mega a{display:block;text-decoration:none;padding:7px 0;font-size:19px;font-weight:700;letter-spacing:-.02em;transition:padding .3s ease}
+.nx-mega a:hover{padding-left:10px;opacity:1}
+.nx-input{font:inherit;font-size:17px;color:#001B2E;background:#FFFFFF;border:1px solid #9DB4C8;border-radius:16px;padding:15px 16px;min-height:52px;box-sizing:border-box;width:100%}
+.nx-input:focus{outline:3px solid #3A63FF;outline-offset:1px;border-color:#3A63FF}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #3A63FF;outline-offset:3px}
+@supports (animation-timeline: view()){
+.nd-turn{animation:nd-turn linear both;animation-timeline:view()}
+.nd-crev{animation:nd-crev linear both;animation-timeline:view()}
+.nd-crev-1{animation-range:entry 0% entry 55%}
+.nd-crev-2{animation-range:entry 12% entry 70%}
+.nd-crev-3{animation-range:entry 24% entry 85%}
+.nd-reveal{animation:nd-rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+.nd-fill,.nx-fill-l{animation:nd-fill linear both;animation-timeline:view();animation-range:entry 70% cover 50%}
+.nd-open{animation:nd-open linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+.nd-draw-scroll{stroke-dasharray:1;animation:nd-draw linear both;animation-timeline:view();animation-range:entry 10% cover 55%}
+.nx-grow{animation:nx-grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+.nx-wide{transform-origin:left center;animation:nx-wide linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+}
+@media (max-width:900px){.nx-hide-m{display:none !important}.nx-stack-m{position:static !important;transform:none !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}.nd-fill,.nx-fill-l{background-position:0 0}}
+
+@keyframes nd-fade{from{opacity:0}to{opacity:1}}
+.nd-dots{animation:nd-fade 2.4s ease .3s both}
+@keyframes nd-tick{0%{opacity:0;scale:0 1}22%{opacity:1;scale:1 1}68%{opacity:1;scale:1 1}100%{opacity:0;scale:1 1}}
+@keyframes nd-say{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes nd-rule{from{border-top-color:rgba(255,141,198,0)}to{border-top-color:#FF8DC6}}
+.nd-luna-tick{position:absolute;left:9px;top:-5px;display:block;width:13px;height:3px;background:currentColor;rotate:-43deg;transform-origin:0 50%;opacity:0;animation:nd-tick linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+.nd-luna-tick-t{animation:nd-tick 2.4s ease 1.4s both;animation-timeline:auto}
+.nd-luna-say{animation:nd-say linear both;animation-timeline:view();animation-range:cover 14% cover 38%}
+.nd-luna-note{animation:nd-rule linear both;animation-timeline:view();animation-range:cover 14% cover 38%}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: #EEF3F7; color: #001B2E; overflow-x: clip;">
+
+<!-- HERO -->
+<section style="position: relative; background: #3A63FF; color: #FFFFFF; overflow: clip; min-height: min(100vh, 940px); display: flex; flex-direction: column;">
+<span aria-hidden="true" class="nd-turn" style="position: absolute; right: -150px; top: -170px; width: 460px; height: 460px; border-radius: 50%; border: 110px solid #001B2E; border-left-color: #FF8DC6; box-sizing: border-box; display: block;"></span>
+<header style="position: relative; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 22px clamp(16px, 3.5vw, 48px);"><a href="/" aria-label="Núcleo, página inicial" style="display: block; color: inherit;"><svg viewBox="0 0 267.5 90" width="118" height="40" role="img" aria-label="Núcleo" style="display: block;"><g transform="translate(4 10)" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linejoin="round"><path d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5"></path><path d="M61 12L74 0"></path><path d="M131 32C126 25 119 24 112 24C86 24 86 66 112 66C120 66 127 62 132 57"></path><path d="M146 7V69.5"></path><path d="M163 44H201C202 18 163 17 163 44C163 69 191 73 202 57"></path><ellipse cx="234.5" cy="45" rx="19" ry="21"></ellipse></g></svg></a><nav class="nx-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; font-size: 15px; font-weight: 500;"><button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuAria}}" aria-controls="nx-mega" style="font: inherit; font-size: 15px; font-weight: 500; color: inherit; background: none; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; display: flex; align-items: center; gap: 7px;">Serviços<span aria-hidden="true" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; display: inline-block; width: 10px;">{{menuSign}}</span></button><a href="/como-operamos" style="text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px;">Como operamos</a><a href="/arkhen" style="text-decoration: none;">Arkhen</a><a href="/conteudos" style="text-decoration: none;">Conteúdos</a><a href="/a-nucleo" style="text-decoration: none;">A Núcleo</a></nav><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;"><a href="/contato" style="text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; opacity: 0.8;">Área do cliente</a><a class="nx-btn" href="/contato" style="text-decoration: none; background: #EEF3F7; color: #001B2E; padding: 12px 18px; font-size: 14px; font-weight: 700; border-radius: 999px;">Fale com a Núcleo</a></div><div id="nx-mega" class="nx-mega" style="display: none; position: absolute; z-index: 30; left: clamp(16px, 3.5vw, 48px); right: clamp(16px, 3.5vw, 48px); top: calc(100% - 6px); background: #EEF3F7; color: #001B2E; border-radius: 32px; padding: clamp(22px, 2.6vw, 36px); box-shadow: 0 30px 70px rgba(0,10,25,0.45); box-sizing: border-box; {{menuStyle}}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 26px 22px;"><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #FF8DC6; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">01 · Aquisição e visibilidade</span><a href="/servicos/midia-paga">Mídia paga</a><a href="/servicos/seo">SEO</a><a href="/servicos/geo">GEO</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #3A63FF; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">02 · Marca e conteúdo</span><a href="/servicos/branding-design">Branding &amp; Design</a><a href="/servicos/social-conteudo">Social &amp; Conteúdo</a><a href="/servicos/campanhas-ativacoes">Campanhas &amp; Ativações</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #FF8DC6; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">03 · Experiência e conversão</span><a href="/servicos/sites-ecommerce">Sites &amp; e-commerce</a><a href="/servicos/cro">CRO</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #3A63FF; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">04 · Relacionamento</span><a href="/servicos/crm-automacao">CRM &amp; automação</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #FF8DC6; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">05 · Dados e mensuração</span><a href="/servicos/dados-analytics">Dados &amp; Analytics</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #3A63FF; padding-top: 12px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; padding-bottom: 6px;">06 · Engenharia de IA</span><a href="/servicos/ai-labs">AI Labs</a></div></div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 26px; border-top: 1px solid #C9D6E0; padding-top: 16px; font-size: 15px;"><span style="display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Todos os serviços operam com o mesmo squad e a mesma inteligência.</span><span style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700;"><a href="/servicos" style="display: inline; padding: 0; font-size: 15px;">Ver todos os serviços →</a><a href="/como-operamos" style="display: inline; padding: 0; font-size: 15px;">Como operamos →</a></span></div></div></header>
+<nav aria-label="Você está aqui" style="position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0 clamp(16px, 3.5vw, 48px); font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; color: #FFFFFF; font-variant-numeric: tabular-nums;"><a href="/" style="text-decoration: none;">Núcleo</a><span aria-hidden="true" style="opacity: 0.5;">/</span><span aria-current="page" style="opacity: 0.7;">Como operamos</span></nav>
+<div style="position: relative; z-index: 3; flex: 1; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px 56px; padding: clamp(36px, 6vh, 80px) clamp(16px, 3.5vw, 48px) clamp(44px, 7vh, 84px);">
+<div style="flex: 1 1 620px; min-width: 0;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #FFFFFF; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Como operamos</p>
+<h1 style="margin: 22px 0 0; font-size: clamp(54px, min(8.2vw, 14vh), 150px); line-height: 0.86; letter-spacing: -0.06em; font-weight: 800; max-width: 8.4em;"><span class="nd-l" style="animation-delay: 80ms;">Seu marketing</span><span class="nd-l" style="animation-delay: 170ms;">precisa saber</span><span class="nd-l" style="animation-delay: 260ms;">mais do que</span><span class="nd-l" style="animation-delay: 350ms; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #FF8DC6;">marketing.</span></h1>
+</div>
+<div style="flex: 0 1 30em; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<p style="margin: 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5;">A mídia decide melhor quando conhece a margem. O conteúdo acerta mais quando escuta a busca. Na Núcleo, especialistas e tecnologia proprietária operam cada vertical de marketing a partir de uma inteligência compartilhada sobre o negócio.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px;">
+<a class="nx-btn" href="/contato" style="text-decoration: none; background: #EEF3F7; color: #001B2E; padding: 17px 26px; border-radius: 999px; font-size: 16px; font-weight: 700;">Fale com a Núcleo</a>
+<a href="#co-modelo" style="font-size: 16px; font-weight: 600;">Ver o modelo ↓</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TENSÃO -->
+<section style="position: relative; padding: clamp(96px, 11vw, 160px) clamp(16px, 3.5vw, 48px); overflow: clip; background: #EEF3F7;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #4A6275; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>O que costuma acontecer</p>
+<h2 style="margin: 28px 0 0; font-size: clamp(48px, 7.6vw, 140px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800; max-width: 11em;"><span class="nd-fill">Decisão, execução e aprendizado costumam viver </span><span class="nd-fill" style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">em lugares separados.</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; margin-top: clamp(56px, 7vw, 100px);">
+<div class="nd-crev nd-crev-1" style="background: #FFFFFF; border-radius: 36px; padding: 28px; min-height: 320px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<span aria-hidden="true" style="display: flex; gap: 10px; align-items: center;"><span style="width: 44px; height: 44px; border-radius: 50%; background: #FF8DC6; display: block;"></span><span style="width: 44px; height: 44px; border-radius: 50%; background: #3A63FF; display: block; margin-left: 26px;"></span><span style="width: 44px; height: 44px; border-radius: 50%; background: #001B2E; display: block; margin-left: 26px;"></span></span>
+<span style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: clamp(34px, 3.4vw, 52px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 800;">Integrar</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Dados em uma ferramenta, histórico em outra, metas na cabeça de alguém. Juntar tudo consome o tempo que deveria ir para a decisão.</span></span>
+</div>
+<div class="nd-crev nd-crev-2" style="background: #FFFFFF; border-radius: 36px; padding: 28px; min-height: 320px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<span aria-hidden="true" style="display: flex; gap: 0; align-items: center;"><span style="width: 70px; height: 3px; background: #001B2E; transform: rotate(-43deg); display: block;"></span><span style="width: 70px; height: 3px; background: #3A63FF; transform: rotate(12deg); display: block;"></span><span style="width: 70px; height: 3px; background: #FF8DC6; transform: rotate(-80deg); display: block;"></span></span>
+<span style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: clamp(34px, 3.4vw, 52px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 800;">Coordenar</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Cada vertical otimiza o próprio indicador. O que uma descobre raramente chega às outras a tempo de mudar alguma coisa.</span></span>
+</div>
+<div class="nd-crev nd-crev-3" style="background: #FFFFFF; border-radius: 36px; padding: 28px; min-height: 320px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<span aria-hidden="true" style="display: flex; gap: 8px; align-items: flex-end;"><span style="width: 56px; height: 28px; border-radius: 999px 999px 0 0; background: #001B2E; display: block;"></span><span style="width: 56px; height: 28px; border-radius: 999px 999px 0 0; background: rgba(0,27,46,0.4); display: block;"></span><span style="width: 56px; height: 28px; border-radius: 999px 999px 0 0; background: rgba(0,27,46,0.14); display: block;"></span></span>
+<span style="display: flex; flex-direction: column; gap: 10px;"><span style="font-size: clamp(34px, 3.4vw, 52px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 800;">Lembrar</span><span style="font-size: 16px; line-height: 1.5; color: #2D4558;">Muda a campanha, muda a equipe, muda o fornecedor. A análise que já foi feita começa de novo.</span></span>
+</div>
+</div>
+<p class="nd-reveal" style="margin: 36px 0 0; max-width: 24em; font-size: clamp(22px, 2.1vw, 32px); line-height: 1.16; letter-spacing: -0.025em; font-weight: 700;">Três custos que quase nunca entram no orçamento de marketing. Aparecem no resultado.</p>
+</section>
+
+<!-- QUATRO CAPACIDADES -->
+<section id="co-modelo" style="position: relative; background: #001B2E; color: #EEF3F7; padding: clamp(100px, 12vw, 170px) clamp(16px, 3.5vw, 48px) clamp(80px, 9vw, 130px); isolation: isolate;"><span aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(circle, rgba(238,243,247,0.2) 1.3px, rgba(238,243,247,0) 2px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0) 34%, #000 90%); mask-image: linear-gradient(100deg, rgba(0,0,0,0) 34%, #000 90%); pointer-events: none; display: block;"></span>
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #9DB4C8; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>O modelo · quatro capacidades</p>
+<h2 style="margin: 26px 0 0; font-size: clamp(40px, 6vw, 108px); line-height: 0.94; letter-spacing: -0.055em; font-weight: 800;">
+<span class="nx-fill-l" style="display: block;">Compartilhada entre as frentes.</span>
+<span class="nx-fill-l" style="display: block;">Cross-vertical no raciocínio.</span>
+<span class="nx-fill-l" style="display: block;">Coordenada na execução.</span>
+<span style="display: block;"><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #FF8DC6;">Acumulada</span> <span class="nx-fill-l">ao longo do tempo.</span></span>
+</h2>
+<p class="nd-reveal" style="margin: 32px 0 0; max-width: 32em; font-size: 18px; line-height: 1.55; color: #C9D6E0;">Quatro capacidades que só funcionam juntas. Cada uma depende da anterior, e é a soma delas que muda a qualidade de uma decisão de marketing.</p>
+<div style="display: flex; flex-direction: column; gap: 22px; margin-top: clamp(56px, 7vw, 96px);">
+<article style="position: sticky; top: 90px; min-height: 400px; border-radius: 36px; padding: clamp(26px, 3vw, 44px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 48px; overflow: clip; box-shadow: 0 -18px 40px rgba(0,10,25,0.25); background: #EEF3F7; color: #001B2E;"><span aria-hidden="true" style="position: absolute; right: -60px; bottom: -150px; width: 380px; height: 380px; border-radius: 50%; display: block; background: #FF8DC6;"></span><div style="position: relative; flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">01</span><h3 style="margin: 0; font-size: clamp(42px, 5.2vw, 88px); line-height: 0.88; letter-spacing: -0.055em; font-weight: 800; max-width: 7em;">Inteligência compartilhada</h3></div><div style="position: relative; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; justify-content: flex-end;"><p style="margin: 0; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 700;">O conhecimento relevante fica acessível a todas as verticais e a todos os componentes autorizados da operação.</p><p style="margin: 0; border-top: 1px solid rgba(0,27,46,0.18); padding-top: 14px; display: flex; gap: 12px; align-items: baseline; font-size: 16px; line-height: 1.45;"><span style="flex: none; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; border-radius: 999px; padding: 4px 9px; background: #001B2E; color: #FF8DC6;">na prática</span><span>A decisão deixa de ficar restrita ao contexto de uma pessoa ou de um canal.</span></p><p style="margin: 0; border-top: 1px solid rgba(0,27,46,0.18); padding-top: 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.18;">Sem compartilhamento, a análise entre verticais não tem do que partir.</p></div></article><article style="position: sticky; top: 108px; min-height: 400px; border-radius: 36px; padding: clamp(26px, 3vw, 44px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 48px; overflow: clip; box-shadow: 0 -18px 40px rgba(0,10,25,0.25); background: #FF8DC6; color: #001B2E;"><span aria-hidden="true" style="position: absolute; right: -60px; bottom: -150px; width: 380px; height: 380px; border-radius: 50%; display: block; background: #3A63FF;"></span><div style="position: relative; flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">02</span><h3 style="margin: 0; font-size: clamp(42px, 5.2vw, 88px); line-height: 0.88; letter-spacing: -0.055em; font-weight: 800; max-width: 7em;">Inteligência cross-vertical</h3></div><div style="position: relative; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; justify-content: flex-end;"><p style="margin: 0; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 700;">A Luna e o squad analisam as relações entre as verticais de marketing e as informações do negócio.</p><p style="margin: 0; border-top: 1px solid rgba(0,27,46,0.2); padding-top: 14px; display: flex; gap: 12px; align-items: baseline; font-size: 16px; line-height: 1.45;"><span style="flex: none; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; border-radius: 999px; padding: 4px 9px; background: #001B2E; color: #EEF3F7;">na prática</span><span>O conhecimento conectado muda diagnósticos, prioridades e recomendações.</span></p><p style="margin: 0; border-top: 1px solid rgba(0,27,46,0.2); padding-top: 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.18;">Sem análise cross-vertical, conectar dados produz apenas relatórios mais completos.</p></div></article><article style="position: sticky; top: 126px; min-height: 400px; border-radius: 36px; padding: clamp(26px, 3vw, 44px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 48px; overflow: clip; box-shadow: 0 -18px 40px rgba(0,10,25,0.25); background: #3A63FF; color: #FFFFFF;"><span aria-hidden="true" style="position: absolute; right: -60px; bottom: -150px; width: 380px; height: 380px; border-radius: 50%; display: block; background: rgba(238,243,247,0.16);"></span><div style="position: relative; flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">03</span><h3 style="margin: 0; font-size: clamp(42px, 5.2vw, 88px); line-height: 0.88; letter-spacing: -0.055em; font-weight: 800; max-width: 7em;">Execução coordenada</h3></div><div style="position: relative; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; justify-content: flex-end;"><p style="margin: 0; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 700;">Decisões viram estratégias, tarefas e ações articuladas, com responsáveis e regras claras.</p><p style="margin: 0; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 14px; display: flex; gap: 12px; align-items: baseline; font-size: 16px; line-height: 1.45;"><span style="flex: none; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; border-radius: 999px; padding: 4px 9px; background: #EEF3F7; color: #001B2E;">na prática</span><span>A inteligência produz trabalho, além de apresentações e relatórios.</span></p><p style="margin: 0; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.18;">Sem execução coordenada, boas recomendações podem nunca virar ação.</p></div></article><article style="position: sticky; top: 144px; min-height: 400px; border-radius: 36px; padding: clamp(26px, 3vw, 44px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 28px 48px; overflow: clip; box-shadow: 0 -18px 40px rgba(0,10,25,0.25); background: #EEF3F7; color: #001B2E;"><span aria-hidden="true" style="position: absolute; right: -60px; bottom: -150px; width: 380px; height: 380px; border-radius: 50%; display: block; background: #3A63FF;"></span><div style="position: relative; flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px;">04</span><h3 style="margin: 0; font-size: clamp(42px, 5.2vw, 88px); line-height: 0.88; letter-spacing: -0.055em; font-weight: 800; max-width: 7em;">Inteligência acumulada</h3></div><div style="position: relative; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px; justify-content: flex-end;"><p style="margin: 0; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 700;">Decisões, execuções e resultados relevantes ficam registrados e voltam a ser usados nos ciclos seguintes.</p><p style="margin: 0; border-top: 1px solid rgba(0,27,46,0.18); padding-top: 14px; display: flex; gap: 12px; align-items: baseline; font-size: 16px; line-height: 1.45;"><span style="flex: none; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; border-radius: 999px; padding: 4px 9px; background: #001B2E; color: #FF8DC6;">na prática</span><span>O histórico vira referência operacional para as próximas decisões.</span></p><p style="margin: 0; border-top: 1px solid rgba(0,27,46,0.18); padding-top: 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.18;">Sem inteligência acumulada, o trabalho arrisca redescobrir o que já sabia.</p></div></article>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 56px; margin-top: clamp(64px, 8vw, 110px); border-top: 1px solid rgba(238,243,247,0.14); padding-top: 30px;">
+<p style="margin: 0; max-width: 20em; font-size: clamp(26px, 3vw, 46px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 800;">Resultado é a finalidade. Inteligência compartilhada é a estrutura. <span style="color: #FF8DC6;">Inteligência acumulada é a vantagem que se desenvolve com o tempo.</span></p>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 22em;">
+<span style="font-size: 17px; line-height: 1.5; color: #C9D6E0;">O que torna isso possível é uma infraestrutura que a Núcleo construiu.</span>
+<a href="/arkhen" style="font-size: 19px; font-weight: 700;">Conheça o Arkhen →</a>
+</div>
+</div>
+</section>
+
+<!-- CENÁRIOS -->
+<section style="position: relative; padding: clamp(96px, 11vw, 160px) clamp(16px, 3.5vw, 48px); overflow: clip; background: #FF8DC6; color: #001B2E;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px;">
+<div style="flex: 1 1 620px; min-width: 0;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #001B2E; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #001B2E; transform: rotate(-43deg);"></span>Cenários ilustrativos</p>
+<h2 class="nd-reveal" style="margin: 22px 0 0; font-size: clamp(48px, 6.4vw, 112px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800; max-width: 10em;">O raciocínio, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">passo a passo.</span></h2>
+</div>
+<p style="margin: 0; flex: 0 1 26em; font-size: 17px; line-height: 1.55;">Cinco situações fictícias para mostrar como um sinal vira decisão, ação e registro. Nenhuma usa dados de clientes, e cada uma mobiliza só as verticais que fazem sentido.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: clamp(44px, 5vw, 72px); align-items: stretch;">
+<div role="tablist" aria-label="Cenários" style="flex: 1 1 300px; max-width: 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{cens}}" as="c" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="font: inherit; text-align: left; cursor: pointer; border-radius: 22px; padding: 16px 18px; min-height: 64px; display: flex; flex-direction: column; gap: 4px; transition: background 300ms ease, color 300ms ease; {{c.style}}"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">{{c.n}}</span><span style="font-size: 19px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700;">{{c.nome}}</span></button>
+</sc-for>
+</div>
+
+<div style="flex: 3 1 560px; min-width: 0; background: #001B2E; color: #EEF3F7; border-radius: 36px 36px 120px 36px; padding: clamp(22px, 2.6vw, 36px) clamp(22px, 2.6vw, 36px) clamp(40px, 4vw, 56px); display: flex; flex-direction: column; gap: 22px;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;">
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #9DB4C8;">Ilustração fictícia · {{cenNome}}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px;">
+<sc-for list="{{verts}}" as="v" hint-placeholder-count="3">
+<span style="background: #EEF3F7; color: #001B2E; border-radius: 999px; padding: 4px 10px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px;">{{v}}</span>
+</sc-for>
+</span>
+</div>
+<ol aria-label="Etapas do raciocínio" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px;">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+<li style="display: flex;"><button type="button" onClick="{{s.pick}}" aria-current="{{s.cur}}" style="flex: 1; font: inherit; cursor: pointer; text-align: left; border-radius: 14px; padding: 10px 10px 12px; min-height: 64px; display: flex; flex-direction: column; gap: 6px; transition: background 300ms ease, color 300ms ease, opacity 300ms ease; {{s.style}}"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px;">{{s.n}}</span><span style="font-size: 13px; line-height: 1.15; font-weight: 700;">{{s.label}}</span></button></li>
+</sc-for>
+</ol>
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 12px; min-height: 190px;">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; color: #FF8DC6;"><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>{{stepLabel}}</span>
+<p style="margin: 0; font-size: clamp(24px, 2.5vw, 38px); line-height: 1.14; letter-spacing: -0.03em; font-weight: 700; max-width: 22em;">{{stepTxt}}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;">
+<button type="button" onClick="{{prev}}" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: #EEF3F7; border: 1px solid rgba(238,243,247,0.4); border-radius: 999px; padding: 13px 20px; min-height: 48px;">← Anterior</button>
+<button type="button" onClick="{{next}}" style="font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #FF8DC6; color: #001B2E; border: 1px solid #FF8DC6; border-radius: 999px; padding: 13px 22px; min-height: 48px;">{{nextLabel}}</button>
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #9DB4C8;">{{stepCount}}</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SQUAD E RESPONSABILIDADE -->
+<section style="position: relative; padding: clamp(96px, 11vw, 160px) clamp(16px, 3.5vw, 48px); overflow: clip; background: #EEF3F7;">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 64px;">
+<div style="flex: 1 1 560px; min-width: 0;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #4A6275; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Squad e responsabilidade</p>
+<h2 class="nd-reveal" style="margin: 22px 0 0; font-size: clamp(48px, 6.4vw, 112px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800;">O squad conduz. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #3A63FF;">E responde.</span></h2>
+</div>
+<p class="nd-reveal" style="margin: 0; flex: 0 1 30em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; color: #2D4558;">Cada cliente tem um squad de atendimento. A tecnologia amplia o que esse time consegue analisar, produzir e acompanhar. A responsabilidade pelo trabalho e pelos compromissos com você é das pessoas.</p>
+</div>
+<div style="margin-top: clamp(48px, 6vw, 84px); overflow-x: auto;">
+<div role="table" aria-label="Quem faz o quê" style="min-width: 900px; display: flex; flex-direction: column;">
+<div role="row" style="display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 10px; padding-bottom: 12px;">
+<span role="columnheader" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0; color: #4A6275; align-self: end;">Momento</span>
+<span role="columnheader" style="background: #001B2E; color: #EEF3F7; border-radius: 999px 999px 0 0; padding: 22px 20px 14px; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: -0.03em;">Agentes do Arkhen</span>
+<span role="columnheader" style="background: #FF8DC6; color: #001B2E; border-radius: 999px 999px 0 0; padding: 22px 20px 14px; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: -0.03em;">Luna</span>
+<span role="columnheader" style="background: #3A63FF; color: #FFFFFF; border-radius: 999px 999px 0 0; padding: 22px 20px 14px; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: -0.03em;">Squad Núcleo</span>
+</div>
+<div role="row" class="nd-reveal" style="display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 10px;"><span role="rowheader" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; padding: 18px 0; border-top: 1px solid #9DB4C8;">Estratégia</span><span role="cell" style="background: #001B2E; color: #EEF3F7; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(238,243,247,0.2);">Guardam metas, plano e histórico</span><span role="cell" style="background: #FF8DC6; color: #001B2E; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(0,27,46,0.22);">Traz as relações entre as verticais e o negócio</span><span role="cell" style="background: #3A63FF; color: #FFFFFF; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(255,255,255,0.3);">Define o rumo com você</span></div><div role="row" class="nd-reveal" style="display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 10px;"><span role="rowheader" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; padding: 18px 0; border-top: 1px solid #9DB4C8;">Análise</span><span role="cell" style="background: #001B2E; color: #EEF3F7; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(238,243,247,0.2);">Avaliam cada vertical todos os dias</span><span role="cell" style="background: #FF8DC6; color: #001B2E; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(0,27,46,0.22);">Relaciona o que cada agente encontrou</span><span role="cell" style="background: #3A63FF; color: #FFFFFF; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(255,255,255,0.3);">Lê o que os dados não mostram</span></div><div role="row" class="nd-reveal" style="display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 10px;"><span role="rowheader" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; padding: 18px 0; border-top: 1px solid #9DB4C8;">Decisão</span><span role="cell" style="background: #001B2E; color: #EEF3F7; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(238,243,247,0.2);">Propõem dentro das regras escritas</span><span role="cell" style="background: #FF8DC6; color: #001B2E; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(0,27,46,0.22);">Julga o que está sob a sua alçada</span><span role="cell" style="background: #3A63FF; color: #FFFFFF; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(255,255,255,0.3);">Aprova o que pede critério humano</span></div><div role="row" class="nd-reveal" style="display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 10px;"><span role="rowheader" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; padding: 18px 0; border-top: 1px solid #9DB4C8;">Criação</span><span role="cell" style="background: #001B2E; color: #EEF3F7; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(238,243,247,0.2);">Produzem em escala, no brand guide</span><span role="cell" style="background: #FF8DC6; color: #001B2E; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(0,27,46,0.22);">Leva ao Studio o que os dados pedem</span><span role="cell" style="background: #3A63FF; color: #FFFFFF; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(255,255,255,0.3);">Cria o conceito e dirige a arte</span></div><div role="row" class="nd-reveal" style="display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 10px;"><span role="rowheader" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; padding: 18px 0; border-top: 1px solid #9DB4C8;">Execução</span><span role="cell" style="background: #001B2E; color: #EEF3F7; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(238,243,247,0.2);">Executam o que foi autorizado</span><span role="cell" style="background: #FF8DC6; color: #001B2E; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(0,27,46,0.22);">Não executa: autoriza e acompanha</span><span role="cell" style="background: #3A63FF; color: #FFFFFF; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(255,255,255,0.3);">Conduz, revisa e ajusta</span></div><div role="row" class="nd-reveal" style="display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 10px;"><span role="rowheader" style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; letter-spacing: 0; padding: 18px 0; border-top: 1px solid #9DB4C8;">Resultado</span><span role="cell" style="background: #001B2E; color: #EEF3F7; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(238,243,247,0.2);">Medem o efeito de cada ação</span><span role="cell" style="background: #FF8DC6; color: #001B2E; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(0,27,46,0.22);">Registra o desfecho e o aprendizado</span><span role="cell" style="background: #3A63FF; color: #FFFFFF; padding: 16px 20px; font-size: 16px; line-height: 1.35; font-weight: 600; text-align: center; border-top: 1px solid rgba(255,255,255,0.3);">Responde pelo resultado</span></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 36px;">
+<span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px; color: #4A6275; padding-right: 8px;">No squad, conforme os serviços contratados:</span>
+<span style="border: 1px solid #001B2E; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600;">Gestão da conta</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600;">Estrategista</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600;">Especialista de mídia</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600;">Especialista de SEO &amp; GEO</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600;">Time de conteúdo</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600;">Direção de arte</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600;">Dados</span><span style="border: 1px solid #001B2E; border-radius: 999px; padding: 9px 15px; font-size: 15px; font-weight: 600;">Engenharia</span>
+</div>
+</section>
+
+<!-- LIMITES CLAROS -->
+<section style="position: relative; padding: clamp(96px, 11vw, 160px) clamp(16px, 3.5vw, 48px); overflow: clip; background: #001B2E; color: #EEF3F7; isolation: isolate;"><span aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(circle, rgba(238,243,247,0.2) 1.3px, rgba(238,243,247,0) 2px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0) 34%, #000 90%); mask-image: linear-gradient(100deg, rgba(0,0,0,0) 34%, #000 90%); pointer-events: none; display: block;"></span>
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #9DB4C8; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Limites claros</p>
+<h2 class="nd-reveal" style="margin: 22px 0 0; font-size: clamp(48px, 6.4vw, 112px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800;">O que não <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #FF8DC6;">prometemos.</span></h2>
+<p class="nd-reveal" style="margin: 30px 0 0; max-width: 31em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; color: #D5E3EF;">Um modelo de operação se conhece também pelos seus limites. Estes são os nossos, ditos antes da primeira reunião.</p>
+<ul style="list-style: none; margin: clamp(48px, 6vw, 84px) 0 0; padding: 0; display: flex; flex-direction: column;">
+<li class="nd-reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 48px; border-top: 1px solid rgba(238,243,247,0.18); padding: 22px 0;"><span style="position: relative; flex: 1 1 480px; font-size: clamp(30px, 3.8vw, 62px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800;"><span style="position: relative; display: inline-block;">Que toda decisão será certa.<span aria-hidden="true" class="nx-wide" style="position: absolute; left: -1%; right: -1%; top: 54%; height: 5px; background: #FF8DC6; display: block;"></span></span></span><span style="flex: 1 1 320px; max-width: 28em; font-size: 17px; line-height: 1.5; color: #C9D6E0;">O modelo melhora a informação por trás de cada decisão. Algumas ainda vão errar, e o registro existe para mostrar quais.</span></li><li class="nd-reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 48px; border-top: 1px solid rgba(238,243,247,0.18); padding: 22px 0;"><span style="position: relative; flex: 1 1 480px; font-size: clamp(30px, 3.8vw, 62px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800;"><span style="position: relative; display: inline-block;">Que o resultado cresce em linha reta.<span aria-hidden="true" class="nx-wide" style="position: absolute; left: -1%; right: -1%; top: 54%; height: 5px; background: #FF8DC6; display: block;"></span></span></span><span style="flex: 1 1 320px; max-width: 28em; font-size: 17px; line-height: 1.5; color: #C9D6E0;">Mercado, sazonalidade e concorrência continuam existindo. O que se acumula é a capacidade de decidir.</span></li><li class="nd-reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 48px; border-top: 1px solid rgba(238,243,247,0.18); padding: 22px 0;"><span style="position: relative; flex: 1 1 480px; font-size: clamp(30px, 3.8vw, 62px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800;"><span style="position: relative; display: inline-block;">Que a IA faz tudo.<span aria-hidden="true" class="nx-wide" style="position: absolute; left: -1%; right: -1%; top: 54%; height: 5px; background: #FF8DC6; display: block;"></span></span></span><span style="flex: 1 1 320px; max-width: 28em; font-size: 17px; line-height: 1.5; color: #C9D6E0;">O Arkhen cobre as verticais para as quais foi construído. Sites, CRO, CRM e tracking usam outros stacks de IA, com o mesmo squad.</span></li><li class="nd-reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 48px; border-top: 1px solid rgba(238,243,247,0.18); padding: 22px 0;"><span style="position: relative; flex: 1 1 480px; font-size: clamp(30px, 3.8vw, 62px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800;"><span style="position: relative; display: inline-block;">Que o contexto é completo.<span aria-hidden="true" class="nx-wide" style="position: absolute; left: -1%; right: -1%; top: 54%; height: 5px; background: #FF8DC6; display: block;"></span></span></span><span style="flex: 1 1 320px; max-width: 28em; font-size: 17px; line-height: 1.5; color: #C9D6E0;">A análise alcança o que foi conectado. Sem CRM ou ERP, a leitura de negócio é mais curta, e dizemos isso.</span></li><li class="nd-reveal" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 48px; border-top: 1px solid rgba(238,243,247,0.18); padding: 22px 0;"><span style="position: relative; flex: 1 1 480px; font-size: clamp(30px, 3.8vw, 62px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800;"><span style="position: relative; display: inline-block;">Que agentes decidem sozinhos.<span aria-hidden="true" class="nx-wide" style="position: absolute; left: -1%; right: -1%; top: 54%; height: 5px; background: #FF8DC6; display: block;"></span></span></span><span style="flex: 1 1 320px; max-width: 28em; font-size: 17px; line-height: 1.5; color: #C9D6E0;">A autonomia existe dentro de regras escritas. O que é novo, grande ou irreversível passa por uma pessoa.</span></li>
+</ul>
+</section>
+
+<!-- COMO COMEÇA -->
+<section style="position: relative; padding: clamp(96px, 11vw, 160px) clamp(16px, 3.5vw, 48px); overflow: clip; background: #EEF3F7;">
+<svg aria-hidden="true" viewBox="0 -8 84 84" style="position: absolute; right: -3%; top: 6%; width: min(40vw, 560px); height: auto; aspect-ratio: 1 / 1; pointer-events: none;"><path class="nd-draw-scroll" pathLength="1" d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="#FF8DC6" stroke-width="5" stroke-linejoin="round"></path><path class="nd-draw-scroll" pathLength="1" d="M61 12L74 0" fill="none" stroke="#001B2E" stroke-width="5"></path></svg>
+<div style="position: relative;">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #4A6275; "><span aria-hidden="true" style="display: inline-block; flex: none; width: 18px; height: 3px; background: #FF8DC6; transform: rotate(-43deg);"></span>Primeiros passos</p>
+<h2 class="nd-reveal" style="margin: 22px 0 0; font-size: clamp(48px, 6.4vw, 112px); line-height: 0.9; letter-spacing: -0.055em; font-weight: 800;">Como <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">começa.</span></h2>
+<ol style="list-style: none; margin: clamp(48px, 6vw, 84px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 14px; max-width: 1180px;">
+<li class="nx-card" style="background: #FFFFFF; color: #001B2E; border-radius: 999px 999px 28px 28px; padding: 74px 26px 28px; min-height: 330px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px;">01</span><span style="font-size: 30px; line-height: 0.98; letter-spacing: -0.04em; font-weight: 800;">Conversa</span><span style="font-size: 15px; line-height: 1.5; opacity: 0.92;">Entendemos o negócio, as metas e o que já foi tentado. A proposta vem depois.</span></li><li class="nx-card" style="background: #001B2E; color: #EEF3F7; border-radius: 28px; padding: 74px 26px 28px; min-height: 330px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px;">02</span><span style="font-size: 30px; line-height: 0.98; letter-spacing: -0.04em; font-weight: 800;">Leitura de entrada</span><span style="font-size: 15px; line-height: 1.5; opacity: 0.92;">Conectamos as fontes autorizadas e lemos o histórico disponível. A auditoria mostra o ponto de partida de cada vertical.</span></li><li class="nx-card" style="background: #3A63FF; color: #FFFFFF; border-radius: 28px; padding: 74px 26px 28px; min-height: 330px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px;">03</span><span style="font-size: 30px; line-height: 0.98; letter-spacing: -0.04em; font-weight: 800;">Plano</span><span style="font-size: 15px; line-height: 1.5; opacity: 0.92;">Metas, verba e prioridades viram marcos acompanhados todos os dias. O squad é formado pelos serviços contratados.</span></li><li class="nx-card" style="background: #FF8DC6; color: #001B2E; border-radius: 28px 28px 999px 999px; padding: 28px 26px 96px; min-height: 330px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px;">04</span><span style="font-size: 30px; line-height: 0.98; letter-spacing: -0.04em; font-weight: 800;">Operação</span><span style="font-size: 15px; line-height: 1.5; opacity: 0.92;">Agentes e especialistas entram no ritmo: análise diária, decisões registradas e conversas regulares com o seu time.</span></li>
+</ol>
+</div>
+</section>
+
+<section aria-label="Empresas que atendemos" style="background: #EEF3F7; color: #001B2E; border-top: 1px solid #C9D6E0; border-bottom: 1px solid #C9D6E0; overflow: hidden; padding: 24px 0;"><div style="display: flex; width: max-content; align-items: center; gap: 48px; animation: nd-marquee 44s linear infinite; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; padding-left: 48px;"><span>B.blend</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>DHL</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Flamengo</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Taípe</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Dream Store</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>American Pet</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Marvel</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Meu Rodapé</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Sellbie</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span>Fluminense</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">B.blend</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">DHL</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Flamengo</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Taípe</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Dream Store</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">American Pet</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Marvel</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Meu Rodapé</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Sellbie</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span><span aria-hidden="true">Fluminense</span><span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span></div></section>
+<section style="position: relative; background: #FF8DC6; color: #001B2E; padding: clamp(110px, 13vw, 190px) clamp(16px, 3.5vw, 48px) clamp(90px, 10vw, 140px); overflow: clip;"><svg aria-hidden="true" viewBox="0 -8 84 84" style="position: absolute; right: -2%; top: 8%; width: min(46vw, 640px); height: auto; aspect-ratio: 1 / 1; pointer-events: none;"><path class="nd-draw-scroll" pathLength="1" d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="#EEF3F7" stroke-width="5" stroke-linejoin="round"></path><path class="nd-draw-scroll" pathLength="1" d="M61 12L74 0" fill="none" stroke="#001B2E" stroke-width="5"></path></svg><div style="position: relative;"><h2 style="margin: 0; font-size: clamp(52px, 8vw, 150px); line-height: 0.86; letter-spacing: -0.06em; font-weight: 800; max-width: 9.6em;">Veja o modelo aplicado <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">ao seu negócio.</span></h2><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; margin-top: clamp(44px, 5vw, 72px);"><a class="nx-btn" href="/contato" style="text-decoration: none; background: #001B2E; color: #EEF3F7; padding: 20px 30px; border-radius: 999px; font-size: 18px; font-weight: 700;">Fale com a Núcleo</a><p style="margin: 0; max-width: 30em; font-size: 17px; line-height: 1.5;">Uma conversa para entender onde a sua operação decide com pouco contexto e o que mudaria com mais.</p></div></div></section>
+<footer style="background: #001B2E; color: #9DB4C8; padding: 72px clamp(16px, 3.5vw, 48px) 40px;"><p style="margin: 0; font-size: clamp(48px, 8vw, 140px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800; color: #EEF3F7;">Núcleo. <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: #FF8DC6;">Crescimento que se sustenta.</span></p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 28px 22px; margin-top: 64px; border-top: 1px solid rgba(238,243,247,0.14); padding-top: 32px;"><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Aquisição e visibilidade</span><a href="/servicos/midia-paga" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Mídia paga</a><a href="/servicos/seo" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">SEO</a><a href="/servicos/geo" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">GEO</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Marca e conteúdo</span><a href="/servicos/branding-design" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Branding &amp; Design</a><a href="/servicos/social-conteudo" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Social &amp; Conteúdo</a><a href="/servicos/campanhas-ativacoes" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Campanhas &amp; Ativações</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Experiência e conversão</span><a href="/servicos/sites-ecommerce" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Sites &amp; e-commerce</a><a href="/servicos/cro" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">CRO</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Relacionamento</span><a href="/servicos/crm-automacao" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">CRM &amp; automação</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Dados e mensuração</span><a href="/servicos/dados-analytics" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">Dados &amp; Analytics</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0;">Engenharia de IA</span><a href="/servicos/ai-labs" style="text-decoration: none; color: #EEF3F7; font-size: 15px;">AI Labs</a></div></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; margin-top: 48px; font-size: 14px;"><nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 10px 28px;"><a href="/servicos" style="text-decoration: none;">Serviços</a><a href="/como-operamos" style="text-decoration: none;">Como operamos</a><a href="/arkhen" style="text-decoration: none;">Arkhen</a><a href="/conteudos" style="text-decoration: none;">Conteúdos</a><a href="/a-nucleo" style="text-decoration: none;">A Núcleo</a><a href="/a-nucleo" style="text-decoration: none;">Carreiras</a><a href="/contato" style="text-decoration: none;">Contato</a><a href="/contato" style="text-decoration: none;">Área do cliente</a><a href="/contato" style="text-decoration: none;">Privacidade</a></nav><span style="font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 13.5px;">© 2026 Núcleo · AI Marketing Agency · São Paulo</span></div></footer>
+<a href="https://wa.me/551151044880?text=Ol%C3%A1%2C%20N%C3%BAcleo%21%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20o%20marketing%20da%20minha%20empresa." target="_blank" rel="noopener" aria-label="Falar com a Núcleo pelo WhatsApp" title="Falar pelo WhatsApp" style="position: fixed; right: clamp(16px, 2vw, 28px); bottom: clamp(16px, 2vw, 28px); z-index: 61; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 12px 32px rgba(0,10,25,0.35);"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":11600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ menu: false, isStatic: true, tick: 0, steps: {} }, { sc: 0, stp: 0 });
+    this.onScroll = this.onScroll.bind(this);
+  }
+  componentDidMount() {
+    var self = this;
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this._reduce = reduce;
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this._t = setTimeout(function () { self.measure(); }, 60);
+    this._t2 = setTimeout(function () { self.measure(); }, 700);
+    this.onMove = function (e) { self._mx = e.clientX; self._my = e.clientY; self._mAt = Date.now(); };
+    window.addEventListener('mousemove', this.onMove, { passive: true });
+    this._born = Date.now();
+    var tickMs = 0;
+    if (!reduce && tickMs) this._i = setInterval(function () { self.setState({ tick: self.state.tick + 1 }); }, tickMs);
+    if (!reduce) this.glowLoop();
+  }
+  glowLoop() {
+    var self = this;
+    var x = null, y = null;
+    var step = function () {
+      self._graf = requestAnimationFrame(step);
+      var el = document.getElementById('nx-glow');
+      if (!el) return;
+      var vh = window.innerHeight || 800;
+      if (vh > 1500 || document.hidden) return;
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh || r.width < 10) return;
+      var now = Date.now();
+      var t = (now - self._born) / 1000;
+      var inside = self._mAt && (now - self._mAt) < 2600 && self._mx >= r.left && self._mx <= r.right && self._my >= r.top && self._my <= r.bottom;
+      var tx, ty;
+      if (inside) { tx = self._mx - r.left; ty = self._my - r.top; }
+      else { tx = r.width * (0.64 + 0.2 * Math.sin(t * 0.31)); ty = r.height * (0.46 + 0.24 * Math.sin(t * 0.43 + 1)); }
+      if (x === null) { x = tx; y = ty; }
+      x += (tx - x) * 0.085; y += (ty - y) * 0.085;
+      el.style.setProperty('--gx', x.toFixed(1) + 'px');
+      el.style.setProperty('--gy', y.toFixed(1) + 'px');
+    };
+    step();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    clearTimeout(this._t); clearTimeout(this._t2); clearInterval(this._i);
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this._graf) cancelAnimationFrame(this._graf);
+    if (this.onMove) window.removeEventListener('mousemove', this.onMove);
+  }
+  onScroll() {
+    var self = this;
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(function () { self._raf = 0; self.measure(); });
+  }
+  measure() {
+    var de = document.documentElement;
+    var vh = window.innerHeight || 800;
+    var vw = window.innerWidth || 1440;
+    var scrollable = de.scrollHeight - vh > 40;
+    var isStatic = !!(this._reduce || vw < 900 || vh > 1500 || !scrollable);
+    var rs = de.style;
+    var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+    var steps = {};
+    var i, el, id, r, span, p, n, k;
+    var ps = document.querySelectorAll('[data-prog]');
+    for (i = 0; i < ps.length; i++) {
+      el = ps[i]; id = el.getAttribute('data-prog');
+      r = el.getBoundingClientRect(); span = r.height - vh;
+      p = isStatic ? 1 : (span <= 0 ? 1 : clamp(-r.top / span));
+      rs.setProperty('--p-' + id, p.toFixed(4));
+      n = parseInt(el.getAttribute('data-steps') || '0', 10);
+      if (n > 0) steps[id] = isStatic ? n - 1 : Math.min(n - 1, Math.floor(p * n * 0.9999));
+    }
+    var es = document.querySelectorAll('[data-enter]');
+    for (i = 0; i < es.length; i++) {
+      el = es[i]; id = el.getAttribute('data-enter');
+      r = el.getBoundingClientRect();
+      k = isStatic ? 1 : clamp((vh * 0.92 - r.top) / (vh * 0.62));
+      k = k * k * (3 - 2 * k);
+      rs.setProperty('--e-' + id, k.toFixed(4));
+    }
+    var prev = this.state.steps || {};
+    var changed = this.state.isStatic !== isStatic;
+    for (k in steps) { if (prev[k] !== steps[k]) changed = true; }
+    if (changed) this.setState({ isStatic: isStatic, steps: steps });
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var isStatic = st.isStatic;
+    var S = function (id, d) { var v = (st.steps || {})[id]; return (v === undefined || v === null) ? d : v; };
+    var base = {
+      toggleMenu: function () { self.setState({ menu: !self.state.menu }); },
+      menuStyle: st.menu ? 'display: block;' : '',
+      menuAria: st.menu ? 'true' : 'false',
+      menuSign: st.menu ? '×' : '+'
+    };
+    var page = (function () {
+
+      var labels = ['Sinal', 'Hipóteses', 'Informações consultadas', 'Leitura cross-vertical', 'Proposta', 'Aprovação e execução', 'Efeito observado', 'Registro'];
+      var data = [
+        { nome: 'A frequência do remarketing sobe', v: ['Mídia paga', 'SEO & GEO', 'Social & Conteúdo'], s: [
+          'A frequência do remarketing em Meta Ads sobe por três semanas. As mesmas pessoas veem os mesmos anúncios cada vez mais vezes.',
+          'Público pequeno demais, verba alta para o tamanho da base ou menos gente nova chegando ao site. A frequência, sozinha, não prova nenhuma delas.',
+          'Tamanho da audiência, alcance, gasto, sessões por origem no site e posições de busca do período.',
+          'A Luna encontra a relação: o tráfego orgânico de entrada caiu, e a base de remarketing encolheu junto. O problema aparece na mídia e nasce antes dela.',
+          'Campanha de prospecção que exclui quem já comprou, revisão das páginas que perderam posição e conteúdo sobre os temas que mais convertiam.',
+          'O squad define o que vai adiante. A campanha nova é decisão do especialista de mídia. Os agentes executam o que foi autorizado em cada vertical.',
+          'Nas semanas seguintes, a entrada de visitantes novos se recupera e a frequência volta à faixa normal da conta.',
+          'Fica guardado: neste cliente, frequência alta com audiência em queda aponta para aquisição, e a resposta envolveu três verticais.' ] },
+        { nome: 'O lead mais barato da conta', v: ['Mídia paga', 'CRM & automação', 'Dados & Analytics'], s: [
+          'O produto A entrega o menor custo por lead da conta, e a campanha dele recebe mais verba a cada semana.',
+          'O lead do produto A pode valer menos do que parece. Custo baixo e contribuição alta são coisas diferentes.',
+          'CRM, ERP, taxa de conversão em venda, margem por produto e as prioridades comerciais do trimestre.',
+          'A Luna cruza mídia e CRM: os leads do produto B custam mais, fecham mais e deixam mais margem.',
+          'Redistribuir parte da verba de A para B, ajustar a mensagem dos anúncios e acompanhar a receita por lead, além do custo.',
+          'Mover verba entre produtos altera o plano do mês: a decisão é do especialista, com o cliente. Aprovada, o agente de Mídia Paga executa.',
+          'O custo por lead da conta sobe um pouco. A receita por lead sobe mais.',
+          'O critério de otimização deste cliente passa a considerar a margem. A próxima decisão de verba já parte disso.' ] },
+        { nome: 'Um tema começa a crescer na busca', v: ['SEO', 'GEO', 'Social & Conteúdo', 'Mídia paga'], s: [
+          'A procura por um tema da categoria cresce de forma consistente. A marca ainda não tem uma página sobre ele.',
+          'Pode ser sazonalidade, uma notícia passageira ou uma mudança real no interesse do cliente.',
+          'Série histórica da busca, respostas de IA para as perguntas do tema, comentários nas redes e termos de pesquisa das campanhas.',
+          'A Luna vê o mesmo tema surgir em três lugares: na busca, nas perguntas feitas às IAs e nos comentários. O interesse é consistente.',
+          'Página dedicada, conteúdo de resposta direta para GEO, uma série curta para as redes e um teste de mídia com verba pequena.',
+          'O especialista de SEO aprova a pauta e o ângulo. O time de conteúdo produz. A mídia entra depois que a página está no ar.',
+          'A página começa a receber visitas orgânicas, e a marca passa a aparecer em parte das respostas de IA sobre o tema.',
+          'O registro guarda o intervalo entre o primeiro sinal e a publicação. Na próxima tendência, a operação sabe quanto tempo tem.' ] },
+        { nome: 'Tráfego estável, conversão em queda', v: ['CRO', 'Sites & e-commerce', 'Dados & Analytics', 'Mídia paga'], s: [
+          'As visitas se mantêm, e a taxa de conversão cai por duas semanas.',
+          'Uma página que quebrou, um evento de medição que parou de disparar, tráfego de pior qualidade ou uma mudança de preço.',
+          'Tracking, velocidade e erros das páginas, origem do tráfego, gravações de sessão e o que chegou ao CRM.',
+          'A conferência mostra que a medição está íntegra. A queda se concentra no celular, depois de uma atualização do formulário.',
+          'Corrigir o formulário, testar uma versão mais curta e segurar o aumento de verba até a conversão voltar.',
+          'O time de sites corrige. O especialista de CRO desenha o teste. Segurar a verba é decisão do especialista de mídia.',
+          'A conversão no celular volta ao patamar anterior. O teste do formulário curto segue aberto, ainda sem volume para concluir.',
+          'Dois registros: a causa da queda, confirmada, e o teste, inconclusivo até a janela fechar. Nenhum dos dois vira certeza antes da hora.' ] },
+        { nome: 'Uma anomalia de madrugada', v: ['Mídia paga', 'Dados & Analytics'], s: [
+          'Às 03:40, o gasto de uma campanha sai do ritmo previsto no plano do mês.',
+          'Erro de configuração, alteração feita por alguém na conta ou um pico legítimo de demanda.',
+          'Histórico de alterações da conta, plano de investimento, saldo e o comportamento normal daquela campanha.',
+          'A evidência é classificada pela gravidade e pela confiança. Uma alteração manual recente explica o desvio.',
+          'O agente propõe trazer o orçamento de volta ao plano. Desfazer uma alteração feita por uma pessoa pede decisão de uma pessoa.',
+          'O especialista recebe o alerta com o contexto e decide logo cedo. Aprovada a correção, o agente executa.',
+          'O gasto volta ao ritmo do plano no mesmo dia.',
+          'Ficam registrados o alerta, a causa, quem decidiu e em quanto tempo. O caminho inteiro pode ser refeito depois.' ] }
+      ];
+      var c = data[st.sc];
+      var cens = data.map(function (d, i) {
+        return { n: 'cenário 0' + (i + 1), nome: d.nome, on: i === st.sc ? 'true' : 'false', pick: function () { self.setState({ sc: i, stp: 0 }); },
+          style: i === st.sc ? 'background: #001B2E; color: #EEF3F7; border: 1px solid #001B2E;' : 'background: transparent; color: #001B2E; border: 1px solid rgba(0,27,46,0.45);' };
+      });
+      var steps = labels.map(function (l, i) {
+        var cur = i === st.stp, done = i < st.stp;
+        return { n: '0' + (i + 1), label: l, cur: cur ? 'step' : 'false', pick: function () { self.setState({ stp: i }); },
+          style: cur ? 'background: #FF8DC6; color: #001B2E; border: 1px solid #FF8DC6;' : (done ? 'background: #EEF3F7; color: #001B2E; border: 1px solid #EEF3F7;' : 'background: transparent; color: #EEF3F7; border: 1px solid rgba(238,243,247,0.3);') };
+      });
+      var last = st.stp >= labels.length - 1;
+      return {
+        cens: cens, cenNome: c.nome, verts: c.v, steps: steps,
+        stepLabel: '0' + (st.stp + 1) + ' · ' + labels[st.stp], stepTxt: c.s[st.stp],
+        stepCount: (st.stp + 1) + ' de ' + labels.length,
+        nextLabel: last ? 'Próximo cenário →' : 'Próximo passo →',
+        prev: function () { self.setState({ stp: Math.max(0, self.state.stp - 1) }); },
+        next: function () { var s = self.state; if (s.stp >= labels.length - 1) self.setState({ sc: (s.sc + 1) % data.length, stp: 0 }); else self.setState({ stp: s.stp + 1 }); }
+      };
+
+    })();
+    return Object.assign(base, page || {});
+  }
+}
+</script>
+</body>
+</html>
