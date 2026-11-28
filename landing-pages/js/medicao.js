@@ -1,6 +1,12 @@
-/* Medição da Núcleo: GA4 via gtag.js
- * Conta "SomosNucleo" (417652816) › propriedade "Somosnucleo" (566143578)
+/* Medição da Núcleo: GA4, Google Ads e pixel da Meta
+ * GA4: conta "SomosNucleo" (417652816) › propriedade "Somosnucleo" (566143578)
  * › fluxo da Web "Site Núcleo (somosnucleo.ai + LPs)", ID de métricas G-HD05J29BCT.
+ * Google Ads: AW-16749977565 (conta 668-844-5123). Todo lead (lead_contato_site, lead_direto_geo,
+ * lead_vsl_geo, lead_auditoria_geo) conta em "Lead - Site Núcleo", ação principal que entra nos lances.
+ * O clique no WhatsApp conta em "WhatsApp - Site Núcleo", ação secundária que serve só para observação.
+ * As duas ações são exclusivas do site novo. As do site antigo continuam como estavam.
+ * Meta: pixel 1523731624974717, com PageView em toda página, Lead nos leads e Contact no WhatsApp.
+ * As tags de mídia só disparam em somosnucleo.ai e nucleo-lps-geo.vercel.app (ou com ?midia_teste).
  *
  * Como funciona:
  * - Carrega o gtag.js numa camada própria (window.gaLayer). Assim, o window.dataLayer continua
@@ -17,10 +23,12 @@
  * - Os domínios cruzados (somosnucleo.ai e nucleo-lps-geo.vercel.app) ficam nas configurações
  *   da tag do Google no GA4 (contêiner GTM-N4TH3QH4), não aqui.
  *
- * O mesmo arquivo existe em js/medicao.js (site) e em landing-pages/js/medicao.js (LPs), que
- * são dois deploys. Mantenha as duas cópias iguais.
- * Se o site passar a usar um contêiner do Google Tag Manager com a tag do GA4, retire este
- * arquivo para não contar tudo em dobro. Os eventos do dataLayer continuam servindo ao GTM.
+ * As LPs (/auditoria-seo, /captura e /vsl) são servidas pelo próprio site e usam este arquivo.
+ * A cópia em landing-pages/js/medicao.js só serve ao deploy antigo das LPs
+ * (nucleo-lps-geo.vercel.app). Mantenha as duas iguais enquanto esse deploy existir.
+ * Se o site passar a usar um contêiner do Google Tag Manager com essas tags (GA4, Google Ads ou
+ * Meta), tire daqui o que for para o GTM, para não contar em dobro. Os eventos do dataLayer
+ * continuam servindo ao GTM.
  */
 (function () {
   'use strict';
@@ -31,15 +39,51 @@
   var CAMADA = 'gaLayer';
   var PARAMS = ['faixa_faturamento', 'faixa_investimento', 'qualificado', 'tem_pergunta'];
 
+  /* Mídia: só o necessário. */
+  var ADS = 'AW-16749977565';
+  var ADS_LEAD = ADS + '/Jbg0CP_Pt8EdEN2_gbM-';      // "Lead - Site Núcleo" (principal)
+  var ADS_WHATSAPP = ADS + '/mRDUCILQt8EdEN2_gbM-';  // "WhatsApp - Site Núcleo" (secundária)
+  var META_PIXEL = '1523731624974717';
+  var LEADS = { lead_contato_site: 1, lead_direto_geo: 1, lead_vsl_geo: 1, lead_auditoria_geo: 1 };
+  // As tags de mídia só disparam nos domínios de produção, para teste não entrar no sinal das
+  // campanhas. Em outro host, o que seria enviado aparece no console. ?midia_teste força o envio.
+  var MIDIA = /(^|\.)somosnucleo\.ai$|^nucleo-lps-geo\.vercel\.app$/.test(location.hostname) ||
+    /[?&]midia_teste\b/.test(location.search);
+
   var camada = window[CAMADA] = window[CAMADA] || [];
   function gtag() { camada.push(arguments); }
   gtag('js', new Date());
   gtag('config', ID);
+  if (MIDIA) gtag('config', ADS);
 
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID + '&l=' + CAMADA;
-  (document.head || document.documentElement).appendChild(s);
+  function carregar(src) {
+    var el = document.createElement('script');
+    el.async = true;
+    el.src = src;
+    (document.head || document.documentElement).appendChild(el);
+  }
+  carregar('https://www.googletagmanager.com/gtag/js?id=' + ID + '&l=' + CAMADA);
+
+  // Pixel da Meta (código base oficial). O PageView das navegações do blog (pushState) é automático.
+  if (MIDIA && !window.fbq) {
+    var fbq = window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments); else fbq.queue.push(arguments);
+    };
+    if (!window._fbq) window._fbq = fbq;
+    fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
+    carregar('https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL);
+    fbq('track', 'PageView');
+  }
+
+  function conversao(adsSendTo, metaEvento, metaParams) {
+    if (!MIDIA) {
+      if (window.console) console.info('[medição] não enviado (host de teste):', adsSendTo, metaEvento, metaParams || {});
+      return;
+    }
+    gtag('event', 'conversion', { send_to: adsSendTo });
+    window.fbq('track', metaEvento, metaParams || {});
+  }
 
   function valor(v) {
     if (typeof v === 'boolean') return v ? 'sim' : 'não';
@@ -63,6 +107,7 @@
       p.tem_pergunta = valor(!!msg.pergunta_ia.trim());
     }
     gtag('event', msg.event, p);
+    if (LEADS[msg.event]) conversao(ADS_LEAD, 'Lead', { content_name: msg.event });
   }
 
   var dl = window.dataLayer = window.dataLayer || [];
@@ -94,6 +139,7 @@
         // Botão só com ícone (ex.: o flutuante do WhatsApp): usa o aria-label ou o title.
         var texto = (a.textContent || '').replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || a.getAttribute('title') || '';
         gtag('event', CONTATOS[i][1], texto ? { link_text: texto.slice(0, 100) } : {});
+        if (CONTATOS[i][1] === 'clique_whatsapp') conversao(ADS_WHATSAPP, 'Contact');
         return;
       }
     }
