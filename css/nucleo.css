@@ -72,3 +72,62 @@
   .nd-dock-cta{flex:1;justify-content:space-between;height:52px;padding-left:20px}
   .nd-dock-wa{width:52px;height:52px;margin-left:auto}
 }
+
+/* ---------- Celular: cabeçalho com menu (js/mobile.js) ---------- */
+.nd-burger{display:none}
+@media (max-width:900px){
+  header.nd-head{flex-wrap:wrap !important;gap:0 10px !important;padding-top:14px !important;padding-bottom:14px !important}
+  header.nd-head>a:first-child svg{width:100px;height:34px}
+  /* o botão de contato fica na barra, ao lado do menu; "Área do cliente" vai para o rodapé */
+  header.nd-head>:nth-last-child(2){margin-left:auto}
+  header.nd-head>a[href="/contato"],header.nd-head .nx-btn{padding:10px 15px !important;font-size:13.5px !important;white-space:nowrap}
+  header.nd-head>div>a:not(.nx-btn){display:none !important}
+  .nd-burger{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;flex:none;width:44px;height:44px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nd-burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease}
+  .nd-menu-on .nd-burger span:first-child{transform:translateY(4.5px) rotate(45deg)}
+  .nd-menu-on .nd-burger span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+  header.nd-head nav[aria-label="Principal"]{display:none !important;order:10;flex:1 0 100%}
+  header.nd-head.nd-menu-on nav[aria-label="Principal"]{display:flex !important;flex-direction:column;flex-wrap:nowrap !important;align-items:stretch !important;gap:0 !important;margin-top:14px;border-top:1px solid rgba(128,140,155,.35)}
+  header.nd-head.nd-menu-on nav[aria-label="Principal"]>a,header.nd-head.nd-menu-on nav[aria-label="Principal"]>button{display:flex !important;justify-content:space-between;align-items:center;margin:0 !important;padding:15px 2px !important;min-height:0 !important;font-size:21px !important;font-weight:700 !important;letter-spacing:-.02em;border-bottom:1px solid rgba(128,140,155,.35) !important;text-align:left}
+}
+
+/* ---------- Celular: home sem rolagem sem fim (js/mobile.js liga a classe nd-m) ---------- */
+@media (max-width:900px){
+  /* O dia começa à meia-noite: os cartões viram um carrossel de arrastar; o relógio acompanha. */
+  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]{flex-wrap:nowrap !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px !important}
+  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]::-webkit-scrollbar{display:none}
+  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]>li{flex:0 0 min(78vw,320px) !important;scroll-snap-align:start}
+  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]::after{content:"";flex:0 0 1px}
+  .nd-m #nd-dia div[style*="aspect-ratio: 1 / 1"]{width:min(56vw,230px) !important;min-width:0 !important;margin:8px auto !important}
+  .nd-m #nd-dia div[style*="aspect-ratio: 1 / 1"] span[style*="font-size: 12.5px"]{font-size:11.5px !important;white-space:nowrap}
+
+  /* Arkhen: o diagrama cabe na tela e a etiqueta 04 sai de cima da linha. */
+  .nd-m #nd-arkhen div[style*="aspect-ratio: 84 / 98"]{flex:0 1 300px !important;min-width:0 !important;width:min(74vw,300px);margin-top:8px !important}
+  .nd-m #nd-arkhen span[style*="left: 85.12%"]{top:43% !important;left:84% !important}
+}
+@media (max-width:700px){
+  /* Frentes de serviço: sanfona no lugar dos cartões empilhados (que se cobriam). */
+  .nd-m #nd-servicos>div:last-child{gap:10px !important}
+  .nd-m #nd-servicos article{position:relative !important;top:auto !important;min-height:0 !important;padding:20px 22px !important;border-radius:26px !important;gap:0 !important;box-shadow:none !important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nd-m #nd-servicos article::after{content:"+";position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font:500 22px/1 'Outfit',sans-serif;transition:transform .25s ease}
+  .nd-m #nd-servicos article.nd-on::after{content:"–"}
+  .nd-m #nd-servicos article>div:first-of-type{flex:1 1 100% !important;gap:8px !important;padding-right:48px}
+  .nd-m #nd-servicos article>div:first-of-type>span:last-child{gap:6px !important}
+  .nd-m #nd-servicos article>div:first-of-type>span:last-child>span:first-child{font-size:34px !important;line-height:.95 !important}
+  .nd-m #nd-servicos article>div:first-of-type>span:last-child>span:last-child{font-size:19px !important}
+  .nd-m #nd-servicos article>div:last-of-type{display:none !important;flex:1 1 100% !important;margin-top:22px}
+  .nd-m #nd-servicos article.nd-on>div:last-of-type{display:flex !important}
+  .nd-m #nd-servicos article:not(.nd-on)>span[aria-hidden="true"]{display:none !important}
+  .nd-m #nd-servicos article:focus-visible{outline:2px solid #FF8DC6;outline-offset:3px}
+
+  /* Direção de arte e resultados: galerias de arrastar, com a peça seguinte aparecendo na borda. */
+  .nd-m .nd-cgrid,.nd-m div:has(>a.nd-open){display:flex !important;flex-wrap:nowrap !important;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .nd-m .nd-cgrid::-webkit-scrollbar,.nd-m div:has(>a.nd-open)::-webkit-scrollbar{display:none}
+  .nd-m .nd-cgrid>.nd-cpanel{flex:0 0 82vw !important;min-height:400px !important;scroll-snap-align:start;animation:none !important}
+  .nd-m div:has(>a.nd-open)>a.nd-open{flex:0 0 78vw !important;min-height:380px !important;scroll-snap-align:start;animation:none !important}
+}
+
+@media (max-width:480px){
+  /* Blog: o botão de revisão "SEO desta página" sobe para não ficar embaixo do botão fixo. */
+  .nd-com-dock .seo-btn{bottom:calc(80px + env(safe-area-inset-bottom,0px)) !important}
+}

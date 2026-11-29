@@ -11,7 +11,10 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   5. no rodapé, põe o link "Blog" (/blog) logo depois de "Conteúdos" (/conteudos);
   6. liga o botão fixo "Pedir proposta" + WhatsApp (js/cta.js) no site e no blog, fora do /contato,
      da 404 e das landings, e tira os "Fale com a Núcleo" repetidos no meio das seções: ficam o do
-     cabeçalho, o da abertura e o do fechamento.
+     cabeçalho, o da abertura e o do fechamento;
+  7. liga as interações do celular (js/mobile.js): menu do cabeçalho e, na home, carrosséis de
+     arrastar, sanfona das frentes e a linha do Arkhen;
+  8. em A Núcleo, põe a foto do Gabriel Müller (img/equipe) no lugar do arco com as iniciais.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
 """
 import glob
@@ -86,6 +89,8 @@ def pagina(caminho):
     rel = os.path.relpath(caminho, D)
     if not rel.startswith("landing-pages/") and rel not in ("contato.html", "404.html"):
         bloco += '<script defer src="/js/cta.js"></script>\n'
+    if not rel.startswith("landing-pages/") and rel != "404.html":
+        bloco += '<script defer src="/js/mobile.js"></script>\n'
     bloco += FIM + "\n"
     s, n = re.subn(r'(<meta charset="?utf-8"?\s*/?>\n?)', lambda m: m.group(1) + bloco, s, count=1, flags=re.I)
     if not n:
@@ -99,6 +104,8 @@ def pagina(caminho):
             s = s.replace(URL_A, URL_B)
     # 5. rodapé: "Conteúdos" leva a /conteudos e "Blog" vem logo depois, levando a /blog
     s = re.sub(r'(<nav aria-label="Rodapé".*?</nav>)', rodape, s, flags=re.S)
+    # 8. A Núcleo: a foto do Gabriel Müller entra no lugar do arco com as iniciais
+    s = GM_VAZIO.sub(GM_FOTO, s)
     # 6. "Fale com a Núcleo" repetidos: o botão fixo faz esse papel enquanto se rola a página
     s = tirar_ctas_do_meio(s)
     if s != o:
@@ -117,6 +124,17 @@ def rodape(m):
         nav = nav.replace('<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>',
                           '<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>' + BLOG, 1)
     return nav
+
+
+GM_VAZIO = re.compile(r'<span aria-hidden="true" style="aspect-ratio: 4 / 5; border-radius: 999px 999px 28px 28px; background: #FF8DC6;[^"]*">GM</span>')
+GM_FOTO = (
+    '<img loading="lazy" decoding="async" width="760" height="950" alt="Gabriel Müller, CEO da Núcleo" '
+    'sizes="(max-width: 700px) 92vw, 340px" '
+    'srcset="/img/equipe/gabriel-muller-m.webp 420w, /img/equipe/gabriel-muller.webp 760w" '
+    'src="/img/equipe/gabriel-muller.webp" '
+    'style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; '
+    'border-radius: 999px 999px 28px 28px; background: #FF8DC6;">'
+)
 
 
 CTA = r'<a href="/contato" style="[^"]*">Fale com a Núcleo</a>'
