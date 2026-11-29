@@ -1,0 +1,8 @@
+# Liga o certificado do Let's Encrypt no somosnucleo.ai e no www (desafio TLS-ALPN pelo Traefik).
+# Só usar depois que o DNS dos dois nomes (GoDaddy) apontar para a VPS: antes disso a validação
+# falha e conta contra o limite do Let's Encrypt.
+services:
+  web:
+    labels:
+      - "traefik.http.routers.somosnucleo.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.somosnucleo-www.tls.certresolver=mytlschallenge"

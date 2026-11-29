@@ -4,3 +4,4 @@ landing-pages/index.html
 landing-pages/robots.txt
 landing-pages/vercel.json
 deploy
+.env.local

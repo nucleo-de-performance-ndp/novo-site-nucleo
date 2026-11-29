@@ -1,22 +1,27 @@
 # Virada: somosnucleo.ai na VPS da Hostinger e o domínio antigo redirecionando
 
 O site sai da Vercel (que continua como prévia, fora do Google) e passa a ser servido pela VPS
-srv861921 (31.97.20.17), a mesma do n8n, atrás do Traefik. O nucleodeperformance.com.br, que hoje
-mostra o site antigo nessa mesma VPS (stack `ndp-site`), passa a redirecionar cada endereço para a
-página equivalente no somosnucleo.ai.
+srv861921 (KVM 4, 31.97.20.17), a mesma do n8n, atrás do Traefik do `/root/docker-compose.yml`. O
+nucleodeperformance.com.br, que hoje mostra o site antigo nessa mesma VPS (projeto Compose `nucleo`,
+em `/opt/nucleo-sites`), passa a redirecionar cada endereço para a página equivalente no somosnucleo.ai.
 
 ```
-Visitante → Traefik (HTTPS, HSTS) → stack "somosnucleo"
-             ├─ web: nginx com /opt/somosnucleo/current/public (deploy/vps/nginx.conf)
-             └─ api: Node com api/audit.js (deploy/vps/server.js), em /api/audit
+Visitante → Traefik (HTTPS, HSTS; rede root_default, resolver mytlschallenge)
+             └─ projeto Compose "somosnucleo" (/opt/somosnucleo)
+                 ├─ web: nginx com /opt/somosnucleo/current/public (deploy/vps/nginx.conf)
+                 └─ api: Node com api/audit.js (deploy/vps/server.js), em /api/audit
 ```
+
+Não pare o projeto `nucleo`: o router do hookauto (webhooks dos formulários, inclusive os do site
+novo) está no contêiner dele. Os redirects do domínio antigo passam na frente dele por prioridade.
 
 ## Antes: não muda nada para os visitantes
-1. Acesso: a chave SSH de quem publica precisa estar em `root@31.97.20.17`
-   (`ssh-copy-id -i ~/.ssh/id_ed25519.pub root@31.97.20.17`).
+1. Acesso: a chave SSH de quem publica precisa estar no root da VPS. Pelo hPanel, em VPS ›
+   Configurações › Chaves SSH, ou pela API da Hostinger (POST /api/vps/v1/virtual-machines/861921/ssh-keys).
 2. `deploy/vps/deploy.sh local`: monta a versão e confere tudo em contêineres locais.
-3. `deploy/vps/deploy.sh upload` e depois `deploy/vps/deploy.sh stage`: sobe a stack "no escuro" e
+3. `deploy/vps/deploy.sh upload` e depois `deploy/vps/deploy.sh stage`: sobe o projeto "no escuro" e
    confere direto na VPS, com o certificado padrão do Traefik.
+   Status em 28/11/2026: feito, com a conferência toda ok na VPS.
 
 ## A virada
 1. Na GoDaddy, em somosnucleo.ai › DNS:
@@ -28,7 +33,7 @@ Visitante → Traefik (HTTPS, HSTS) → stack "somosnucleo"
    Let's Encrypt no somosnucleo.ai e no www e confere tudo.
 3. `deploy/vps/deploy.sh antigo` (confirme com VIRAR): o nucleodeperformance.com.br e o www passam a
    redirecionar (301) para o somosnucleo.ai, mantendo UTMs e gclid. O DNS do domínio antigo não muda,
-   nem os subdomínios (hookauto, automacao, crm...).
+   nem os subdomínios (hookauto, automacao, painel, feeds...).
 
 ## Depois
 - Enviar um lead de teste real pelo /contato e conferir a planilha "[NDP] leads" e o RD CRM.
@@ -40,7 +45,7 @@ Visitante → Traefik (HTTPS, HSTS) → stack "somosnucleo"
 
 ## Voltar atrás
 - Domínio antigo de volta para o site antigo, na hora: `deploy/vps/deploy.sh desfaz-antigo`
-  (a stack `ndp-site` continua de pé).
+  (o projeto `nucleo` continua de pé).
 - Versão anterior do site novo: `deploy/vps/deploy.sh releases` e `deploy/vps/deploy.sh use <versão>`.
 - somosnucleo.ai de volta para a Vercel: na GoDaddy, apontar o DNS para a Vercel.
 

@@ -1,0 +1,24 @@
+# Domínio antigo: nucleodeperformance.com.br e www passam a ser atendidos por este projeto, que
+# redireciona (301) cada endereço para a página equivalente no somosnucleo.ai (ver redirects.tsv).
+# Prioridade 2000: vale sobre os routers do site antigo (projeto "nucleo", prioridade 1000) e sobre o
+# HostRegexp do painel. O contêiner antigo continua de pé, porque é nele que mora o router do hookauto
+# (webhooks dos formulários): não pare o projeto "nucleo". Tirar este arquivo do deploy devolve o
+# domínio ao site antigo na hora (deploy.sh desfaz-antigo). O DNS do domínio antigo já aponta para cá,
+# e os certificados dos dois nomes já existem no Traefik (um router por nome, como no projeto antigo).
+services:
+  web:
+    labels:
+      - "traefik.http.routers.somosnucleo-antigo.rule=Host(`nucleodeperformance.com.br`)"
+      - "traefik.http.routers.somosnucleo-antigo.entrypoints=websecure"
+      - "traefik.http.routers.somosnucleo-antigo.priority=2000"
+      - "traefik.http.routers.somosnucleo-antigo.tls=true"
+      - "traefik.http.routers.somosnucleo-antigo.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.somosnucleo-antigo.middlewares=somosnucleo-headers@docker"
+      - "traefik.http.routers.somosnucleo-antigo.service=somosnucleo"
+      - "traefik.http.routers.somosnucleo-antigo-www.rule=Host(`www.nucleodeperformance.com.br`)"
+      - "traefik.http.routers.somosnucleo-antigo-www.entrypoints=websecure"
+      - "traefik.http.routers.somosnucleo-antigo-www.priority=2000"
+      - "traefik.http.routers.somosnucleo-antigo-www.tls=true"
+      - "traefik.http.routers.somosnucleo-antigo-www.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.somosnucleo-antigo-www.middlewares=somosnucleo-headers@docker"
+      - "traefik.http.routers.somosnucleo-antigo-www.service=somosnucleo"

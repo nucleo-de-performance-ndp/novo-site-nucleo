@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# somosnucleo.ai — publicação na VPS da Hostinger (srv861921: Docker Swarm + Traefik).
+# somosnucleo.ai — publicação na VPS da Hostinger (srv861921: Docker Compose atrás do Traefik do /root).
 # Roteiro da virada e caminho de volta: deploy/vps/VIRADA.md
 #
 # uso: deploy/vps/deploy.sh <comando>
 #   local          monta a versão e testa nginx + api em contêineres locais (não toca na VPS)
 #   upload         envia uma versão nova para /opt/somosnucleo (com o site no ar, vale na hora)
-#   stage          sobe a stack "no escuro": responde na VPS, sem certificado real
+#   stage          sobe o projeto "no escuro": responde na VPS, sem certificado real
 #   live           espera o DNS do somosnucleo.ai apontar para a VPS e liga o certificado
 #   antigo         nucleodeperformance.com.br e www passam a redirecionar para o somosnucleo.ai
-#   desfaz-antigo  devolve o domínio antigo ao site antigo (stack ndp-site, que fica de pé)
+#   desfaz-antigo  devolve o domínio antigo ao site antigo (projeto "nucleo", que fica de pé)
 #   check          confere tudo direto na VPS
 #   dns            mostra para onde os nomes apontam (não muda nada)
 #   releases       lista as versões enviadas
@@ -18,13 +18,11 @@ set -euo pipefail
 AQUI="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$AQUI/../.." && pwd)"
 VPS=31.97.20.17
 VPS_USER=root
-STACK=somosnucleo
+PROJETO=somosnucleo   # projeto Compose: contêineres somosnucleo-web-1 e somosnucleo-api-1
 DIR=/opt/somosnucleo
 KEEP=5
-# Traefik da VPS (conferidos em 28/11/2026)
-TRAEFIK_NET="${TRAEFIK_NET:-PREENCHER}"
-TRAEFIK_ENTRY="${TRAEFIK_ENTRY:-websecure}"
-TRAEFIK_CERT="${TRAEFIK_CERT:-PREENCHER}"
+# Traefik da VPS (conferido em 28/11/2026): rede root_default, entrada websecure, resolver mytlschallenge.
+# Estão fixos em docker-compose.yml, compose.live.yml e compose.antigo.yml.
 
 ssh_vps() { ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes "$VPS_USER@$VPS" "$@"; }
 remote() { ssh_vps "$@" </dev/null; }
@@ -32,13 +30,13 @@ confirm() { [ "${YES:-}" = 1 ] && return; read -r -p "$1 Digite '$2' para contin
 estado() { remote "cat $DIR/estado 2>/dev/null || echo 'LIVE=0 ANTIGO=0'"; }
 flag() { estado | tr ' ' '\n' | grep "^$1=" | cut -d= -f2; }
 
-# deploy_stack <live 0|1> <antigo 0|1>
-deploy_stack() {
-  local f="-c $DIR/stack.yml"
-  [ "$1" = 1 ] && f="$f -c $DIR/stack.live.yml"
-  [ "$2" = 1 ] && f="$f -c $DIR/stack.antigo.yml"
-  remote "set -e; export TRAEFIK_NET='$TRAEFIK_NET' TRAEFIK_ENTRY='$TRAEFIK_ENTRY' TRAEFIK_CERT='$TRAEFIK_CERT'; docker stack deploy --detach=false $f $STACK >/dev/null; echo 'LIVE=$1 ANTIGO=$2' > $DIR/estado"
-  echo "Stack $STACK: certificado do somosnucleo.ai=$1, domínio antigo redirecionando=$2"
+# subir <live 0|1> <antigo 0|1>: recria os contêineres com os rótulos do Traefik de cada estado.
+subir() {
+  local f="-f docker-compose.yml"
+  [ "$1" = 1 ] && f="$f -f compose.live.yml"
+  [ "$2" = 1 ] && f="$f -f compose.antigo.yml"
+  remote "set -e; cd $DIR; docker compose $f up -d --wait --remove-orphans >/dev/null 2>&1 || { docker compose $f ps; exit 1; }; echo 'LIVE=$1 ANTIGO=$2' > estado"
+  echo "Projeto $PROJETO: certificado do somosnucleo.ai=$1, domínio antigo redirecionando=$2"
 }
 
 conferir_vps() {
@@ -68,7 +66,7 @@ case "${1:-}" in
     tmp="$(mktemp -d)"; trap 'docker rm -f sn-local-web sn-local-api >/dev/null 2>&1; docker network rm sn-local >/dev/null 2>&1; rm -rf "$tmp"' EXIT
     "$AQUI/montar.sh" "$tmp/current"; mkdir -p "$tmp/conf"; cp "$tmp/current/conf/"* "$tmp/conf/"
     docker network create sn-local >/dev/null
-    docker run -d --name sn-local-api --network sn-local --network-alias api -v "$tmp:/srv/somosnucleo:ro" node:22-alpine node /srv/somosnucleo/current/api/server.js >/dev/null
+    docker run -d --name sn-local-api --network sn-local --network-alias somosnucleo-api -v "$tmp:/srv/somosnucleo:ro" node:22-alpine node /srv/somosnucleo/current/api/server.js >/dev/null
     docker run -d --name sn-local-web --network sn-local -p 127.0.0.1:8091:80 -v "$tmp:/srv/somosnucleo:ro" -v "$tmp/conf:/etc/nginx/conf.d:ro" nginx:alpine >/dev/null
     sleep 2; docker exec sn-local-web nginx -t
     "$AQUI/conferir.sh" http --connect-to ::127.0.0.1:8091
@@ -79,23 +77,23 @@ case "${1:-}" in
     n="$(find "$tmp/$ver" -type f | wc -l | tr -d ' ')"
     echo "Enviando a versão $ver ($n arquivos)..."
     COPYFILE_DISABLE=1 tar -C "$tmp" --no-xattrs -czf - "$ver" | ssh_vps "set -e; mkdir -p $DIR/releases $DIR/conf; tar -xzf - --no-same-owner -C $DIR/releases; chmod -R a+rX $DIR/releases/$ver"
-    COPYFILE_DISABLE=1 tar -C "$AQUI" --no-xattrs -czf - stack.yml stack.live.yml stack.antigo.yml | ssh_vps "tar -xzf - --no-same-owner -C $DIR"
+    COPYFILE_DISABLE=1 tar -C "$AQUI" --no-xattrs -czf - docker-compose.yml compose.live.yml compose.antigo.yml | ssh_vps "tar -xzf - --no-same-owner -C $DIR"
     enviados="$(remote "find $DIR/releases/$ver -type f | wc -l")"
     [ "$enviados" = "$n" ] || { echo "Envio incompleto: $enviados de $n. A versão ativa não mudou."; exit 1; }
     # Troca atômica do "current", configuração do nginx da versão nova e limpeza das versões antigas.
     remote "set -e; cd $DIR; ln -sfn releases/$ver current.new; mv -T current.new current; cp current/conf/* conf/; cd releases; ls -1d 20* | sort | head -n -$KEEP | xargs -r rm -rf"
     echo "Versão $ver ativa em $DIR/current."
-    if remote "docker service inspect ${STACK}_web >/dev/null 2>&1"; then
-      remote "set -e; c=\$(docker ps -q -f name=${STACK}_web | head -1); docker exec \$c nginx -t && docker exec \$c nginx -s reload; docker service update --force --detach=false ${STACK}_api >/dev/null"
+    if remote "docker inspect ${PROJETO}-web-1 >/dev/null 2>&1"; then
+      remote "set -e; docker exec ${PROJETO}-web-1 nginx -t 2>/dev/null; docker exec ${PROJETO}-web-1 nginx -s reload 2>/dev/null; docker restart ${PROJETO}-api-1 >/dev/null"
       echo "Site no ar com a versão nova (nginx recarregado, api reiniciada)."
     else
-      echo "A stack ainda não existe na VPS: nada mudou para os visitantes. Próximo passo: stage."
+      echo "O projeto ainda não está rodando na VPS: nada mudou para os visitantes. Próximo passo: stage."
     fi
     ;;
   stage)
     [ "$(flag LIVE)" = 1 ] && { echo "O somosnucleo.ai já está com certificado real; use 'live' ou 'check'."; exit 1; }
     remote "test -e $DIR/current" || { echo "Rode 'upload' antes."; exit 1; }
-    deploy_stack 0 "$(flag ANTIGO)"
+    subir 0 "$(flag ANTIGO)"
     for _ in $(seq 1 20); do [ "$(curl -sk -o /dev/null -m 5 -w '%{http_code}' --resolve "somosnucleo.ai:443:$VPS" https://somosnucleo.ai/robots.txt)" = 200 ] && break; sleep 3; done
     conferir_vps
     ;;
@@ -108,7 +106,7 @@ case "${1:-}" in
       sleep 10
     done
     echo "DNS conferido."
-    deploy_stack 1 "$(flag ANTIGO)"
+    subir 1 "$(flag ANTIGO)"
     echo "Aguardando o certificado..."
     for i in $(seq 1 40); do
       curl -s -m 10 -o /dev/null --resolve "somosnucleo.ai:443:$VPS" https://somosnucleo.ai/ && curl -s -m 10 -o /dev/null --resolve "www.somosnucleo.ai:443:$VPS" https://www.somosnucleo.ai/ && { echo "Certificado válido."; break; }
@@ -120,19 +118,19 @@ case "${1:-}" in
   antigo)
     [ "$(flag LIVE)" = 1 ] || { echo "Ligue o somosnucleo.ai antes ('live'): o domínio antigo vai redirecionar para ele."; exit 1; }
     confirm "nucleodeperformance.com.br e www vão redirecionar para o somosnucleo.ai (o site antigo sai do ar para os visitantes)." VIRAR
-    deploy_stack 1 1
+    subir 1 1
     sleep 5; conferir_vps
     ;;
   desfaz-antigo)
-    deploy_stack "$(flag LIVE)" 0
-    echo "nucleodeperformance.com.br voltou para a stack antiga (ndp-site)."
+    subir "$(flag LIVE)" 0
+    echo "nucleodeperformance.com.br voltou para o site antigo (projeto nucleo)."
     ;;
   check) conferir_vps ;;
   dns) dns_ok && echo "somosnucleo.ai e www já apontam só para $VPS." || echo "Ainda não apontam só para $VPS." ;;
   releases) remote "cd $DIR && echo \"ativa: \$(readlink current)\" && ls -1 releases" ;;
   use)
     [ -n "${2:-}" ] || { echo "uso: deploy.sh use <versão>"; exit 1; }
-    remote "set -e; cd $DIR; test -d releases/$2; ln -sfn releases/$2 current.new; mv -T current.new current; cp current/conf/* conf/; c=\$(docker ps -q -f name=${STACK}_web | head -1); docker exec \$c nginx -s reload; docker service update --force --detach=false ${STACK}_api >/dev/null; echo \"ativa: \$(readlink current)\""
+    remote "set -e; cd $DIR; test -d releases/$2; ln -sfn releases/$2 current.new; mv -T current.new current; cp current/conf/* conf/; docker exec ${PROJETO}-web-1 nginx -s reload; docker restart ${PROJETO}-api-1 >/dev/null; echo \"ativa: \$(readlink current)\""
     ;;
   *) sed -n '2,15p' "$0"; exit 1 ;;
 esac
