@@ -20,6 +20,8 @@ for name,u in slug.items():
       "try { var fm = e && (e.currentTarget || e.target); fm = fm && fm.elements; if (window.nucleoLead && fm) window.nucleoLead({ origem: 'lead_contato_site', "
       "nome: fm.nome.value, email: fm.email.value, telefone: fm.telefone.value, empresa: fm.empresa.value, cargo: fm.cargo.value, "
       "site: fm.site.value, mensagem: fm.mensagem.value, investimento: fx[st.faixa] }); } catch (err) {} "+envio,1)
+    # Confirmação do envio: o canvas traz o texto do protótipo ("nada foi enviado").
+    s=s.replace("pronta para envio.</span>","enviada.</span>",1).replace("Isto é um protótipo: nada foi enviado. No site publicado, este é o momento em que a mensagem chega ao time comercial e a confirmação aparece aqui.","Recebemos o seu contato. Um especialista da Núcleo vai falar com você pelo e-mail ou pelo telefone que você deixou.",1)
   blobs|=set(re.findall(r'/_blob/([0-9a-f]{32})',s))
   s=re.sub(r'/_blob/([0-9a-f]{32})',r'/img/\1.jpg',s)
   s=re.sub(r'(?<=["\'])([A-Za-z0-9_-]+)\.dc\.html',lambda m: slug[m.group(1)],s)
