@@ -97,7 +97,7 @@ def pagina(caminho):
     if home:
         bloco += RETRATO
     rel = os.path.relpath(caminho, D)
-    if not rel.startswith("landing-pages/") and rel != "404.html":
+    if not rel.startswith("landing-pages/") and rel not in ("404.html", "privacidade.html"):
         bloco += '<script defer src="/js/mobile.js"></script>\n'
     bloco += FIM + "\n"
     s, n = re.subn(r'(<meta charset="?utf-8"?\s*/?>\n?)', lambda m: m.group(1) + bloco, s, count=1, flags=re.I)
@@ -165,6 +165,9 @@ def rodape(m):
     nav = m.group(1)
     nav = nav.replace('<a href="/blog" style="text-decoration: none;">Conteúdos</a>',
                       '<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>')
+    # "Privacidade" leva à política de privacidade (/privacidade), não ao Contato
+    nav = nav.replace('<a href="/contato" style="text-decoration: none;">Privacidade</a>',
+                      '<a href="/privacidade" style="text-decoration: none;">Privacidade</a>')
     if BLOG not in nav:
         nav = nav.replace('<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>',
                           '<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>' + BLOG, 1)

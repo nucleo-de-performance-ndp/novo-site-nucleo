@@ -32,6 +32,7 @@ igual "/landing-pages/vsl → /vsl" "$(destino "$NOVO/landing-pages/vsl")" "301 
 "${C[@]}" "$NOVO/vsl" | grep '<title>O maior case de GEO' >/dev/null && ok "/vsl é a landing" || bad "/vsl não é a landing"
 "${C[@]}" "$NOVO/contato" | grep 'src="/js/leads.js"' >/dev/null && ok "/contato carrega o envio de leads" || bad "/contato sem js/leads.js"
 "${C[@]}" "$NOVO/" | grep 'name="robots" content="noindex' >/dev/null && bad "home com noindex" || ok "home sem noindex"
+"${C[@]}" "$NOVO/" | grep 'href="/privacidade"' >/dev/null && ok "rodapé leva à política de privacidade" || bad "rodapé sem o link da política de privacidade"
 for p in /build.py /pos_build.py /vercel.json /.gitignore /.vercelignore /api/audit.js /deploy/vps/nginx.conf /landing-pages/js/medicao.js /landing-pages/index.html /404.html; do
   igual "$p não é público" "$(codigo "$NOVO$p")" 404
 done
