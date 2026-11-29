@@ -52,9 +52,10 @@ conferir_vps() {
 # O Let's Encrypt valida pelo DNS público: os dois nomes precisam apontar só para a VPS.
 dns_ok() {
   local ok=0 ns name ips
-  for ns in $(dig +short NS somosnucleo.ai) 1.1.1.1 8.8.8.8; do
+  # Servidores de nome da GoDaddy e o resolvedor público do Google (o 1.1.1.1 não responde em algumas redes).
+  for ns in $(dig +short NS somosnucleo.ai) 8.8.8.8; do
     for name in somosnucleo.ai www.somosnucleo.ai; do
-      ips="$(dig +short A "$name" "@$ns" | grep -E '^[0-9.]+$' | sort -u | tr '\n' ' ')"
+      ips="$(dig +short +time=3 +tries=2 A "$name" "@$ns" | grep -E '^[0-9.]+$' | sort -u | tr '\n' ' ')"
       [ "$ips" = "$VPS " ] || ok=1
       printf '  %-20s %-24s %s\n' "$name" "$ns" "${ips:-(nenhum)}"
     done
