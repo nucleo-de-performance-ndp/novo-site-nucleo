@@ -8,7 +8,10 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   2. põe no <head> o ícone, o preload das fontes e, nas páginas do canvas, o preload do React;
   3. troca as imagens JPG por WebP com srcset, carregadas só quando chegam perto da tela;
   4. na home, sorteia o retrato do hero já no <head> e o baixa com prioridade;
-  5. no rodapé, põe o link "Blog" (/blog) logo depois de "Conteúdos" (/conteudos).
+  5. no rodapé, põe o link "Blog" (/blog) logo depois de "Conteúdos" (/conteudos);
+  6. liga o botão fixo "Pedir proposta" + WhatsApp (js/cta.js) no site e no blog, fora do /contato,
+     da 404 e das landings, e tira os "Fale com a Núcleo" repetidos no meio das seções: ficam o do
+     cabeçalho, o da abertura e o do fechamento.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
 """
 import glob
@@ -80,6 +83,9 @@ def pagina(caminho):
         bloco += REACT
     if home:
         bloco += RETRATO
+    rel = os.path.relpath(caminho, D)
+    if not rel.startswith("landing-pages/") and rel not in ("contato.html", "404.html"):
+        bloco += '<script defer src="/js/cta.js"></script>\n'
     bloco += FIM + "\n"
     s, n = re.subn(r'(<meta charset="?utf-8"?\s*/?>\n?)', lambda m: m.group(1) + bloco, s, count=1, flags=re.I)
     if not n:
@@ -93,6 +99,8 @@ def pagina(caminho):
             s = s.replace(URL_A, URL_B)
     # 5. rodapé: "Conteúdos" leva a /conteudos e "Blog" vem logo depois, levando a /blog
     s = re.sub(r'(<nav aria-label="Rodapé".*?</nav>)', rodape, s, flags=re.S)
+    # 6. "Fale com a Núcleo" repetidos: o botão fixo faz esse papel enquanto se rola a página
+    s = tirar_ctas_do_meio(s)
     if s != o:
         open(caminho, "w", encoding="utf-8").write(s)
     return s != o
@@ -109,6 +117,34 @@ def rodape(m):
         nav = nav.replace('<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>',
                           '<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>' + BLOG, 1)
     return nav
+
+
+CTA = r'<a href="/contato" style="[^"]*">Fale com a Núcleo</a>'
+# A linha que só existe para segurar o botão e, na home, a faixa escura que só segura essa linha.
+LINHA = re.compile(
+    r'(<div style="background: #001B2E; padding: 0 [^"]*;">)?'
+    r'<div style="display: flex; justify-content: (?:flex-start|center); margin-top: [^"]*;">$'
+)
+
+
+def tirar_ctas_do_meio(s):
+    """Mantém o 1º (cabeçalho), o 2º (abertura) e o último (fechamento); tira os do meio.
+    Botão sozinho numa linha sai com a linha; botão ao lado de outro link sai sozinho."""
+    achados = list(re.finditer(CTA, s))
+    if len(achados) <= 3:
+        return s
+    for m in reversed(achados[2:-1]):
+        ini, fim = m.start(), m.end()
+        envolto = LINHA.search(s, max(0, ini - 400), ini)
+        if envolto and s.startswith("</div>", fim):
+            ini, fim = envolto.start(), fim + len("</div>")
+            if envolto.group(1):
+                if s.startswith("</div>", fim):
+                    fim += len("</div>")
+                else:
+                    ini = envolto.start() + len(envolto.group(1))
+        s = s[:ini] + s[fim:]
+    return s
 
 
 if __name__ == "__main__":

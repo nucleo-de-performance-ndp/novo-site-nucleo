@@ -49,3 +49,26 @@
 .prose code{overflow-wrap:anywhere}
 /* Tabela larga rola dentro da própria caixa, sem cortar a última coluna. */
 .prose .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- Botão fixo de contato (js/cta.js) ---------- */
+/* "Pedir proposta" + WhatsApp no canto inferior direito. O flutuante original do WhatsApp sai,
+   porque o dock traz o mesmo link. */
+.nd-com-dock a[href*="wa.me"][style*="position: fixed"]{display:none !important}
+.nd-dock{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:61;display:flex;align-items:center;gap:10px;pointer-events:none}
+.nd-dock>a{pointer-events:auto}
+.nd-dock-cta{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 10px 0 24px;border-radius:999px;background:#001B2E;color:#EEF3F7;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;letter-spacing:-0.01em;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px rgba(238,243,247,.16),0 12px 32px rgba(0,10,25,.35);opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+.nd-dock-cta span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#FF8DC6;color:#001B2E;font-size:18px;transition:transform .2s ease}
+.nd-dock-cta:hover span,.nd-dock-cta:focus-visible span{transform:translateX(3px)}
+.nd-dock-cta:focus-visible,.nd-dock-wa:focus-visible{outline:2px solid #FF8DC6;outline-offset:3px}
+.nd-dock-cta.nd-dock-on{opacity:1;transform:none;visibility:visible;transition:opacity .25s ease,transform .25s ease,visibility 0s}
+.nd-dock-wa{width:56px;height:56px;flex:none;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 12px 32px rgba(0,10,25,.35)}
+@media (prefers-reduced-motion:reduce){.nd-dock-cta,.nd-dock-cta span{transition:none}}
+@media (max-width:900px){
+  .nd-com-dock footer{padding-bottom:104px !important}
+}
+@media (max-width:480px){
+  /* No celular o "Pedir proposta" ocupa a largura que sobra ao lado do WhatsApp. */
+  .nd-dock{left:16px;right:16px;bottom:16px}
+  .nd-dock-cta{flex:1;justify-content:space-between;height:52px;padding-left:20px}
+  .nd-dock-wa{width:52px;height:52px;margin-left:auto}
+}
