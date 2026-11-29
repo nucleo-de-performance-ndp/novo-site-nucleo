@@ -127,11 +127,35 @@ def pagina(caminho):
     #     seções que passava de 84px vira var(--nd-r), definida no css/nucleo.css
     if canvas and not rel.startswith("landing-pages/"):
         s = re.sub(r'<section[^>]*>', ritmo, s)
+    # 12. home: a faixa de clientes mostra as logos (img/clientes/) no lugar dos nomes
+    if home:
+        s = FAIXA.sub(faixa_de_logos, s)
     # 6. "Fale com a Núcleo" repetidos no meio das seções
     s = tirar_ctas_do_meio(s)
     if s != o:
         open(caminho, "w", encoding="utf-8").write(s)
     return s != o
+
+
+# (arquivo, nome, proporção largura/altura) — as logos ficam em azul-marinho, sem Correios
+CLIENTES = [("bblend", "B.blend", 2.74), ("dhl", "DHL", 6.68), ("flamengo", "Flamengo", 1.0),
+            ("taipe", "Taípe", 2.17), ("dream-store", "Dream Store", 0.95), ("american-pet", "American Pet", 1.32),
+            ("marvel", "Marvel", 2.21), ("remax", "RE/MAX", 3.7), ("meu-rodape", "Meu Rodapé", 2.76),
+            ("sellbie", "Sellbie", 1.12), ("ie", "IE", 1.05), ("fluminense", "Fluminense", 0.91)]
+FAIXA = re.compile(r'(<section aria-label="Empresas que atendemos"[^>]*>\s*<div[^>]*>).*?(</div>\s*</section>)', re.S)
+TRACO = '<span aria-hidden="true" style="width: 14px; height: 3px; background: #FF8DC6; transform: rotate(-43deg); display: block;"></span>'
+
+
+def faixa_de_logos(m):
+    def logo(arq, nome, r, copia):
+        # logo larga fica mais baixa e logo quadrada mais alta, para todas pesarem parecido
+        h = max(24, min(46, round(56 / r ** 0.4)))
+        alt = "" if copia else nome
+        return (f'<img class="nd-logo" src="/img/clientes/{arq}.webp" alt="{alt}" width="{round(h * r)}" height="{h}" '
+                f'decoding="async" style="--h: {h}px;">')
+    lista = "".join(logo(*c, 0) + TRACO for c in CLIENTES)
+    copia = "".join(logo(*c, 1) + TRACO for c in CLIENTES)
+    return m.group(1) + "\n" + lista + "\n" + copia + "\n" + m.group(2)
 
 
 BLOG = '<a href="/blog" style="text-decoration: none;">Blog</a>'

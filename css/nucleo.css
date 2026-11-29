@@ -330,3 +330,7 @@ p.nd-reveal[style*="max-width: 17.5em"]>span:last-child{font-size:.56em;line-hei
   section:has(>span.nd-turn)>div>p.nd-reveal[style*="max-width: 19em"]{font-size:27px !important;line-height:1.1 !important}
   section:has(>span.nd-turn)>span.nd-turn[style*="right: -130px; top: -150px"]{width:220px !important;height:220px !important;border-width:52px !important;right:-110px !important;top:-120px !important}
 }
+
+/* Faixa de clientes: logos em azul-marinho no lugar dos nomes (pos_build, passo 12) */
+img.nd-logo{display:block;flex:none;height:var(--h);width:auto;opacity:.82}
+@media (max-width:700px){img.nd-logo{height:calc(var(--h)*.74)}}
