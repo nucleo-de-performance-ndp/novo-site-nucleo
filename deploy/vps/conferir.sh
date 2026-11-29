@@ -56,7 +56,8 @@ igual "www → domínio principal" "$(destino "$ESQ://www.somosnucleo.ai/contato
 if [ "${CONFERIR_ANTIGO:-1}" = 1 ]; then
 echo "== nucleodeperformance.com.br → somosnucleo.ai"
 igual "anúncio de SEO (/lp-cliente, utm_campaign=seo) → auditoria" "$(destino "$ANTIGO/lp-cliente?utm_source=google&utm_medium=cpc&utm_campaign=seo&utm_term=agencia%20de%20seo&gclid=teste")" "301 https://somosnucleo.ai/auditoria-seo?utm_source=google&utm_medium=cpc&utm_campaign=seo&utm_term=agencia%20de%20seo&gclid=teste"
-igual "anúncio de Mídia Paga (/lp-cliente, utm_campaign=midia-paga) → contato" "$(destino "$ANTIGO/lp-cliente?utm_source=google&utm_medium=cpc&utm_campaign=midia-paga&gclid=teste")" "301 https://somosnucleo.ai/contato?utm_source=google&utm_medium=cpc&utm_campaign=midia-paga&gclid=teste"
+igual "anúncio de Mídia Paga (/lp-cliente, utm_campaign=midia-paga) → auditoria" "$(destino "$ANTIGO/lp-cliente?utm_source=google&utm_medium=cpc&utm_campaign=midia-paga&gclid=teste")" "301 https://somosnucleo.ai/auditoria-seo?utm_source=google&utm_medium=cpc&utm_campaign=midia-paga&gclid=teste"
+igual "/lp-cliente com outra campanha → contato" "$(destino "$ANTIGO/lp-cliente?utm_campaign=outra")" "301 https://somosnucleo.ai/contato?utm_campaign=outra"
 igual "/lp-cliente-2 com utm_campaign=seo continua no contato" "$(destino "$ANTIGO/lp-cliente-2?utm_campaign=seo")" "301 https://somosnucleo.ai/contato?utm_campaign=seo"
 igual "/lp-cliente/" "$(destino "$ANTIGO/lp-cliente/")" "301 https://somosnucleo.ai/contato"
 igual "www do domínio antigo" "$(destino "$ESQ://www.nucleodeperformance.com.br/contrate-seo")" "301 https://somosnucleo.ai/servicos/seo"
