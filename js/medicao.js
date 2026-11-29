@@ -69,6 +69,9 @@
   function gtag() { camada.push(arguments); }
   gtag('js', new Date());
   gtag('config', ID);
+  // A tag do Google do Ads (GT-MBLKMNFV) está combinada com três propriedades GA4 que não são deste
+  // site; ao carregar o Ads, elas receberiam as visitas também. Aqui os dados vão só para o G-HD05J29BCT.
+  ['G-278GVMZVET', 'G-FCM8G8LHN7', 'G-SQ8824503M'].forEach(function (id) { window['ga-disable-' + id] = true; });
   if (MIDIA) gtag('config', ADS);
 
   function carregar(src) {
