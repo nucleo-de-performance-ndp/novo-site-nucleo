@@ -7,7 +7,8 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   1. tira as fontes do Google e liga as fontes hospedadas em /fonts (regras em /css/nucleo.css);
   2. põe no <head> o ícone, o preload das fontes e, nas páginas do canvas, o preload do React;
   3. troca as imagens JPG por WebP com srcset, carregadas só quando chegam perto da tela;
-  4. na home, sorteia o retrato do hero já no <head> e o baixa com prioridade.
+  4. na home, sorteia o retrato do hero já no <head> e o baixa com prioridade;
+  5. no rodapé, põe o link "Blog" (/blog) logo depois de "Conteúdos" (/conteudos).
 Os ajustes de layout para celular ficam em /css/nucleo.css.
 """
 import glob
@@ -90,9 +91,24 @@ def pagina(caminho):
         s = s.replace(RET_A, RET_B)
         if URL_B not in s:
             s = s.replace(URL_A, URL_B)
+    # 5. rodapé: "Conteúdos" leva a /conteudos e "Blog" vem logo depois, levando a /blog
+    s = re.sub(r'(<nav aria-label="Rodapé".*?</nav>)', rodape, s, flags=re.S)
     if s != o:
         open(caminho, "w", encoding="utf-8").write(s)
     return s != o
+
+
+BLOG = '<a href="/blog" style="text-decoration: none;">Blog</a>'
+
+
+def rodape(m):
+    nav = m.group(1)
+    nav = nav.replace('<a href="/blog" style="text-decoration: none;">Conteúdos</a>',
+                      '<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>')
+    if BLOG not in nav:
+        nav = nav.replace('<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>',
+                          '<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>' + BLOG, 1)
+    return nav
 
 
 if __name__ == "__main__":
