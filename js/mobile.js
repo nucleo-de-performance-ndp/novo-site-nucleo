@@ -10,8 +10,9 @@
  *     com o cartão da hora sempre na tela;
  *   - "Pergunte à Luna" (celular e desktop): a coluna da Luna trava e a rolagem passa pelas três
  *     perguntas, com a Luna "pensando" antes de cada resposta;
- *   - frentes de serviço: a pilha trava e cada frente se abre na sua vez (toque também abre);
- *   - direção de arte e resultados: a galeria trava e desliza de lado com a rolagem.
+ *   - frentes de serviço: o baralho do desktop, com o cartão de baixo encolhendo ao ser coberto;
+ *   - direção de arte: a galeria trava e desliza de lado com a rolagem;
+ *   - resultados (celular e desktop): os números do placar contam ao entrar na tela.
  *
  * Entra pelo pos_build.py em todas as páginas do site e do blog. Com "reduzir movimento" ligado
  * no aparelho, nada trava: as galerias ficam de arrastar e as frentes abrem por toque.
@@ -85,6 +86,8 @@
     if (!ol || ol.children.length < 2) return false;
     if (ol.__nd) return true;
     ol.__nd = true;
+    // o cartão da vez cresce com animação (css): ao terminar, a posição do carrossel é refeita
+    ol.addEventListener('transitionend', agendar);
     quadros.push(function () {
       if (!celular()) { sec.style.removeProperty('--nd-dia-x'); return; }
       var li = ol.children, horas = [], i;
@@ -152,53 +155,29 @@
     };
   }
 
-  /* ---------- Frentes de serviço: a pilha trava e cada frente abre na sua vez ---------- */
+  /* ---------- Frentes de serviço: o baralho ----------
+   Como no desktop, cada frente é um cartão completo que trava no topo e o seguinte sobe por cima.
+   No celular o cartão de baixo ainda encolhe e escurece conforme é coberto, deixando uma fresta de
+   cada um aparecendo no topo, como um baralho. O quanto cada cartão está coberto vai na variável
+   --nd-cobre (0 a 1); o css/nucleo.css faz o resto. */
   function servicos() {
     var sec = document.getElementById('nd-servicos');
-    var pilha = sec && sec.lastElementChild;
     var cards = sec ? sec.querySelectorAll('article') : [];
-    if (!cards.length || !pilha || pilha.tagName !== 'DIV') return false;
+    if (cards.length < 2) return false;
     if (sec.__nd) return true;
     sec.__nd = true;
-    pilha.classList.add('nd-pilha');
-    function abrir(alvo, fechaSeAberto) {
-      for (var i = 0; i < cards.length; i++) {
-        var on = cards[i] === alvo && !(fechaSeAberto && cards[i].classList.contains('nd-on'));
-        cards[i].classList.toggle('nd-on', on);
-        cards[i].setAttribute('aria-expanded', on ? 'true' : 'false');
-      }
-    }
-    for (var i = 0; i < cards.length; i++) (function (c) {
-      c.tabIndex = 0;
-      c.addEventListener('click', function (e) {
-        if (!celular() || (e.target.closest && e.target.closest('a'))) return;
-        abrir(c, true);
-      });
-      c.addEventListener('keydown', function (e) {
-        if (!celular() || e.target !== c || (e.key !== 'Enter' && e.key !== ' ')) return;
-        e.preventDefault(); abrir(c, true);
-      });
-    })(cards[i]);
-    abrir(cards[0]);
     if (reduz) return true;
-
-    var cabeca = pilha.previousElementSibling;
-    var p = percurso(pilha, function () { return celular() && window.innerWidth <= 700 ? cards.length * window.innerHeight * 0.34 : 0; });
-    function medir() {
-      pilha.classList.toggle('nd-trava', celular() && window.innerWidth <= 700);
-      p.ajustar();
-    }
-    medir();
-    window.addEventListener('resize', medir);
-    var vez = 0;
     quadros.push(function () {
-      if (!pilha.classList.contains('nd-trava') || !cabeca) return;
-      // referência estável (a altura da pilha muda quando uma frente abre): o fim do cabeçalho da seção
-      var topo = parseFloat(getComputedStyle(pilha).top) || 0;
-      var folga = parseFloat(getComputedStyle(pilha).marginTop) || 0;
-      var rolado = topo - (cabeca.getBoundingClientRect().bottom + folga);
-      var n = limite(Math.floor(rolado / (p.total() / cards.length)), 0, cards.length - 1);
-      if (n !== vez) { vez = n; abrir(cards[n]); }
+      var ativo = celular() && window.innerWidth <= 700;
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        if (!ativo || i === cards.length - 1) { c.style.removeProperty('--nd-cobre'); continue; }
+        var topo = parseFloat(getComputedStyle(c).top) || 0;
+        var prox = cards[i + 1].getBoundingClientRect().top;
+        // 0 enquanto o próximo está a mais de meia tela; 1 quando ele já cobriu este
+        var cobre = limite(1 - (prox - topo) / (window.innerHeight * 0.5), 0, 1);
+        c.style.setProperty('--nd-cobre', cobre.toFixed(3));
+      }
     });
     return true;
   }
@@ -303,23 +282,46 @@
     return true;
   }
 
+  /* ---------- Resultados: os números do placar contam ao entrar na tela (celular e desktop) ---------- */
+  function contagem() {
+    var alvos = document.querySelectorAll('a.nd-open>span>span:first-child');
+    if (!alvos.length) return false;
+    if (window.__ndConta) return true;
+    window.__ndConta = true;
+    if (reduz || !('IntersectionObserver' in window)) return true;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var el = e.target, final = el.__nd;
+        var m = /^([+]?)(\d+)(?:,(\d+))?(.*)$/.exec(final);
+        var casas = m[3] ? m[3].length : 0, alvo = parseFloat(m[2] + '.' + (m[3] || '0'));
+        var t0 = null, DUR = 1100;
+        (function passo(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / DUR), v = alvo * (1 - Math.pow(1 - k, 3));
+          el.textContent = k < 1 ? m[1] + v.toFixed(casas).replace('.', ',') + m[4] : final;
+          if (k < 1) requestAnimationFrame(passo);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    for (var i = 0; i < alvos.length; i++) {
+      var el = alvos[i], txt = el.textContent.trim();
+      if (!/^[+]?\d+(?:,\d+)?\D*$/.test(txt)) continue;   // só números (as manchetes ficam como estão)
+      el.__nd = txt;
+      io.observe(el);
+    }
+    return true;
+  }
+
   /* As páginas do canvas são montadas pelo React depois do carregamento: tenta até existir. */
   function iniciar() {
     raiz.classList.add('nd-m');
     if (!reduz) raiz.classList.add('nd-cenas');
     var home = location.pathname === '/' || /\/index\.html$/.test(location.pathname);
     var passos = home
-      ? [menu, arkhen, luna, dia, servicos, galeria('.nd-cgrid'), galeria('[data-nd-casos]')]
+      ? [menu, arkhen, luna, dia, servicos, galeria('.nd-cgrid'), contagem]
       : [menu];
-    if (home) {
-      // marca a galeria de resultados (não tem classe própria no canvas)
-      passos.unshift(function () {
-        var a = document.querySelector('a.nd-open');
-        if (!a) return false;
-        a.parentNode.setAttribute('data-nd-casos', '');
-        return true;
-      });
-    }
     var n = 0, t = setInterval(function () {
       passos = passos.filter(function (f) { try { return !f(); } catch (e) { return false; } });
       agendar();

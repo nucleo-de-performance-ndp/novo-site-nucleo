@@ -108,39 +108,36 @@
 }
 @keyframes nd-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:700px){
-  /* Frentes de serviço: a pilha trava e cada frente se abre na sua vez (toque também abre). */
-  .nd-m #nd-servicos .nd-pilha{gap:8px !important}
-  .nd-m #nd-servicos .nd-pilha.nd-trava{position:sticky;top:10px}
-  .nd-m #nd-servicos article{position:relative !important;top:auto !important;min-height:0 !important;padding:15px 18px !important;border-radius:24px !important;gap:0 !important;box-shadow:none !important;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .nd-m #nd-servicos article::after{content:"+";position:absolute;right:14px;top:11px;width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font:500 20px/1 'Outfit',sans-serif}
-  .nd-m #nd-servicos article.nd-on::after{content:"–"}
-  .nd-m #nd-servicos article>div:first-of-type{flex:1 1 100% !important;flex-direction:row !important;align-items:baseline !important;justify-content:flex-start !important;gap:10px !important;padding-right:40px}
-  .nd-m #nd-servicos article>div:first-of-type>span:first-child{font-size:13px !important;flex:none}
-  .nd-m #nd-servicos article>div:first-of-type>span:last-child{gap:6px !important;min-width:0}
-  .nd-m #nd-servicos article>div:first-of-type>span:last-child>span:first-child{font-size:27px !important;line-height:1 !important}
-  .nd-m #nd-servicos article>div:first-of-type>span:last-child>span:last-child{display:none;font-size:18px !important}
-  .nd-m #nd-servicos article.nd-on>div:first-of-type>span:last-child>span:last-child{display:block}
-  .nd-m #nd-servicos article>div:last-of-type{display:none !important;flex:1 1 100% !important;margin-top:14px;gap:10px !important}
-  .nd-m #nd-servicos article.nd-on>div:last-of-type{display:flex !important;animation:nd-entra .3s ease both}
-  .nd-m #nd-servicos article>div:last-of-type>div{padding-bottom:9px !important}
-  .nd-m #nd-servicos article>div:last-of-type>div>span:first-child{font-size:18px !important}
-  .nd-m #nd-servicos article>div:last-of-type>div>span:last-child{font-size:14px !important;line-height:1.35 !important}
-  .nd-m #nd-servicos article>div:last-of-type>p{margin-top:2px !important;font-size:14px !important;line-height:1.35 !important}
-  /* o círculo decorativo do canto cobria o texto no cartão estreito */
-  .nd-m #nd-servicos article>span[aria-hidden="true"]{display:none !important}
-  .nd-m #nd-servicos article:focus-visible{outline:2px solid #FF8DC6;outline-offset:3px}
-
-  /* Direção de arte e resultados: a galeria trava e desliza de lado com a rolagem.
+  /* Frentes de serviço: o baralho (js/mobile.js põe --nd-cobre). Cada cartão é completo, trava no
+     topo com uma fresta de 9px para cada um que já passou, e o de baixo encolhe e escurece. */
+  #nd-servicos>div:last-child{gap:18px !important}
+  #nd-servicos article{top:calc(14px + var(--nd-i, 0) * 9px) !important;min-height:0 !important;padding:24px 22px 26px !important;border-radius:30px !important;gap:20px !important;box-shadow:0 -14px 34px rgba(0,10,25,.32) !important;transform-origin:50% 0;transform:scale(calc(1 - var(--nd-cobre, 0) * .07));filter:brightness(calc(1 - var(--nd-cobre, 0) * .32));will-change:transform}
+  #nd-servicos article:nth-of-type(2){--nd-i:1}
+  #nd-servicos article:nth-of-type(3){--nd-i:2}
+  #nd-servicos article:nth-of-type(4){--nd-i:3}
+  #nd-servicos article:nth-of-type(5){--nd-i:4}
+  #nd-servicos article:nth-of-type(6){--nd-i:5}
+  #nd-servicos article>div:first-of-type{gap:14px !important}
+  #nd-servicos article>div:first-of-type>span:last-child>span:first-child{font-size:clamp(38px,11.2vw,46px) !important;line-height:.9 !important}
+  #nd-servicos article>div:first-of-type>span:last-child>span:last-child{font-size:20px !important}
+  #nd-servicos article>div:last-of-type{gap:12px !important}
+  #nd-servicos article>div:last-of-type>div{padding-bottom:11px !important}
+  #nd-servicos article>div:last-of-type>div>span:first-child{font-size:19px !important}
+  #nd-servicos article>div:last-of-type>div>span:last-child{font-size:14.5px !important;line-height:1.4 !important}
+  #nd-servicos article>div:last-of-type>p{font-size:14px !important;line-height:1.4 !important}
+  /* o arco decorativo fica só no canto de baixo, onde o último item (o link, curto) não chega */
+  #nd-servicos article>span[aria-hidden="true"]{width:170px !important;height:170px !important;right:-74px !important;bottom:-96px !important}
+  /* Direção de arte: a galeria trava e desliza de lado com a rolagem.
      Sem as cenas, fica de arrastar com o dedo. */
-  .nd-m .nd-cgrid,.nd-m div:has(>a.nd-open){display:flex !important;flex-wrap:nowrap !important;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
-  .nd-m .nd-cgrid::-webkit-scrollbar,.nd-m div:has(>a.nd-open)::-webkit-scrollbar{display:none}
+  .nd-m .nd-cgrid{display:flex !important;flex-wrap:nowrap !important;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .nd-m .nd-cgrid::-webkit-scrollbar{display:none}
   .nd-m .nd-cgrid>.nd-cpanel{flex:0 0 82vw !important;min-height:min(400px,62svh) !important;scroll-snap-align:start;animation:none !important}
-  .nd-m div:has(>a.nd-open)>a.nd-open{flex:0 0 78vw !important;min-height:min(380px,60svh) !important;scroll-snap-align:start;animation:none !important}
-  .nd-m .nd-cgrid.nd-trava,.nd-m div.nd-trava:has(>a.nd-open){position:sticky;overflow:visible !important;scroll-snap-type:none;transform:translateX(var(--nd-x,0px));will-change:transform}
+  .nd-m .nd-cgrid.nd-trava{position:sticky;overflow:visible !important;scroll-snap-type:none;transform:translateX(var(--nd-x,0px));will-change:transform}
   .nd-m section:has(>.nd-trava){overflow:clip !important}
 }
 @media (max-width:700px) and (max-height:740px){
-  .nd-m #nd-servicos article>div:last-of-type>div>span:last-child,.nd-m #nd-servicos article>div:last-of-type>p{display:none !important}
+  /* tela baixa: o cartão inteiro precisa caber; saem as descrições dos serviços */
+  #nd-servicos article>div:last-of-type>div>span:last-child{display:none !important}
 }
 
 
@@ -172,31 +169,57 @@
 footer>p:first-child>span[style*="Instrument Serif"],.nd-manifesto>p:last-child>span[style*="Instrument Serif"]{white-space:nowrap;font-size:min(1em,calc((100vw - 2 * clamp(16px,3.5vw,48px) - 16px) / 9.3))}
 
 /* ---------- Home: Arkhen × Squad Núcleo lado a lado no celular ----------
-   No desktop são dois círculos que se encontram. No celular viravam dois cartões empilhados e a
-   comparação se perdia. Vira uma grade: uma coluna para cada face e uma linha para cada dimensão
-   (Estratégia, Análise, Decisão, Criação, Resultado), alinhadas. Só CSS. */
+   No desktop são dois círculos que se encontram, com as dimensões entre eles. No celular vira uma
+   grade: uma coluna para cada face e uma linha para cada dimensão. O nome da dimensão fica numa
+   etiqueta no meio, entre as colunas (como no desktop), e o símbolo da Núcleo é o selo onde as duas
+   colunas se encontram. Só CSS; as posições são explícitas para as etiquetas poderem se sobrepor. */
 @media (max-width:900px){
-  #nd-coin.nd-coin{display:grid !important;grid-template-columns:1fr 1fr;grid-template-rows:repeat(7,auto);grid-auto-flow:column;column-gap:8px;row-gap:0;width:100% !important}
-  #nd-coin>.nd-face,#nd-coin>.nd-face>.nd-face-body{display:contents !important}
-  #nd-coin .nd-face-body>*{box-sizing:border-box;margin:0 !important;padding:12px 14px !important;text-align:left}
-  #nd-coin>.nd-face:first-child .nd-face-body>*{background:#3A63FF;color:#FFFFFF}
-  #nd-coin>.nd-face:nth-child(2) .nd-face-body>*{background:#FF8DC6;color:#001B2E}
-  #nd-coin .nd-fhead{height:auto !important;margin:0 !important;padding:18px 14px 14px !important;border-radius:24px 24px 0 0;display:flex !important;flex-direction:column;justify-content:flex-end !important;align-items:flex-start !important;gap:6px !important}
-  #nd-coin .nd-fhead>span:last-child{font-size:clamp(23px,6.4vw,30px) !important;line-height:.95 !important}
-  #nd-coin .nd-ffoot{height:auto !important;border-radius:0 0 24px 24px;padding:12px 14px 18px !important;font-size:12px}
-  #nd-coin .nd-frow{width:100% !important;height:auto !important;white-space:normal !important;display:flex !important;flex-direction:column;justify-content:flex-start !important;align-items:flex-start !important;gap:4px;font-size:14.5px !important;line-height:1.3;border-bottom:0 !important}
-  #nd-coin .nd-who{display:block !important;opacity:.78;font-size:11.5px !important}
-  #nd-coin .nd-lens,#nd-coin .nd-moments,#nd-coin .nd-coin-sym{display:none !important}
+  #nd-coin.nd-coin{display:grid !important;grid-template-columns:1fr 1fr;grid-template-rows:repeat(7,auto);column-gap:6px;row-gap:0;width:100% !important;margin-top:56px !important;position:relative}
+  #nd-coin>.nd-face,#nd-coin>.nd-face>.nd-face-body,#nd-coin>.nd-moments{display:contents !important}
+  #nd-coin .nd-face-body>*{box-sizing:border-box;margin:0 !important;text-align:center;align-items:center !important}
+  #nd-coin>.nd-face:first-child .nd-face-body>*{grid-column:1;background:#3A63FF;color:#FFFFFF}
+  #nd-coin>.nd-face:nth-child(2) .nd-face-body>*{grid-column:2;background:#FF8DC6;color:#001B2E}
+  #nd-coin .nd-face-body>:nth-child(1){grid-row:1}
+  #nd-coin .nd-face-body>:nth-child(2){grid-row:2}
+  #nd-coin .nd-face-body>:nth-child(3){grid-row:3}
+  #nd-coin .nd-face-body>:nth-child(4){grid-row:4}
+  #nd-coin .nd-face-body>:nth-child(5){grid-row:5}
+  #nd-coin .nd-face-body>:nth-child(6){grid-row:6}
+  #nd-coin .nd-face-body>:nth-child(7){grid-row:7}
+  /* cabeçalho: mesma estrutura nas duas colunas, nome numa linha */
+  #nd-coin .nd-fhead{height:auto !important;padding:40px 10px 22px !important;border-radius:28px 28px 0 0;display:flex !important;flex-direction:column;justify-content:flex-start !important;gap:6px !important}
+  #nd-coin .nd-fhead>span:first-child{font-size:11.5px !important;opacity:.82}
+  #nd-coin .nd-fhead>span:last-child{font-size:clamp(19px,5.5vw,25px) !important;line-height:1 !important;white-space:nowrap}
+  /* linhas: o texto centralizado; o nome da dimensão sai do cartão e vai para a etiqueta do meio */
+  #nd-coin .nd-frow{width:100% !important;height:auto !important;white-space:normal !important;display:flex !important;flex-direction:column;justify-content:center !important;padding:26px 12px 18px !important;font-size:14px !important;line-height:1.3;font-weight:600;border-bottom:0 !important}
+  #nd-coin>.nd-face:first-child .nd-frow{border-top-color:rgba(255,255,255,.22) !important}
+  #nd-coin>.nd-face:nth-child(2) .nd-frow{border-top-color:rgba(0,27,46,.16) !important}
+  #nd-coin .nd-who{display:none !important}
+  #nd-coin .nd-ffoot{height:auto !important;border-radius:0 0 28px 28px;padding:14px 10px 24px !important;font-size:11.5px !important;line-height:1.4;opacity:1}
+  #nd-coin .nd-ffoot>span{opacity:.82}
+  /* etiquetas das dimensões, sobre a linha que separa uma da outra, no meio das duas colunas */
+  #nd-coin>.nd-moments>span[aria-hidden="true"]{display:none !important}
+  #nd-coin>.nd-moments>span{grid-column:1 / -1;justify-self:center;align-self:start;z-index:2;height:auto !important;transform:translateY(-50%);background:#001B2E;color:#EEF3F7;border-radius:999px;padding:5px 11px;font-size:11.5px !important;line-height:1.2;letter-spacing:0;box-shadow:0 0 0 3px #EEF3F7}
+  #nd-coin>.nd-moments>span:nth-child(2){grid-row:2}
+  #nd-coin>.nd-moments>span:nth-child(3){grid-row:3}
+  #nd-coin>.nd-moments>span:nth-child(4){grid-row:4}
+  #nd-coin>.nd-moments>span:nth-child(5){grid-row:5}
+  #nd-coin>.nd-moments>span:nth-child(6){grid-row:6}
+  /* o selo: o símbolo da Núcleo onde as duas colunas se encontram */
+  #nd-coin>.nd-coin-sym{display:block !important;position:static !important;grid-column:1 / -1;grid-row:1;justify-self:center;align-self:start;z-index:2;width:54px !important;height:54px !important;padding:12px 11px 10px;box-sizing:border-box;border-radius:50%;background:#001B2E;box-shadow:0 0 0 4px #EEF3F7;opacity:1 !important;transform:translateY(-50%) !important}
+  #nd-coin .nd-lens{display:none !important}
 }
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
     /* cada linha entra dos dois lados, como os círculos que se encontram no desktop */
     #nd-coin>.nd-face:first-child .nd-frow{animation:nd-da-esq linear both;animation-timeline:view();animation-range:entry 5% entry 70%}
     #nd-coin>.nd-face:nth-child(2) .nd-frow{animation:nd-da-dir linear both;animation-timeline:view();animation-range:entry 5% entry 70%}
+    #nd-coin>.nd-moments>span:not([aria-hidden]){animation:nd-surge linear both;animation-timeline:view();animation-range:entry 20% entry 80%}
   }
 }
 @keyframes nd-da-esq{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @keyframes nd-da-dir{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes nd-surge{from{opacity:0;transform:translateY(-50%) scale(.6)}to{opacity:1;transform:translateY(-50%) scale(1)}}
 
 /* ---------- Home: "Pergunte à Luna" conduzida pela rolagem (js/mobile.js) ---------- */
 .nd-luna-trava{position:sticky}
@@ -221,3 +244,34 @@ footer>p:first-child>span[style*="Instrument Serif"],.nd-manifesto>p:last-child>
   .nd-luna-card{padding:18px !important}
 }
 .nd-luna-percurso{flex:0 0 100%;height:0;margin:0;pointer-events:none}
+
+/* ---------- Home: "O dia começa à meia-noite" — o cartão da hora fica maior que os outros ----------
+   O componente marca o cartão da vez subindo-o 10px (translateY(-10px)); aqui ele também cresce 8%.
+   A margem abre o espaço que ele ganha, para não encostar no vizinho (a troca é animada). */
+#nd-dia ol[aria-label="O que acontece ao longo do dia"]>li{transition:opacity 350ms ease,transform 350ms ease,margin 350ms ease,box-shadow 350ms ease !important;transform-origin:50% 100%}
+#nd-dia ol[aria-label="O que acontece ao longo do dia"]>li[style*="translateY(-10px)"]{transform:translateY(-10px) scale(1.08) !important;margin:0 13px;z-index:1}
+@media (max-width:900px){
+  /* no celular o cartão da vez fica encostado à esquerda: cresce para a direita */
+  #nd-dia ol[aria-label="O que acontece ao longo do dia"]>li{transform-origin:0 100%}
+  #nd-dia ol[aria-label="O que acontece ao longo do dia"]>li[style*="translateY(-10px)"]{margin:0 26px 0 0}
+}
+
+/* ---------- Home: resultados como placar ----------
+   Cada caso tem só um número (ou uma manchete curta) e o cliente; em cartões de imagem de 380 a 540px
+   sobrava espaço vazio. Vira um placar: faixas horizontais com a imagem em miniatura, no arco da marca,
+   e o número grande ao lado. 2×2 no desktop, uma coluna no celular. Os números contam ao entrar na
+   tela (js/mobile.js). As cores de cada caso são as do desenho original. */
+div:has(>a.nd-open){display:grid !important;grid-template-columns:1fr 1fr;gap:14px !important}
+div:has(>a.nd-open)>a.nd-open{min-height:0 !important;display:grid !important;grid-template-columns:clamp(84px,8.4vw,124px) 1fr;align-items:center;gap:clamp(16px,2.2vw,30px);padding:clamp(14px,1.5vw,20px) clamp(18px,2.4vw,34px) clamp(14px,1.5vw,20px) clamp(14px,1.5vw,20px);border-radius:28px !important;overflow:hidden;animation:none !important;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+div:has(>a.nd-open)>a.nd-open:hover{translate:0 -5px}
+div:has(>a.nd-open)>a.nd-open>img{position:static !important;inset:auto !important;width:100% !important;height:auto !important;aspect-ratio:4 / 5;border-radius:999px 999px 18px 18px;object-fit:cover;box-shadow:0 0 0 1px rgba(238,243,247,.22)}
+div:has(>a.nd-open)>a.nd-open>span{position:static !important;min-width:0}
+div:has(>a.nd-open)>a.nd-open>span>span:first-child{font-size:clamp(46px,5.6vw,92px) !important;font-variant-numeric:tabular-nums}
+div:has(>a.nd-open)>a.nd-open:nth-child(n+3)>span>span:first-child{font-size:clamp(26px,2.5vw,40px) !important;line-height:.98 !important}
+div:has(>a.nd-open)>a.nd-open>span>span:last-child{font-size:clamp(14px,1.2vw,17px) !important;opacity:.92}
+@media (max-width:700px){
+  div:has(>a.nd-open){grid-template-columns:1fr;gap:10px !important}
+  div:has(>a.nd-open)>a.nd-open{grid-template-columns:72px 1fr;gap:16px;border-radius:24px !important}
+  div:has(>a.nd-open)>a.nd-open>span>span:first-child{font-size:clamp(40px,12vw,50px) !important}
+  div:has(>a.nd-open)>a.nd-open:nth-child(n+3)>span>span:first-child{font-size:clamp(21px,6vw,25px) !important}
+}
