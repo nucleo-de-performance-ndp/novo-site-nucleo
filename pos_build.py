@@ -22,7 +22,7 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   12. na home, a faixa de clientes mostra as logos (img/clientes) no lugar dos nomes;
   13. SEO das páginas do canvas (SEO_DADOS): title, description, canonical, robots, Open Graph e
       Twitter com a imagem de img/og (feita pelo og_imagens.py; rode-o antes se mudar um texto) e JSON-LD;
-  14. tira do ar os textos provisórios entre colchetes e as seções que só tinham "Espaço reservado";
+  14. tira do ar os textos provisórios entre colchetes, as seções "Prova" e as que só tinham "Espaço reservado";
   15. em Conteúdos, os cartões ilustrativos viram artigos reais do blog; o link "Área do cliente" sai.
 O blog: blog_indices.py refaz sitemap, feed e llms.txt a partir de blog/posts.json; depois de mudar
 blog/_app.html ou posts.json, as páginas do blog precisam ser pré-renderizadas de novo.
@@ -353,6 +353,12 @@ def sem_provisorios(s):
     for a, b in TROCAS_PROVISORIAS:
         s = s.replace(a, b)
     s = LINHAS_PROVISORIAS.sub("", s)
+    # seções "Prova" (O que já assinamos) saem inteiras: os números ainda não estão confirmados e autorizados
+    while re.search(r'</span>Prova</p>', s):
+        i = re.search(r'</span>Prova</p>', s).start()
+        ini, fim = s.rfind("<section", 0, i), s.find("</section>", i) + len("</section>")
+        antes = re.sub(r"\n<!-- [A-ZÇÃÕÉÍ ]+ -->\n$", "\n", s[:ini])
+        s = antes.rstrip("\n") + "\n" + s[fim:].lstrip("\n")
     # seção que só tem espaço reservado (case, depoimento, estudo) sai inteira; se tem conteúdo real, sai só a caixa
     while "Espaço reservado" in s:
         i = s.find("Espaço reservado")
