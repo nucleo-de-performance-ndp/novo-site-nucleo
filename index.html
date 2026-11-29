@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/css/nucleo.css">
 <link rel="preload" as="script" href="/_dc/react.js" crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z">
 <link rel="preload" as="script" href="/_dc/react-dom.js" crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1">
-<script>(function(){var n=1+Math.floor(Math.random()*12),m=Math.min(screen.width,window.innerWidth)<=900,l=document.createElement('link');window.__ndRet=n;window.__ndRetM=m;l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/img/retratos/v2/r'+(n<10?'0':'')+n+(m?'-m':'')+'.webp';document.head.appendChild(l)})()</script>
+<script>(function(){var n=1+Math.floor(Math.random()*18),m=Math.min(screen.width,window.innerWidth)<=900,l=document.createElement('link');window.__ndRet=n;window.__ndRetM=m;l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/img/retratos/v3/r'+(n<10?'0':'')+n+(m?'-m':'')+'.webp';document.head.appendChild(l)})()</script>
 <script defer src="/js/mobile.js"></script>
 <!--/nucleo:head-->
 <script async src="/js/medicao.js"></script>
@@ -492,7 +492,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { tick: 0, q: 0, step: 3, clock: '24h', cur: 99, squadOn: true, isStatic: true };
     // retrato do primeiro frame: um dos 12, sorteado a cada carregamento
-    this._ret = window.__ndRet || (1 + Math.floor(Math.random() * 12));
+    this._ret = window.__ndRet || (1 + Math.floor(Math.random() * 18));
     this.onScroll = this.onScroll.bind(this);
   }
   eventos() {
@@ -794,7 +794,7 @@ class Component extends DCLogic {
     });
     return {
       notif: notif,
-      retratoStyle: "background-image: url('/img/retratos/v2/r" + (this._ret < 10 ? '0' : '') + this._ret + (window.__ndRetM ? '-m' : '') + ".webp'); background-size: auto " + ({ 5: 89, 9: 89, 2: 90, 4: 90, 12: 90 }[this._ret] || 94) + "%;",
+      retratoStyle: "background-image: url('/img/retratos/v3/r" + (this._ret < 10 ? '0' : '') + this._ret + (window.__ndRetM ? '-m' : '') + ".webp'); background-size: auto 86%;",
       stations: stations,
       c0: cStyle(0), c1: cStyle(1), c2: cStyle(2), c3: cStyle(3),
       l0: lStyle(0), l1: lStyle(1), l2: lStyle(2), l3: lStyle(3),

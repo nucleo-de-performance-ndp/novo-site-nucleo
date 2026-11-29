@@ -1,0 +1,20 @@
+Retratos da primeira dobra (família RH do banco de imagens v1.4), recortados no Magnific.
+Origem: ~/Projects/nucleo-identidade-visual/11-retratos-home
+r01 = RH01
+r02 = RH02
+r03 = RH03
+r04 = RH04
+r05 = RH05
+r06 = RH06
+r07 = RH07
+r08 = RH08
+r09 = RH10
+r10 = RH11
+r11 = RH12
+r12 = RH21
+r13 = RH22
+r14 = RH23
+r15 = RH24
+r16 = RH25
+r17 = RH26
+r18 = RH27
