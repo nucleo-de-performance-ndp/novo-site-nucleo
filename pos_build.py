@@ -9,11 +9,10 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   3. troca as imagens JPG por WebP com srcset, carregadas só quando chegam perto da tela;
   4. na home, sorteia o retrato do hero já no <head> e o baixa com prioridade;
   5. no rodapé, põe o link "Blog" (/blog) logo depois de "Conteúdos" (/conteudos);
-  6. liga o botão fixo "Pedir proposta" + WhatsApp (js/cta.js) no site e no blog, fora do /contato,
-     da 404 e das landings, e tira os "Fale com a Núcleo" repetidos no meio das seções: ficam o do
-     cabeçalho, o da abertura e o do fechamento;
-  7. liga as interações do celular (js/mobile.js): menu do cabeçalho e, na home, carrosséis de
-     arrastar, sanfona das frentes e a linha do Arkhen;
+  6. tira os "Fale com a Núcleo" repetidos no meio das seções: ficam o do cabeçalho, o da abertura
+     e o do fechamento (o WhatsApp flutuante segue em todas as páginas do canvas);
+  7. liga as interações de js/mobile.js: menu do cabeçalho no celular e, na home, as cenas presas
+     à rolagem do celular e a "Pergunte à Luna" (celular e desktop);
   9. na home, liga no celular as cenas presas à rolagem (antes só acima de 900px);
   10. em A Núcleo, marca o manifesto (classe nd-manifesto) para ele ganhar hierarquia de leitura;
   8. em A Núcleo, põe a foto do Gabriel Müller (img/equipe) no lugar do arco com as iniciais.
@@ -89,8 +88,6 @@ def pagina(caminho):
     if home:
         bloco += RETRATO
     rel = os.path.relpath(caminho, D)
-    if not rel.startswith("landing-pages/") and rel not in ("contato.html", "404.html"):
-        bloco += '<script defer src="/js/cta.js"></script>\n'
     if not rel.startswith("landing-pages/") and rel != "404.html":
         bloco += '<script defer src="/js/mobile.js"></script>\n'
     bloco += FIM + "\n"
@@ -114,7 +111,7 @@ def pagina(caminho):
         s = s.replace("this._reduce || vw < 900 || vh > 1500", "this._reduce || vh > 1500")
     # 10. A Núcleo: marca o texto do manifesto, para o css/nucleo.css dar hierarquia a ele
     s = s.replace(MANIFESTO, 'class="nd-manifesto" ' + MANIFESTO) if 'class="nd-manifesto"' not in s else s
-    # 6. "Fale com a Núcleo" repetidos: o botão fixo faz esse papel enquanto se rola a página
+    # 6. "Fale com a Núcleo" repetidos no meio das seções
     s = tirar_ctas_do_meio(s)
     if s != o:
         open(caminho, "w", encoding="utf-8").write(s)

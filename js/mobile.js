@@ -8,6 +8,8 @@
  *     (a cena é do componente da página; o pos_build.py a liga no celular);
  *   - "O dia começa à meia-noite": a tela trava, o relógio anda e os cartões correm de lado,
  *     com o cartão da hora sempre na tela;
+ *   - "Pergunte à Luna" (celular e desktop): a coluna da Luna trava e a rolagem passa pelas três
+ *     perguntas, com a Luna "pensando" antes de cada resposta;
  *   - frentes de serviço: a pilha trava e cada frente se abre na sua vez (toque também abre);
  *   - direção de arte e resultados: a galeria trava e desliza de lado com a rolagem.
  *
@@ -201,13 +203,113 @@
     return true;
   }
 
+  /* ---------- Pergunte à Luna: a cena trava e a rolagem passa pelas três perguntas ----------
+   Vale no celular e no desktop. Cada trecho rolado escolhe a pergunta seguinte (o mesmo clique do
+   botão, então o componente da página continua dono da resposta); a Luna "pensa" um instante e a
+   resposta entra. A barra de três trechos mostra quanto falta. O toque numa pergunta segue valendo. */
+  function luna() {
+    var card = null, ps = document.querySelectorAll('p');
+    for (var i = 0; i < ps.length; i++) if (ps[i].textContent.trim() === 'Pergunte à Luna') { card = ps[i].parentNode; break; }
+    var botoes = card ? card.querySelectorAll('button') : [];
+    var resp = card && card.querySelector('p[aria-live]');
+    if (botoes.length < 2 || !resp) return false;
+    if (card.__nd) return true;
+    card.__nd = true;
+    var col = card.parentNode, linha = col.parentNode;
+    col.classList.add('nd-luna-col');
+    card.classList.add('nd-luna-card');
+
+    // indicador: um trecho por pergunta
+    var barra = document.createElement('div');
+    barra.className = 'nd-luna-barra';
+    barra.setAttribute('aria-hidden', 'true');
+    for (var k = 0; k < botoes.length; k++) barra.appendChild(document.createElement('span'));
+    card.insertBefore(barra, card.firstChild.nextSibling);
+
+    // "pensando": três pontos no lugar da resposta, por um instante
+    var pontos = document.createElement('span');
+    pontos.className = 'nd-luna-pontos';
+    pontos.setAttribute('aria-hidden', 'true');
+    pontos.innerHTML = '<i></i><i></i><i></i>';
+    resp.insertBefore(pontos, resp.firstChild ? resp.firstChild.nextSibling : null);
+    var tPensa = 0;
+    function pensar() {
+      if (reduz) return;
+      clearTimeout(tPensa);
+      resp.classList.remove('nd-luna-entra');
+      resp.classList.add('nd-luna-pensa');
+      tPensa = setTimeout(function () {
+        resp.classList.remove('nd-luna-pensa');
+        void resp.offsetWidth;
+        resp.classList.add('nd-luna-entra');
+      }, 650);
+    }
+    for (var b = 0; b < botoes.length; b++) botoes[b].addEventListener('click', function (e) { if (e.isTrusted) pensar(); });
+
+    var atual = 0;
+    function escolher(n) {
+      if (n === atual) return;
+      atual = n;
+      var bs = card.querySelectorAll('button');
+      if (bs[n]) bs[n].click();
+      pensar();
+    }
+    if (reduz) return true;
+
+    // O que trava: no desktop, a seção inteira (título e cartão juntos), se ela couber na tela;
+    // no celular, só a coluna do cartão. O percurso é um espaçador logo depois do que trava, dentro
+    // do mesmo bloco (um elemento preso não avança sobre o padding do bloco, então padding não serve).
+    var alvo = col, natural = 0, percursoPx = 0;
+    var espCol = document.createElement('div'), espSec = document.createElement('div');
+    espCol.className = espSec.className = 'nd-luna-percurso';
+    espCol.setAttribute('aria-hidden', 'true'); espSec.setAttribute('aria-hidden', 'true');
+    linha.appendChild(espCol);
+    linha.parentNode.insertBefore(espSec, linha.nextSibling);
+    function medir() {
+      espCol.style.height = espSec.style.height = '0px';
+      col.classList.remove('nd-luna-trava'); linha.classList.remove('nd-luna-trava');
+      col.style.top = linha.style.top = '';
+      percursoPx = 0;
+      if (celular()) col.classList.add('nd-luna-trava');   // no celular a lua sai antes de medir
+      var cabeTudo = !celular() && linha.getBoundingClientRect().height <= window.innerHeight - 24;
+      alvo = cabeTudo ? linha : col;
+      var esp = cabeTudo ? espSec : espCol;
+      var ar = alvo.getBoundingClientRect(), cr = alvo.parentNode.getBoundingClientRect();
+      natural = ar.top - cr.top;
+      if (ar.height > window.innerHeight - 24) { col.classList.remove('nd-luna-trava'); return; }
+      percursoPx = Math.round(botoes.length * window.innerHeight * 0.5);
+      alvo.classList.add('nd-luna-trava');
+      alvo.style.top = Math.max(12, Math.round((window.innerHeight - ar.height) / 2)) + 'px';
+      esp.style.height = percursoPx + 'px';
+    }
+    medir();
+    window.addEventListener('resize', medir);
+    window.addEventListener('load', medir);
+    setTimeout(medir, 1200);
+
+    var trechos = barra.children;
+    quadros.push(function () {
+      if (!percursoPx) return;
+      // presa, a coluna fica parada enquanto a linha sobe: o deslocamento é o quanto já se rolou
+      var desloc = alvo.getBoundingClientRect().top - (alvo.parentNode.getBoundingClientRect().top + natural);
+      var p = limite(desloc / percursoPx, 0, 1);
+      var n = Math.min(botoes.length - 1, Math.floor(p * botoes.length));
+      for (var i = 0; i < trechos.length; i++) {
+        var f = limite(p * trechos.length - i, 0, 1);
+        trechos[i].style.setProperty('--f', f.toFixed(3));
+      }
+      escolher(n);
+    });
+    return true;
+  }
+
   /* As páginas do canvas são montadas pelo React depois do carregamento: tenta até existir. */
   function iniciar() {
     raiz.classList.add('nd-m');
     if (!reduz) raiz.classList.add('nd-cenas');
     var home = location.pathname === '/' || /\/index\.html$/.test(location.pathname);
     var passos = home
-      ? [menu, arkhen, dia, servicos, galeria('.nd-cgrid'), galeria('[data-nd-casos]')]
+      ? [menu, arkhen, luna, dia, servicos, galeria('.nd-cgrid'), galeria('[data-nd-casos]')]
       : [menu];
     if (home) {
       // marca a galeria de resultados (não tem classe própria no canvas)

@@ -50,29 +50,6 @@
 /* Tabela larga rola dentro da própria caixa, sem cortar a última coluna. */
 .prose .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
-/* ---------- Botão fixo de contato (js/cta.js) ---------- */
-/* "Pedir proposta" + WhatsApp no canto inferior direito. O flutuante original do WhatsApp sai,
-   porque o dock traz o mesmo link. */
-.nd-com-dock a[href*="wa.me"][style*="position: fixed"]{display:none !important}
-.nd-dock{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:61;display:flex;align-items:center;gap:10px;pointer-events:none}
-.nd-dock>a{pointer-events:auto}
-.nd-dock-cta{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 10px 0 24px;border-radius:999px;background:#001B2E;color:#EEF3F7;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;letter-spacing:-0.01em;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px rgba(238,243,247,.16),0 12px 32px rgba(0,10,25,.35);opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
-.nd-dock-cta span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#FF8DC6;color:#001B2E;font-size:18px;transition:transform .2s ease}
-.nd-dock-cta:hover span,.nd-dock-cta:focus-visible span{transform:translateX(3px)}
-.nd-dock-cta:focus-visible,.nd-dock-wa:focus-visible{outline:2px solid #FF8DC6;outline-offset:3px}
-.nd-dock-cta.nd-dock-on{opacity:1;transform:none;visibility:visible;transition:opacity .25s ease,transform .25s ease,visibility 0s}
-.nd-dock-wa{width:56px;height:56px;flex:none;border-radius:50%;background:#25D366;color:#FFFFFF;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 12px 32px rgba(0,10,25,.35)}
-@media (prefers-reduced-motion:reduce){.nd-dock-cta,.nd-dock-cta span{transition:none}}
-@media (max-width:900px){
-  .nd-com-dock footer{padding-bottom:104px !important}
-}
-@media (max-width:480px){
-  /* No celular o "Pedir proposta" ocupa a largura que sobra ao lado do WhatsApp. */
-  .nd-dock{left:16px;right:16px;bottom:16px}
-  .nd-dock-cta{flex:1;justify-content:space-between;height:52px;padding-left:20px}
-  .nd-dock-wa{width:52px;height:52px;margin-left:auto}
-}
-
 /* ---------- Celular: cabeçalho com menu (js/mobile.js) ---------- */
 .nd-burger{display:none}
 @media (max-width:900px){
@@ -166,10 +143,6 @@
   .nd-m #nd-servicos article>div:last-of-type>div>span:last-child,.nd-m #nd-servicos article>div:last-of-type>p{display:none !important}
 }
 
-@media (max-width:480px){
-  /* Blog: o botão de revisão "SEO desta página" sobe para não ficar embaixo do botão fixo. */
-  .nd-com-dock .seo-btn{bottom:calc(80px + env(safe-area-inset-bottom,0px)) !important}
-}
 
 /* ---------- A Núcleo: manifesto com hierarquia de leitura ----------
    Eram dez parágrafos seguidos em letra grande e pesada. Ficam três momentos grandes (a abertura,
@@ -192,3 +165,59 @@
   .nd-manifesto>p:nth-child(1){font-size:clamp(32px,9vw,44px) !important}
   .nd-manifesto>p:nth-child(11),.nd-manifesto>p:nth-child(12){font-size:clamp(32px,9vw,44px) !important}
 }
+
+/* ---------- "Crescimento que se sustenta." sempre numa linha ----------
+   No rodapé de todas as páginas e no fim do manifesto. A frase mede 9,22 vezes o tamanho da fonte;
+   quando não cabe, ela desce inteira para a linha de baixo e encolhe até caber na largura útil. */
+footer>p:first-child>span[style*="Instrument Serif"],.nd-manifesto>p:last-child>span[style*="Instrument Serif"]{white-space:nowrap;font-size:min(1em,calc((100vw - 2 * clamp(16px,3.5vw,48px) - 16px) / 9.3))}
+
+/* ---------- Home: Arkhen × Squad Núcleo lado a lado no celular ----------
+   No desktop são dois círculos que se encontram. No celular viravam dois cartões empilhados e a
+   comparação se perdia. Vira uma grade: uma coluna para cada face e uma linha para cada dimensão
+   (Estratégia, Análise, Decisão, Criação, Resultado), alinhadas. Só CSS. */
+@media (max-width:900px){
+  #nd-coin.nd-coin{display:grid !important;grid-template-columns:1fr 1fr;grid-template-rows:repeat(7,auto);grid-auto-flow:column;column-gap:8px;row-gap:0;width:100% !important}
+  #nd-coin>.nd-face,#nd-coin>.nd-face>.nd-face-body{display:contents !important}
+  #nd-coin .nd-face-body>*{box-sizing:border-box;margin:0 !important;padding:12px 14px !important;text-align:left}
+  #nd-coin>.nd-face:first-child .nd-face-body>*{background:#3A63FF;color:#FFFFFF}
+  #nd-coin>.nd-face:nth-child(2) .nd-face-body>*{background:#FF8DC6;color:#001B2E}
+  #nd-coin .nd-fhead{height:auto !important;margin:0 !important;padding:18px 14px 14px !important;border-radius:24px 24px 0 0;display:flex !important;flex-direction:column;justify-content:flex-end !important;align-items:flex-start !important;gap:6px !important}
+  #nd-coin .nd-fhead>span:last-child{font-size:clamp(23px,6.4vw,30px) !important;line-height:.95 !important}
+  #nd-coin .nd-ffoot{height:auto !important;border-radius:0 0 24px 24px;padding:12px 14px 18px !important;font-size:12px}
+  #nd-coin .nd-frow{width:100% !important;height:auto !important;white-space:normal !important;display:flex !important;flex-direction:column;justify-content:flex-start !important;align-items:flex-start !important;gap:4px;font-size:14.5px !important;line-height:1.3;border-bottom:0 !important}
+  #nd-coin .nd-who{display:block !important;opacity:.78;font-size:11.5px !important}
+  #nd-coin .nd-lens,#nd-coin .nd-moments,#nd-coin .nd-coin-sym{display:none !important}
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    /* cada linha entra dos dois lados, como os círculos que se encontram no desktop */
+    #nd-coin>.nd-face:first-child .nd-frow{animation:nd-da-esq linear both;animation-timeline:view();animation-range:entry 5% entry 70%}
+    #nd-coin>.nd-face:nth-child(2) .nd-frow{animation:nd-da-dir linear both;animation-timeline:view();animation-range:entry 5% entry 70%}
+  }
+}
+@keyframes nd-da-esq{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes nd-da-dir{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+/* ---------- Home: "Pergunte à Luna" conduzida pela rolagem (js/mobile.js) ---------- */
+.nd-luna-trava{position:sticky}
+.nd-luna-col.nd-luna-trava{align-self:flex-start}
+.nd-luna-barra{display:flex;gap:6px;margin:0 0 14px}
+.nd-luna-barra span{flex:1;height:3px;border-radius:3px;background:rgba(238,243,247,.18);overflow:hidden;position:relative}
+.nd-luna-barra span::after{content:"";position:absolute;inset:0;background:#FF8DC6;transform-origin:left;transform:scaleX(var(--f,0))}
+.nd-luna-card button{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.nd-luna-pontos{display:none;gap:5px;vertical-align:middle;margin-left:2px}
+.nd-luna-pontos i{width:7px;height:7px;border-radius:50%;background:#FF8DC6;animation:nd-pisca 1s ease-in-out infinite}
+.nd-luna-pontos i:nth-child(2){animation-delay:.15s}
+.nd-luna-pontos i:nth-child(3){animation-delay:.3s}
+/* pensando: os pontos aparecem e o texto da resposta some, sem mudar a altura do cartão */
+.nd-luna-pensa{color:transparent !important}
+.nd-luna-pensa .nd-luna-pontos{display:inline-flex}
+.nd-luna-entra{animation:nd-luna-entra .45s ease both}
+@keyframes nd-pisca{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes nd-luna-entra{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:900px){
+  /* presa no celular, a coluna perde a lua (ela empurraria o cartão para fora da tela) */
+  .nd-luna-col.nd-luna-trava>div:first-child{display:none !important}
+  .nd-luna-card{padding:18px !important}
+}
+.nd-luna-percurso{flex:0 0 100%;height:0;margin:0;pointer-events:none}
