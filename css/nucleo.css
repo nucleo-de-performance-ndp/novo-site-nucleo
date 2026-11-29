@@ -74,7 +74,7 @@
 @media (max-width:900px){
   /* Arkhen: a tela trava, a linha se desenha com a rolagem e aparece um passo de cada vez. */
   .nd-cenas #nd-arkhen{height:300svh !important}
-  .nd-cenas #nd-arkhen>div{height:100svh !important;flex-direction:column;flex-wrap:nowrap !important;justify-content:center;align-items:stretch !important;gap:10px !important;padding-top:18px !important;padding-bottom:88px !important}
+  .nd-cenas #nd-arkhen>div{height:100svh !important;flex-direction:column;flex-wrap:nowrap !important;justify-content:flex-start;align-items:stretch !important;gap:10px !important;padding-top:var(--nd-r) !important;padding-bottom:24px !important}
   .nd-cenas #nd-arkhen>div>div:first-of-type{flex:0 0 auto !important}
   .nd-cenas #nd-arkhen>div>div:first-of-type>p:nth-of-type(3){display:none}
   .nd-cenas #nd-arkhen h2{font-size:min(19vw,11svh) !important}
@@ -87,7 +87,7 @@
 
   /* O dia começa à meia-noite: a tela trava, o relógio anda e os cartões correm de lado. */
   .nd-cenas #nd-dia{height:400svh !important}
-  .nd-cenas #nd-dia>div{height:100svh !important;gap:12px !important;padding:16px 0 88px !important}
+  .nd-cenas #nd-dia>div{height:100svh !important;gap:12px !important;padding:16px 0 40px !important}
   .nd-cenas #nd-dia>div>div:first-of-type{gap:6px 20px !important}
   .nd-cenas #nd-dia h2{font-size:min(8.6vw,36px) !important;margin-top:10px !important}
   .nd-cenas #nd-dia h2+p{margin-top:10px !important;font-size:15px !important;line-height:1.4 !important}
@@ -275,3 +275,23 @@ div:has(>a.nd-open)>a.nd-open>span>span:last-child{font-size:clamp(14px,1.2vw,17
   div:has(>a.nd-open)>a.nd-open>span>span:first-child{font-size:clamp(40px,12vw,50px) !important}
   div:has(>a.nd-open)>a.nd-open:nth-child(n+3)>span>span:first-child{font-size:clamp(21px,6vw,25px) !important}
 }
+
+/* ---------- Home: ritmo único entre as seções ----------
+   Cada seção trazia de 130 a 210px em cima e embaixo, e os dois se somavam (entre a faixa de clientes
+   e "Nossa convicção", com o mesmo fundo, eram 227px de vazio). Passa a um espaçamento só, --nd-r,
+   de 64px no celular a 108px no desktop. O "#nd-hero ~" limita à home. As cenas presas (Arkhen e o
+   dia) têm altura própria e ficam fora. Os seletores usam o espaçamento original de cada seção (o
+   navegador reescreve as cores do atributo style, então a cor não serve para identificar). */
+:root{--nd-r:clamp(64px,7vw,108px)}
+#nd-hero~section[style*="padding: clamp(110px, 14vw, 210px)"],
+#nd-hero~section[style*="padding: clamp(96px, 11vw, 160px)"],
+#nd-hero~#nd-como,
+#nd-hero~section[style*="padding: clamp(100px, 12vw, 170px) clamp(16px, 3.5vw, 48px);"]{padding-top:var(--nd-r) !important;padding-bottom:var(--nd-r) !important}
+/* frentes de serviço: embaixo, o ritmo mais os 50px em que a direção de arte sobe por cima dela */
+#nd-hero~#nd-servicos{padding-top:var(--nd-r) !important;padding-bottom:calc(var(--nd-r) * .8 + 50px) !important}
+#nd-hero~section[style*="margin-top: -50px"]{padding-top:var(--nd-r) !important;padding-bottom:var(--nd-r) !important}
+/* fechamento: um pouco mais de ar em cima, é o último convite */
+#nd-hero~#nd-contato{padding-top:calc(var(--nd-r) * 1.25) !important;padding-bottom:var(--nd-r) !important}
+
+/* ---------- Rodapé: "Núcleo. Crescimento que se sustenta." menor (todas as páginas) ---------- */
+footer>p:first-child{font-size:clamp(40px,5.2vw,84px) !important}
