@@ -4,7 +4,8 @@
 #
 # uso: deploy/vps/deploy.sh <comando>
 #   local          monta a versão e testa nginx + api em contêineres locais (não toca na VPS)
-#   upload         envia uma versão nova para /opt/somosnucleo (com o site no ar, vale na hora)
+#   upload         envia a origin/main para /opt/somosnucleo (com o site no ar, vale na hora).
+#                  Só sai o que está commitado; REF=<commit> deploy.sh upload envia outra ref.
 #   stage          sobe o projeto "no escuro": responde na VPS, sem certificado real
 #   live           espera o DNS do somosnucleo.ai apontar para a VPS e liga o certificado
 #   antigo         nucleodeperformance.com.br e www passam a redirecionar para o somosnucleo.ai
@@ -64,7 +65,7 @@ dns_ok() {
 case "${1:-}" in
   local)
     tmp="$(mktemp -d)"; trap 'docker rm -f sn-local-web sn-local-api >/dev/null 2>&1; docker network rm sn-local >/dev/null 2>&1; rm -rf "$tmp"' EXIT
-    "$AQUI/montar.sh" "$tmp/current"; mkdir -p "$tmp/conf"; cp "$tmp/current/conf/"* "$tmp/conf/"
+    git -C "$ROOT" fetch -q origin; "$AQUI/montar.sh" "$tmp/current" "${REF:-origin/main}"; mkdir -p "$tmp/conf"; cp "$tmp/current/conf/"* "$tmp/conf/"
     docker network create sn-local >/dev/null
     docker run -d --name sn-local-api --network sn-local --network-alias somosnucleo-api -v "$tmp:/srv/somosnucleo:ro" node:22-alpine node /srv/somosnucleo/current/api/server.js >/dev/null
     docker run -d --name sn-local-web --network sn-local -p 127.0.0.1:8091:80 -v "$tmp:/srv/somosnucleo:ro" -v "$tmp/conf:/etc/nginx/conf.d:ro" nginx:alpine >/dev/null
@@ -73,7 +74,7 @@ case "${1:-}" in
     ;;
   upload)
     ver="$(date +%Y%m%d-%H%M%S)"; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
-    "$AQUI/montar.sh" "$tmp/$ver"
+    git -C "$ROOT" fetch -q origin; "$AQUI/montar.sh" "$tmp/$ver" "${REF:-origin/main}"
     n="$(find "$tmp/$ver" -type f | wc -l | tr -d ' ')"
     echo "Enviando a versão $ver ($n arquivos)..."
     COPYFILE_DISABLE=1 tar -C "$tmp" --no-xattrs -czf - "$ver" | ssh_vps "set -e; mkdir -p $DIR/releases $DIR/conf; tar -xzf - --no-same-owner -C $DIR/releases; chmod -R a+rX $DIR/releases/$ver"
