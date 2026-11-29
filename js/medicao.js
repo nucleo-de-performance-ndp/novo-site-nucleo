@@ -6,7 +6,8 @@
  * O clique no WhatsApp conta em "WhatsApp - Site Núcleo", ação secundária que serve só para observação.
  * As duas ações são exclusivas do site novo. As do site antigo continuam como estavam.
  * Meta: pixel 1523731624974717, com PageView em toda página, Lead nos leads e Contact no WhatsApp.
- * As tags de mídia só disparam em somosnucleo.ai e nucleo-lps-geo.vercel.app (ou com ?midia_teste).
+ * Solabs: pixel de rastreamento (website-id 6a524dfe-…), o mesmo do site antigo.
+ * As tags de mídia e a Solabs só disparam em somosnucleo.ai e nucleo-lps-geo.vercel.app (ou com ?midia_teste).
  *
  * Como funciona:
  * - Carrega o gtag.js numa camada própria (window.gaLayer). Assim, o window.dataLayer continua
@@ -92,6 +93,18 @@
     carregar('https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', META_PIXEL);
     fbq('track', 'PageView');
+  }
+
+  // Solabs (rastreamento da Núcleo, base Umami): mede a navegação e acrescenta um código às mensagens
+  // de WhatsApp para ligar a conversa à visita. Mesmo site (website-id) e mesma mensagem padrão do
+  // site antigo. Só nos domínios de produção, como a mídia.
+  if (MIDIA && !document.querySelector('script[src*="solabs.com.br"]')) {
+    var solabs = document.createElement('script');
+    solabs.defer = true;
+    solabs.src = 'https://app.solabs.com.br/public/api/solabs/tracking/pixel.js';
+    solabs.setAttribute('data-website-id', '6a524dfe-4bd7-4753-9f53-68907e75d131');
+    solabs.setAttribute('data-whatsapp-text', 'Olá! Quero entender como a Núcleo pode ajudar minha empresa a crescer com marketing, performance e IA.');
+    (document.head || document.documentElement).appendChild(solabs);
   }
 
   function conversao(adsSendTo, metaEvento, metaParams) {
