@@ -10,6 +10,7 @@
 #   live           espera o DNS do somosnucleo.ai apontar para a VPS e liga o certificado
 #   antigo         nucleodeperformance.com.br e www passam a redirecionar para o somosnucleo.ai
 #   desfaz-antigo  devolve o domínio antigo ao site antigo (projeto "nucleo", que fica de pé)
+#   agenda         instala o cron diário que publica os artigos agendados do blog (rodar uma vez)
 #   check          confere tudo direto na VPS
 #   dns            mostra para onde os nomes apontam (não muda nada)
 #   releases       lista as versões enviadas
@@ -126,6 +127,15 @@ case "${1:-}" in
   desfaz-antigo)
     subir "$(flag LIVE)" 0
     echo "nucleodeperformance.com.br voltou para o site antigo (projeto nucleo)."
+    ;;
+  agenda)
+    # Cron diário (00h05 de São Paulo): publica os artigos do blog com data de hoje. Usa o python3 da VPS
+    # ou, se não houver, um contêiner python:3-alpine. Log em $DIR/blog_publica.log.
+    if remote "command -v python3 >/dev/null"; then py="python3"; else py="docker run --rm -v $DIR:$DIR -w $DIR/current python:3-alpine python3"; fi
+    linha="5 3 * * * cd $DIR/current && $py -I blog_publica.py blog-fonte public/blog >> $DIR/blog_publica.log 2>&1"
+    remote "(crontab -l 2>/dev/null | grep -v 'blog_publica.py'; echo '$linha') | crontab - && crontab -l | grep blog_publica"
+    remote "cd $DIR/current && $py -I blog_publica.py blog-fonte public/blog"
+    echo "Agendado: todo dia às 00h05 (03h05 UTC) o blog publica os artigos com data do dia."
     ;;
   check) conferir_vps ;;
   dns) dns_ok && echo "somosnucleo.ai e www já apontam só para $VPS." || echo "Ainda não apontam só para $VPS." ;;

@@ -17,8 +17,8 @@ destino() { "${C[@]}" -o /dev/null -w '%{http_code} %{redirect_url}' "$1"; }
 cabecalhos() { "${C[@]}" -o /dev/null -D - "$@" | tr -d '\r' | tr 'A-Z' 'a-z'; }
 
 echo "== somosnucleo.ai"
-# Todas as páginas dos dois sitemaps
-urls=(); while read -r u; do urls+=(-o /dev/null "$NOVO${u#https://somosnucleo.ai}"); done < <(cat "$ROOT/sitemap.xml" "$ROOT/blog/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//')
+# Todas as páginas dos dois sitemaps, menos os artigos do blog agendados para depois de hoje
+urls=(); while read -r u; do urls+=(-o /dev/null "$NOVO${u#https://somosnucleo.ai}"); done < <(cat "$ROOT/sitemap.xml" "$ROOT/blog/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | grep -Fxv -f <(python3 -I -c 'import json,sys,datetime; h=(datetime.datetime.utcnow()-datetime.timedelta(hours=3)).date().isoformat(); [print("https://somosnucleo.ai/blog/"+p["s"]+"/") for p in json.load(open(sys.argv[1])) if p["dt"]>h]' "$ROOT/blog/posts.json"))
 res="$("${C[@]}" -w '%{http_code} %{url_effective}\n' "${urls[@]}")"; erradas="$(printf '%s\n' "$res" | grep -cv '^200 ' || true)"
 [ "$erradas" = 0 ] && ok "$(( ${#urls[@]} / 3 )) páginas dos sitemaps respondem 200" || { bad "$erradas páginas dos sitemaps sem 200"; printf '%s\n' "$res" | grep -v '^200 ' | head -5; }
 for p in /auditoria-seo /captura /vsl /blog /blog/ /blog/aeo /blog/aeo/ /blog/categoria/seo-para-receita /blog/feed.xml /js/medicao.js /js/leads.js /css/nucleo.css /_dc/react.js /favicon.svg /robots.txt; do

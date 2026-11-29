@@ -53,6 +53,13 @@ novo) está no contêiner dele. Os redirects do domínio antigo passam na frente
 `deploy/vps/deploy.sh upload`. A versão nova vale na hora (o nginx recarrega e a api reinicia).
 A Vercel continua publicando cada commit da main como prévia.
 
+## Blog com calendário (15 artigos por dia)
+Todos os artigos ficam no repositório, cada um com a data de publicação em `blog/posts.json` ("dt").
+O `montar.sh` guarda o blog completo em `blog-fonte/` e põe em `public/blog` só o que tem data até hoje
+(`blog_publica.py`). Uma vez só, depois do primeiro `upload` com o calendário: `deploy/vps/deploy.sh agenda`,
+que instala o cron das 00h05 (horário de São Paulo) e já publica o dia. Log: `/opt/somosnucleo/blog_publica.log`.
+Novo `upload` não atrapalha: a versão nova já sai com os artigos do dia, e o cron segue na pasta `current`.
+
 ## Redirects do domínio antigo
 Ficam em `deploy/vps/redirects.tsv` (endereço antigo → página nova). Os posts antigos foram casados por
 título e revisados à mão. Endereço fora da lista: /blog/* vai para /blog; o resto, para a home.

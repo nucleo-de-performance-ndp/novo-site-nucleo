@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<!--nucleo:head-->
+<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/nucleo.css">
+<script defer src="/js/mobile.js"></script>
+<!--/nucleo:head-->
+<script async="" src="/js/medicao.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRM e receita: artigos e guias · Blog da Núcleo</title>
+<link rel="alternate" type="application/rss+xml" title="Blog da Núcleo" href="/blog/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 84 84%22%3E%3Crect width=%2284%22 height=%2284%22 rx=%2220%22 fill=%22%23001B2E%22/%3E%3Cpath d=%22M16 64V42C16 24 42 24 42 42V48C42 66 68 66 68 48V24%22 fill=%22none%22 stroke=%22%23EEF3F7%22 stroke-width=%228%22/%3E%3C/svg%3E">
+<style>
+/* Sistema Enlace v1.0: quatro cores chapadas, uma domina cada seção e os climas se alternam
+   (Criação = Chiclete, Tecnologia = Azul Núcleo, Ação = Azul Vivo, Respiro = Gelo). Gelo é o fundo claro;
+   Branco só em cartão sobre Gelo. Campo de pontos só sobre Azul Núcleo. Rótulo em caixa de frase com o Traço a 43°.
+   Cabeçalho em dois níveis: o do site (some na rolagem) e o do blog (fixo, em Gelo, com Temas e busca).
+   A marca não tem versão escura: a página assume o próprio visual nos dois temas. */
+:root{
+  --navy:#001B2E; --gelo:#EEF3F7; --pink:#FF8DC6; --blue:#3A63FF; --white:#FFFFFF;
+  --t-d5:#D5E3EF; --t-c9:#C9D6E0; --t-b9:#B9CCE0; --t-9d:#9DB4C8; --t-4a:#4A6275; --t-2d:#2D4558;
+  --f-display:"Bricolage Grotesque",system-ui,Arial,sans-serif;
+  --f-serif:"Instrument Serif",Georgia,serif;
+  --f-label:"Outfit",system-ui,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gelo);color:var(--navy);font:400 17px/1.55 var(--f-display);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--gelo)}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.it{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.03em}
+.box{max-width:1280px;margin:0 auto;padding-left:max(16px,3.5vw);padding-right:max(16px,3.5vw)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--pink);color:var(--navy);padding:10px 16px;border-radius:999px;font:700 15px var(--f-display)}
+.skip:focus{left:16px}
+
+/* climas de seção */
+.c-gelo{background:var(--gelo);--fg:var(--navy);--fg2:var(--t-2d);--lab:var(--t-4a);--trace:var(--pink);--vir:var(--blue);--rule:var(--t-c9);--card:var(--white)}
+.c-tec{background:var(--navy);--fg:var(--gelo);--fg2:var(--t-d5);--lab:var(--t-9d);--trace:var(--pink);--vir:var(--pink);--rule:rgba(238,243,247,.16);--card:var(--gelo)}
+.c-cri{background:var(--pink);--fg:var(--navy);--fg2:var(--navy);--lab:var(--navy);--trace:var(--navy);--vir:var(--navy);--rule:rgba(0,27,46,.24);--card:var(--gelo)}
+.c-act{background:var(--blue);--fg:var(--white);--fg2:var(--white);--lab:var(--white);--trace:var(--white);--vir:var(--pink);--rule:rgba(255,255,255,.32);--card:var(--gelo)}
+[class*="c-"]{color:var(--fg)}
+
+.label{display:inline-flex;align-items:center;gap:12px;font:500 15px/1.3 var(--f-label);color:var(--lab)}
+.label::before{content:"";width:22px;height:4px;background:var(--trace);transform:rotate(-43deg);flex:none}
+.btn{font:700 16px/1 var(--f-display);text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:14px 24px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{translate:0 -3px}
+.btn.pink{background:var(--pink);color:var(--navy)}
+.btn.navy{background:var(--navy);color:var(--gelo)}
+.btn.sm{font-size:14px;padding:10px 18px;min-height:44px}
+.link{font:600 15px var(--f-display);color:var(--fg);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;background:none;border:0;padding:0}
+.h2{font-size:clamp(34px,4vw,60px);line-height:.9;letter-spacing:-.055em}
+.h2 .it{color:var(--vir)}
+.sec{padding-block:clamp(48px,8vh,88px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:30px}
+.sec-head>div{display:flex;flex-direction:column;gap:14px}
+
+/* ---------- cabeçalho do site ---------- */
+.site{background:var(--navy);color:var(--gelo);position:relative;z-index:22}
+.site .box{display:flex;align-items:center;gap:16px 36px;min-height:72px;padding-block:10px}
+.site .logo{display:block;flex:none}
+.mainnav{display:flex;gap:6px 28px;flex:1;min-width:0;font:500 15.5px var(--f-display);color:var(--t-b9)}
+.mainnav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;cursor:pointer}
+.mainnav a:hover,.mainnav a[aria-current]{color:var(--gelo)}
+.mainnav a[aria-current]{border-color:var(--pink)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid rgba(238,243,247,.24);border-radius:999px;width:46px;height:46px;cursor:pointer;place-items:center}
+.burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;background:var(--gelo);position:relative;content:""}
+.burger i::before{position:absolute;top:-6px}.burger i::after{position:absolute;top:6px}
+
+/* ---------- barra do blog (fixa) ---------- */
+.blogbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:21;background:var(--gelo);border-bottom:1px solid var(--t-c9)}
+.blogbar .box{display:flex;align-items:center;gap:10px 22px;min-height:62px;padding-block:8px;position:relative}
+.bname{font:800 22px/1 var(--f-display);letter-spacing:-.045em;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.bname::before{content:"";width:16px;height:3.5px;background:var(--pink);transform:rotate(-43deg)}
+.bsep{width:1px;height:26px;background:var(--t-c9)}
+.blinks{display:flex;align-items:center;gap:4px 20px;font:500 15px var(--f-label);color:var(--t-2d);flex:1;min-width:0}
+.blinks a,.blinks button{text-decoration:none;cursor:pointer;background:none;border:0;padding:6px 0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:6px}
+.blinks a:hover,.blinks button:hover,.blinks [aria-current],.blinks [aria-expanded="true"]{color:var(--navy)}
+.blinks [aria-current]{box-shadow:inset 0 -2px 0 var(--pink)}
+.chev{width:9px;height:9px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+[aria-expanded="true"] .chev{transform:rotate(225deg) translate(-2px,-1px)}
+.bsearch{display:flex;align-items:center;background:var(--white);border-radius:999px;padding:0 6px 0 18px;min-height:44px;width:min(320px,100%);border:1px solid var(--t-c9)}
+.bsearch:focus-within{border-color:var(--navy)}
+.bsearch input{border:0;outline:0;background:transparent;font:400 15px var(--f-display);color:var(--navy);flex:1;min-width:0;padding:10px 0}
+.bsearch input::placeholder{color:var(--t-4a)}
+.bsearch button{border:0;cursor:pointer;background:var(--navy);color:var(--gelo);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;background:var(--pink);width:0}
+/* menu de temas */
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--gelo);border-bottom:1px solid var(--t-c9);box-shadow:0 24px 40px -24px rgba(0,27,46,.35)}
+.mega .box{padding-block:22px 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mega a{display:flex;flex-direction:column;gap:6px;background:var(--white);border-radius:26px;padding:18px 20px;text-decoration:none;cursor:pointer;min-width:0;transition:translate .25s}
+.mega a:hover{translate:0 -3px}
+.mega a b{font:800 18px/1.05 var(--f-display);letter-spacing:-.035em;display:flex;justify-content:space-between;gap:8px}
+.mega a b small{font:500 13px var(--f-label);letter-spacing:0;color:var(--t-4a);white-space:nowrap}
+.mega a span{font-size:14px;line-height:1.4;color:var(--t-2d);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mega a .tag{margin-bottom:2px}
+
+/* ---------- abertura ---------- */
+.band{position:relative;overflow:clip;isolation:isolate}
+.dots{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,rgba(238,243,247,.2) 1.3px,rgba(238,243,247,0) 2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(100deg,transparent 45%,#000 95%);mask-image:linear-gradient(100deg,transparent 45%,#000 95%);pointer-events:none}
+.band .mark{position:absolute;right:-3%;bottom:-16%;width:42%;height:118%;z-index:-1;pointer-events:none}
+.line{stroke-dasharray:1;animation:draw 3.2s cubic-bezier(.16,1,.3,1) .2s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.coin{position:absolute;z-index:-1;pointer-events:none;right:max(-150px,-9vw);bottom:-150px;width:min(400px,30vw);aspect-ratio:1;isolation:isolate}
+.coin i{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;right:0;bottom:0}
+.coin i:nth-child(1){display:none}
+.coin.k-cri i:nth-child(2){background:var(--pink)}
+.coin.k-act i:nth-child(2){background:var(--blue)}
+.coin.k-tec i:nth-child(1){display:block;background:var(--blue);right:auto;left:0;bottom:12%}
+.coin.k-tec i:nth-child(2){background:var(--pink);mix-blend-mode:multiply}
+.band-in{padding-block:clamp(28px,5vh,56px) clamp(40px,7vh,72px);display:flex;flex-direction:column;gap:22px}
+.h1{font-size:clamp(44px,6vw,96px);line-height:.86;letter-spacing:-.06em;max-width:14ch}
+.h1 .it{color:var(--vir)}
+.h1 .l{display:block;animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}
+.h1 .l+.l{animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+.band-in>.chips,.band-in>.lede{max-width:min(36em,70vw)}
+.lede{font-size:clamp(18px,1.5vw,22px);line-height:1.48;max-width:36em;color:var(--fg2)}
+.crumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 10px;font:500 14px var(--f-label);color:var(--lab)}
+.crumb li{display:inline-flex;align-items:center;gap:10px}
+.crumb li+li::before{content:"";width:10px;height:2px;background:var(--trace);transform:rotate(-43deg)}
+.crumb a{text-decoration:none;cursor:pointer}.crumb a:hover{text-decoration:underline;color:var(--fg)}
+.crumb [aria-current]{color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px/1 var(--f-label);text-decoration:none;cursor:pointer;border-radius:999px;padding:10px 15px;border:1px solid var(--rule);color:var(--fg);background:transparent;transition:background .2s}
+.chip:hover{border-color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--gelo)}
+.c-tec .chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:var(--navy)}
+
+/* etiqueta do tema */
+.tag{display:inline-flex;align-items:center;gap:9px;font:500 13px/1.2 var(--f-label);color:var(--t-4a)}
+.tag::before{content:"";width:14px;height:3px;transform:rotate(-43deg);background:var(--k,var(--pink));flex:none}
+.k-cri{--k:var(--pink)}.k-tec{--k:var(--navy)}.k-act{--k:var(--blue)}
+.meta{font:500 13.5px var(--f-label);color:var(--t-4a);font-variant-numeric:tabular-nums}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:12px;background:var(--card);color:var(--navy);border-radius:36px;padding:26px;text-decoration:none;cursor:pointer;min-width:0;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.card:hover{translate:0 -4px}
+.card h3{font-size:22px;line-height:1.06;letter-spacing:-.04em}
+.card:hover h3{color:var(--blue)}
+.card p{font-size:15.5px;line-height:1.5;color:var(--t-2d);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{margin-top:auto}
+.empty{padding:28px;border:1.5px dashed var(--rule);border-radius:36px;color:var(--fg2)}
+/* paginação numerada (no site, cada página tem URL própria) */
+.pages{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:32px;font:500 15px var(--f-label)}
+.pages button{min-width:44px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--fg);cursor:pointer;font:inherit;font-variant-numeric:tabular-nums}
+.pages button:hover{border-color:var(--fg)}
+.pages button[aria-current]{background:var(--navy);border-color:var(--navy);color:var(--gelo)}
+.pages button:disabled{opacity:.35;cursor:default}
+.pages .gap{color:var(--lab);padding:0 4px}
+.pages-note{text-align:center;margin-top:10px;font:500 13.5px var(--f-label);color:var(--lab)}
+
+/* destaque */
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.big{position:relative;overflow:clip;isolation:isolate;border-radius:36px 120px 36px 36px;padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;gap:16px;text-decoration:none;cursor:pointer;min-height:440px;min-width:0}
+.big h3{font-size:clamp(32px,3.4vw,52px);line-height:.92;letter-spacing:-.055em;margin-top:auto}
+.big p{font-size:17px;max-width:34em;color:var(--fg2)}
+.big .meta{color:var(--lab)}
+.big .tag{color:var(--lab)}.big .tag::before{background:var(--trace)}
+.big .disc{position:absolute;right:-90px;top:-90px;width:300px;aspect-ratio:1;border-radius:50%;z-index:-1}
+.big.c-cri .disc{background:var(--blue);mix-blend-mode:multiply}
+.big.c-act .disc{background:var(--navy)}
+.big.c-tec .disc{display:none}
+.list{display:flex;flex-direction:column;min-width:0;background:var(--card);border-radius:36px;padding:8px 26px}
+.row{display:flex;flex-direction:column;gap:8px;padding:20px 0;text-decoration:none;cursor:pointer;color:var(--navy)}
+.row+.row{border-top:1px solid var(--t-c9)}
+.row h3{font-size:20px;line-height:1.1;letter-spacing:-.035em}
+.row:hover h3{color:var(--blue)}
+
+/* temas */
+.pil{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;gap:14px;border-radius:36px;padding:28px;text-decoration:none;cursor:pointer;min-width:0;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover{translate:0 -4px}
+.pcard.c-tec{background:var(--gelo);--fg:var(--navy);--fg2:var(--t-2d);--lab:var(--t-4a);--trace:var(--pink);--vir:var(--blue);--rule:var(--t-c9)}
+.pcard .n{font:800 56px/.9 var(--f-display);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.pcard .n small{font:500 14px var(--f-label);letter-spacing:0;color:var(--lab);margin-left:8px}
+.pcard h3{font-size:26px;line-height:.98;letter-spacing:-.045em}
+.pcard p{font-size:15px;line-height:1.5;color:var(--fg2)}
+.pcard ul{margin:auto 0 0;padding:14px 0 0;list-style:none;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.35;color:var(--fg2)}
+
+/* banner CTA por artigo */
+.banner{border-radius:36px;border-top-left-radius:120px;padding:36px 36px 30px;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;gap:14px}
+.banner .b-label{font:500 15px var(--f-label);display:inline-flex;align-items:center;gap:12px}
+.banner .b-label::before{content:"";width:22px;height:4px;transform:rotate(-43deg);flex:none}
+.banner .b-title{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,3.4vw,48px);line-height:.9;letter-spacing:-.055em;margin:0;max-width:17ch;position:relative;z-index:1}
+.banner .b-title em{font-family:var(--f-serif);font-weight:400;font-style:italic;letter-spacing:-.03em}
+.banner .b-text{font-size:17px;max-width:42ch;position:relative;z-index:1}
+.banner .b-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:auto;position:relative;z-index:1}
+.banner .b-btn{font:700 15px/1 var(--f-display);border-radius:999px;padding:15px 24px;display:inline-block;text-decoration:none;cursor:pointer;border:0;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.banner .b-btn:hover{translate:0 -3px}
+.banner .b-sign{font:500 13px var(--f-label);opacity:.85}
+.banner .shape{position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%}
+.banner.tec{background:var(--navy);color:var(--t-d5)}
+.banner.tec .b-title{color:var(--gelo)}.banner.tec .b-title em{color:var(--pink)}
+.banner.tec .b-label{color:var(--t-9d)}.banner.tec .b-label::before{background:var(--pink)}
+.banner.tec .b-btn{background:var(--pink);color:var(--navy)}
+.banner.tec .shape{background:radial-gradient(circle,var(--pink) 0 3px,transparent 3.5px) 0 0/22px 22px;opacity:.5}
+.banner.res{background:var(--white);color:var(--t-2d)}
+.banner.res .b-title{color:var(--navy)}.banner.res .b-title em{color:var(--blue)}
+.banner.res .b-label{color:var(--t-4a)}.banner.res .b-label::before{background:var(--pink)}
+.banner.res .b-btn{background:var(--navy);color:var(--gelo)}
+.banner.res .shape{background:var(--gelo)}
+.banner.cri{background:var(--pink);color:var(--navy)}
+.banner.cri .b-title,.banner.cri .b-title em,.banner.cri .b-label{color:var(--navy)}.banner.cri .b-label::before{background:var(--navy)}
+.banner.cri .b-btn{background:var(--navy);color:var(--pink)}
+.banner.cri .shape{background:var(--blue);mix-blend-mode:multiply}
+.banner.act{background:var(--blue);color:var(--white)}
+.banner.act .b-title,.banner.act .b-label{color:var(--white)}.banner.act .b-title em{color:var(--pink)}.banner.act .b-label::before{background:var(--white)}
+.banner.act .b-btn{background:var(--white);color:var(--navy)}
+.banner.act .shape{background:var(--navy)}
+
+/* artigo */
+.art-head .h1{font-size:clamp(38px,5vw,76px);line-height:.9;max-width:19ch}
+.art-meta{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 14.5px var(--f-label);color:var(--lab);font-variant-numeric:tabular-nums}
+.art-meta b{color:var(--fg);font-weight:600}
+.reader{display:grid;grid-template-columns:250px minmax(0,720px);gap:clamp(28px,5vw,80px);justify-content:center;padding-block:clamp(40px,7vh,72px)}
+.toc{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;gap:10px;font:500 14.5px/1.35 var(--f-label)}
+.toc>b{font:500 15px var(--f-label);color:var(--t-4a);display:inline-flex;align-items:center;gap:12px;margin-bottom:4px}
+.toc>b::before{content:"";width:22px;height:4px;background:var(--pink);transform:rotate(-43deg)}
+.toc a{text-decoration:none;cursor:pointer;color:var(--t-2d);padding-left:12px;border-left:2px solid var(--t-c9)}
+.toc a:hover,.toc a.on{color:var(--navy);border-color:var(--pink)}
+.mini{margin-top:20px;background:var(--blue);color:var(--white);border-radius:26px 26px 26px 80px;padding:22px;display:flex;flex-direction:column;gap:12px;font:400 14.5px/1.45 var(--f-display)}
+.mini strong{font:800 21px/1 var(--f-display);letter-spacing:-.04em}
+.mini .btn{background:var(--white);color:var(--navy);align-self:flex-start}
+.prose{min-width:0;font-size:18.5px;line-height:1.7;color:var(--t-2d)}
+.prose>*+*{margin-top:1.05em}
+.prose>p:first-child{font-size:22px;line-height:1.5;color:var(--navy);font-weight:500}
+.prose h2{font-size:clamp(30px,2.8vw,40px);line-height:.98;letter-spacing:-.05em;color:var(--navy);margin-top:1.8em;scroll-margin-top:90px}
+.prose h3{font-size:23px;letter-spacing:-.035em;color:var(--navy);margin-top:1.5em}
+.prose strong{color:var(--navy);font-weight:600}
+.prose a{color:var(--blue);text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:500}
+.prose a.soon{color:inherit;font-weight:400;text-decoration:underline dotted;cursor:help}
+.prose ul{padding-left:0;list-style:none}
+.prose ul li{position:relative;padding-left:34px}
+.prose ul li::before{content:"";position:absolute;left:2px;top:.78em;width:18px;height:3.2px;background:var(--pink);transform:rotate(-43deg)}
+.prose ol{padding-left:1.4em}
+.prose ol li::marker{color:var(--blue);font-weight:800}
+.prose li+li{margin-top:.5em}
+.prose code{font-size:.85em;background:var(--white);padding:.1em .4em;border-radius:8px}
+.prose blockquote{margin-inline:0;padding:20px 24px;background:var(--white);border-radius:26px;font-size:16.5px;line-height:1.6}
+.prose blockquote p+p{margin-top:.6em}
+.tbl{overflow-x:auto;border-radius:26px;background:var(--white)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+.tbl th{text-align:left;font:600 14px/1.3 var(--f-label);color:var(--gelo);background:var(--navy);padding:14px 16px}
+.tbl td{padding:13px 16px;border-top:1px solid var(--t-c9);vertical-align:top}
+.tbl tr:first-child td{border-top:0}
+.faq{background:var(--white);border-radius:26px;padding:0 24px}
+.faq+.faq{margin-top:10px}
+.faq[open]{box-shadow:inset 0 2px 0 var(--pink)}
+.faq summary{cursor:pointer;list-style:none;font:700 18.5px/1.3 var(--f-display);letter-spacing:-.02em;color:var(--navy);padding:20px 36px 20px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:14px;width:28px;height:28px;border-radius:50%;background:var(--pink);color:var(--navy);font:600 20px/28px var(--f-label);text-align:center}
+.faq[open] summary::after{content:"−";background:var(--navy);color:var(--pink)}
+.faq>div{padding-bottom:20px;font-size:17px}
+/* leia também, no meio do texto */
+.also{display:flex;flex-direction:column;gap:6px;background:var(--white);border-radius:26px;padding:20px 24px;text-decoration:none!important;box-shadow:inset 0 2px 0 var(--pink)}
+.also span{font:500 14px var(--f-label);color:var(--t-4a)}
+.also b{font:800 20px/1.15 var(--f-display);letter-spacing:-.03em;color:var(--navy)}
+.also:hover b{color:var(--blue)}
+.after{display:flex;flex-direction:column;gap:28px;margin-top:52px}
+.author{display:flex;gap:18px;align-items:flex-start;background:var(--white);border-radius:26px;padding:22px 24px}
+.author .av{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gelo);display:grid;place-items:center;flex:none}
+.author b{font:800 19px var(--f-display);letter-spacing:-.03em;color:var(--navy);display:block}
+.author p{font-size:15.5px;line-height:1.5;color:var(--t-2d);margin-top:4px}
+.src{font:400 14.5px var(--f-label);color:var(--t-4a)}
+.src h2{font:500 15px var(--f-label);color:var(--t-4a);display:inline-flex;align-items:center;gap:12px;letter-spacing:0;margin:0}
+.src h2::before{content:"";width:22px;height:4px;background:var(--pink);transform:rotate(-43deg)}
+.src ol{margin:12px 0 0;padding-left:1.2em;word-break:break-all;display:flex;flex-direction:column;gap:6px}
+.src ol li::before{display:none}
+.src a{color:var(--t-4a)!important;font-weight:400!important}
+.loading{padding:60px 0;color:var(--t-4a);font-family:var(--f-label)}
+
+/* mapa do blog */
+.map{columns:2 360px;column-gap:48px}
+.map section{break-inside:avoid;margin-bottom:36px}
+.map h2{font-size:26px;letter-spacing:-.045em;margin-bottom:12px}
+.map h2 a{text-decoration:none}
+.map ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.4}
+.map ul a{text-decoration:none;color:var(--t-2d)}.map ul a:hover{color:var(--blue);text-decoration:underline}
+
+/* rodapé */
+footer{background:var(--navy);color:var(--t-9d);font:500 14.5px/1.5 var(--f-label)}
+.fgrid{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:32px;padding-block:56px 36px}
+.fgrid h2{font:500 15px var(--f-label);color:var(--t-9d);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fgrid h2::before{content:"";width:22px;height:4px;background:var(--pink);transform:rotate(-43deg)}
+.fgrid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--t-d5)}
+.fgrid a{text-decoration:none;cursor:pointer}.fgrid a:hover{color:var(--gelo);text-decoration:underline}
+.fsign{display:flex;flex-direction:column;gap:14px;color:var(--t-d5)}
+.fsign strong{font:800 30px/.95 var(--f-display);letter-spacing:-.05em;color:var(--gelo)}
+.fsign strong em{font-family:var(--f-serif);font-weight:400;color:var(--pink)}
+.fbase{border-top:1px solid rgba(238,243,247,.16);padding-block:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* painel de revisão: o que o buscador lê nesta página */
+.seo-btn{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;font:600 14px var(--f-label);background:var(--navy);color:var(--gelo);border:1px solid rgba(238,243,247,.24);border-radius:999px;padding:12px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.seo-btn::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,141,198,.18)}
+.seo{position:fixed;inset:auto 0 0 auto;z-index:36;width:min(560px,100%);max-height:min(82vh,760px);overflow:auto;background:var(--navy);color:var(--t-d5);border-radius:36px 0 0 0;padding:26px 26px calc(26px + env(safe-area-inset-bottom,0px));font:400 14px/1.5 var(--f-label);box-shadow:0 -20px 60px rgba(0,27,46,.4)}
+.seo h2{font:800 24px/1 var(--f-display);letter-spacing:-.04em;color:var(--gelo);margin-bottom:4px}
+.seo dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:16px 0}
+.seo dt{color:var(--t-9d)}.seo dd{margin:0;color:var(--gelo);word-break:break-word}
+.seo dd small{color:var(--t-9d)}
+.seo pre{background:rgba(238,243,247,.06);border-radius:18px;padding:14px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace;color:var(--t-d5);max-height:320px}
+.seo .x{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(238,243,247,.24);background:transparent;color:var(--gelo);cursor:pointer;font:400 22px/1 var(--f-label)}
+.seo h3{font:500 15px var(--f-label);color:var(--t-9d);margin:16px 0 8px}
+.ok{color:var(--pink)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;background:var(--navy);color:var(--gelo);border-radius:999px;padding:12px 22px;font:500 14.5px var(--f-label);z-index:40;max-width:calc(100% - 32px)}
+
+@media (max-width:1100px){.mega .box{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .mainnav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;gap:0;padding:8px max(16px,3.5vw) 20px;font-size:18px}
+  .mainnav.open{display:flex}
+  .mainnav a{padding:12px 0;border-bottom:1px solid rgba(238,243,247,.12)}
+  .burger{display:grid}
+  .site .cta{display:none}
+  .bsep,.blinks .hide-m{display:none}
+  .bsearch{width:44px;padding:0;justify-content:center;border:0;background:transparent}
+  .bsearch input{display:none}
+  .bsearch.open{position:absolute;left:max(16px,3.5vw);right:max(16px,3.5vw);width:auto;padding:0 6px 0 18px;background:var(--white);border:1px solid var(--navy)}
+  .bsearch.open input{display:block}
+  .feat{grid-template-columns:1fr}
+  .big{min-height:340px;border-radius:32px 100px 32px 32px}
+  .reader{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;background:var(--white);border-radius:26px;padding:20px}
+  .mini{display:none}
+  .band .mark{width:80%;opacity:.6}
+  .coin{width:46vw;bottom:-90px;right:-18vw}
+  .band-in>.chips,.band-in>.lede{max-width:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fsign{grid-column:1/-1}
+}
+@media (max-width:560px){.mega .box{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* cabeçalho e rodapé do site principal (nucleo-home-proposta), copiados como estão */
+.box{max-width:none;padding-left:max(clamp(16px,3.5vw,48px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3.5vw,48px),env(safe-area-inset-right,0px))}
+.nx-wrap{background:var(--gelo);color:var(--navy);font-family:var(--f-display)}
+.nx-head a{color:inherit}
+.nx-btn{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.nx-btn:hover{translate:0 -3px;opacity:1}
+.nx-nav a,.nx-nav button{position:relative}
+.nx-nav a:hover,.nx-nav button:hover{opacity:.8}
+.nx-mega a{display:block;text-decoration:none;padding:7px 0;font-size:19px;font-weight:700;letter-spacing:-.02em;transition:padding .3s ease}
+.nx-mega a:hover{padding-left:10px;opacity:1}
+footer{font-family:var(--f-display)}
+footer a{color:inherit}footer a:hover{opacity:.8}
+.blogfoot{background:var(--gelo);border-top:1px solid var(--t-c9)}
+.blogfoot .box{padding-block:40px 44px;display:grid;grid-template-columns:2fr 1fr;gap:28px 48px}
+.blogfoot ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15.5px}
+.blogfoot a{text-decoration:none;color:var(--t-2d)}.blogfoot a:hover{color:var(--blue);text-decoration:underline}
+@media (max-width:700px){.blogfoot .box{grid-template-columns:1fr}}
+</style>
+<meta name="description" content="Do lead à venda: qualificação, funil, automação e a receita que cada canal traz de fato."><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:title" content="CRM e receita: artigos e guias · Blog da Núcleo"><meta property="og:description" content="Do lead à venda: qualificação, funil, automação e a receita que cada canal traz de fato."><meta property="og:url" content="https://somosnucleo.ai/blog/categoria/crm-e-receita/"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Núcleo"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://somosnucleo.ai/blog/og/c-crm-e-receita.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CRM e receita: artigos e guias · Blog da Núcleo"><meta name="twitter:title" content="CRM e receita: artigos e guias · Blog da Núcleo"><meta name="twitter:description" content="Do lead à venda: qualificação, funil, automação e a receita que cada canal traz de fato."><meta name="twitter:image" content="https://somosnucleo.ai/blog/og/c-crm-e-receita.png"><link rel="canonical" href="https://somosnucleo.ai/blog/categoria/crm-e-receita/"><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://somosnucleo.ai/blog/categoria/crm-e-receita/","name":"CRM e receita","description":"Do lead à venda: qualificação, funil, automação e a receita que cada canal traz de fato.","url":"https://somosnucleo.ai/blog/categoria/crm-e-receita/","inLanguage":"pt-BR","isPartOf":{"@id":"https://somosnucleo.ai/blog/#blog"},"mainEntity":{"@type":"ItemList","numberOfItems":40,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://somosnucleo.ai/blog/crm-para-ecommerce/","name":"CRM para e-commerce: o que integrar com a loja e com o ERP"},{"@type":"ListItem","position":2,"url":"https://somosnucleo.ai/blog/recompra-ecommerce/","name":"Recompra no e-commerce: segmentação por safra e por produto"},{"@type":"ListItem","position":3,"url":"https://somosnucleo.ai/blog/taxa-de-churn/","name":"Taxa de churn: como medir e o que o marketing pode fazer"},{"@type":"ListItem","position":4,"url":"https://somosnucleo.ai/blog/topo-meio-e-fundo-de-funil/","name":"Topo, meio e fundo de funil: o conteúdo certo para cada etapa"},{"@type":"ListItem","position":5,"url":"https://somosnucleo.ai/blog/upsell-e-cross-sell/","name":"Upsell e cross-sell: como o dado de compra orienta a oferta"},{"@type":"ListItem","position":6,"url":"https://somosnucleo.ai/blog/o-que-e-crm/","name":"O que é CRM e por que ele muda a decisão de mídia"},{"@type":"ListItem","position":7,"url":"https://somosnucleo.ai/blog/ltv/","name":"LTV: o valor do cliente ao longo do tempo, com fórmula e exemplo"},{"@type":"ListItem","position":8,"url":"https://somosnucleo.ai/blog/calculadora-nps/","name":"NPS: como calcular e ligar à receita"},{"@type":"ListItem","position":9,"url":"https://somosnucleo.ai/blog/hubspot-ou-rd-station/","name":"HubSpot ou RD Station: como escolher pelo processo de venda"},{"@type":"ListItem","position":10,"url":"https://somosnucleo.ai/blog/revops/","name":"RevOps: marketing, vendas e pós-venda sobre o mesmo dado"},{"@type":"ListItem","position":11,"url":"https://somosnucleo.ai/blog/oportunidade-aceita/","name":"Oportunidade aceita: a métrica que alinha marketing e vendas"},{"@type":"ListItem","position":12,"url":"https://somosnucleo.ai/blog/formulario-de-captacao-de-leads/","name":"Formulário de captação de leads que qualifica: e-mail corporativo, faturamento e site"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Núcleo","item":"https://somosnucleo.ai/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://somosnucleo.ai/blog/"},{"@type":"ListItem","position":3,"name":"CRM e receita","item":"https://somosnucleo.ai/blog/categoria/crm-e-receita/"}]}]}</script></head>
+<body>
+
+
+<a class="skip" href="#app" onclick="event.preventDefault();document.getElementById('app').focus()">Pular para o conteúdo</a>
+
+<div class="nx-wrap"><header class="nx-head" style="position: relative; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 22px clamp(16px, 3.5vw, 48px);"><a href="/" aria-label="Núcleo, página inicial" style="display: block; color: inherit;"><svg viewBox="0 0 267.5 90" width="118" height="40" role="img" aria-label="Núcleo" style="display: block;"><g transform="translate(4 10)" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linejoin="round"><path d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5"></path><path d="M61 12L74 0"></path><path d="M131 32C126 25 119 24 112 24C86 24 86 66 112 66C120 66 127 62 132 57"></path><path d="M146 7V69.5"></path><path d="M163 44H201C202 18 163 17 163 44C163 69 191 73 202 57"></path><ellipse cx="234.5" cy="45" rx="19" ry="21"></ellipse></g></svg></a><nav class="nx-nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; font-size: 15px; font-weight: 500;"><button type="button" aria-expanded="false" aria-controls="nx-mega" style="font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 15px; font-weight: 500; color: inherit; background: none; border: 0px; padding: 12px 0px; min-height: 44px; cursor: pointer; display: flex; align-items: center; gap: 7px;">Serviços<span aria-hidden="true" style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 15px; display: inline-block; width: 10px;"><span class="nx-sign">+</span></span></button><a href="/como-operamos" style="text-decoration: none;">Como operamos</a><a href="/arkhen" style="text-decoration: none;">Arkhen</a><a href="/blog" aria-current="page" style="text-decoration: underline 2px; text-underline-offset: 7px;">Conteúdos</a><a href="/a-nucleo" style="text-decoration: none;">A Núcleo</a></nav><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;"><a class="nx-btn" href="/contato" style="text-decoration: none; background: rgb(0, 27, 46); color: rgb(238, 243, 247); padding: 12px 18px; font-size: 14px; font-weight: 700; border-radius: 999px;">Fale com a Núcleo</a></div><div id="nx-mega" class="nx-mega" style="display: none; position: absolute; z-index: 30; left: clamp(16px, 3.5vw, 48px); right: clamp(16px, 3.5vw, 48px); top: calc(100% - 6px); background: rgb(238, 243, 247); color: rgb(0, 27, 46); border-radius: 32px; padding: clamp(22px, 2.6vw, 36px); box-shadow: rgba(0, 10, 25, 0.45) 0px 30px 70px; box-sizing: border-box;"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 26px 22px;"><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid rgb(255, 141, 198); padding-top: 12px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px; color: rgb(74, 98, 117); padding-bottom: 6px;">01 · Aquisição e visibilidade</span><a href="/servicos/midia-paga">Mídia paga</a><a href="/servicos/seo">SEO</a><a href="/servicos/geo">GEO</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid rgb(58, 99, 255); padding-top: 12px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px; color: rgb(74, 98, 117); padding-bottom: 6px;">02 · Marca e conteúdo</span><a href="/servicos/branding-design">Branding &amp; Design</a><a href="/servicos/social-conteudo">Social &amp; Conteúdo</a><a href="/servicos/campanhas-ativacoes">Campanhas &amp; Ativações</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid rgb(255, 141, 198); padding-top: 12px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px; color: rgb(74, 98, 117); padding-bottom: 6px;">03 · Experiência e conversão</span><a href="/servicos/sites-ecommerce">Sites &amp; e-commerce</a><a href="/servicos/cro">CRO</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid rgb(58, 99, 255); padding-top: 12px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px; color: rgb(74, 98, 117); padding-bottom: 6px;">04 · Relacionamento</span><a href="/servicos/crm-automacao">CRM &amp; automação</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid rgb(255, 141, 198); padding-top: 12px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px; color: rgb(74, 98, 117); padding-bottom: 6px;">05 · Dados e mensuração</span><a href="/servicos/dados-analytics">Dados &amp; Analytics</a></div><div style="display: flex; flex-direction: column; gap: 6px; border-top: 2px solid rgb(58, 99, 255); padding-top: 12px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px; color: rgb(74, 98, 117); padding-bottom: 6px;">06 · Engenharia de IA</span><a href="/servicos/ai-labs">AI Labs</a></div></div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: 26px; border-top: 1px solid rgb(201, 214, 224); padding-top: 16px; font-size: 15px;"><span style="display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="display: inline-block; flex: 0 0 auto; width: 14px; height: 3px; background: rgb(255, 141, 198); transform: rotate(-43deg);"></span>Todos os serviços operam com o mesmo squad e a mesma inteligência.</span><span style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700;"><a href="/servicos" style="display: inline; padding: 0px; font-size: 15px;">Ver todos os serviços →</a><a href="/como-operamos" style="display: inline; padding: 0px; font-size: 15px;">Como operamos →</a></span></div></div></header></div>
+
+<div class="blogbar" id="blogbar"><div class="box">
+  <a class="bname" href="/blog" aria-label="Blog da Núcleo, início">Blog</a>
+  <span class="bsep" aria-hidden="true"></span>
+  <nav class="blinks" aria-label="Blog">
+    <button type="button" id="temasBtn" aria-expanded="false" aria-controls="mega">Temas <span class="chev" aria-hidden="true"></span></button>
+    <a href="/blog#recentes" class="hide-m" data-r="recentes">Mais recentes</a>
+    <a href="/blog/mapa" class="hide-m" data-r="mapa">Mapa do blog</a>
+  </nav>
+  <form class="bsearch" id="bsearch" role="search">
+    <input id="bq" type="search" placeholder="Buscar no blog" aria-label="Buscar no blog" autocomplete="off">
+    <button type="submit" aria-label="Buscar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+  </form>
+  <span class="progress" id="progress" aria-hidden="true" style="width: 0px;"></span>
+</div>
+<div class="mega" id="mega" hidden=""><div class="box" id="megaIn"><a href="/blog/categoria/geo-e-busca-em-ia"><span class="tag k-cri">Tema</span><b>GEO e busca em IA<small>55 artigos</small></b><span>Como ChatGPT, Gemini, Perplexity e o Google com IA escolhem as fontes que citam, e o que muda no site, no conteúdo e na reputação para a sua marca ser uma delas.</span></a><a href="/blog/categoria/seo-para-receita"><span class="tag k-tec">Tema</span><b>SEO para receita<small>42 artigos</small></b><span>Busca orgânica medida pelo que vira oportunidade, e não só por visita: pauta, técnica, migração e os relatórios que mostram o retorno.</span></a><a href="/blog/categoria/midia-paga-pela-margem"><span class="tag k-act">Tema</span><b>Mídia paga pela margem<small>49 artigos</small></b><span>Google Ads, Meta Ads e orçamento lidos pela margem de cada venda, e não pelo custo por clique.</span></a><a href="/blog/categoria/ia-e-operacao-de-marketing"><span class="tag k-cri">Tema</span><b>IA e operação de marketing<small>51 artigos</small></b><span>Onde a IA ajuda a operar o marketing, com que dados, sob que regras e com que limites.</span></a><a href="/blog/categoria/dados-e-medicao"><span class="tag k-tec">Tema</span><b>Dados e medição<small>36 artigos</small></b><span>Tracking, atribuição e painéis para decidir com números conferidos antes da análise.</span></a><a href="/blog/categoria/crm-e-receita"><span class="tag k-act">Tema</span><b>CRM e receita<small>40 artigos</small></b><span>Do lead à venda: qualificação, funil, automação e a receita que cada canal traz de fato.</span></a><a href="/blog/categoria/marca-e-conteudo"><span class="tag k-cri">Tema</span><b>Marca e conteúdo<small>27 artigos</small></b><span>Posicionamento, nome, voz e conteúdo que sustentam a marca quando o comprador compara.</span></a><a href="/blog/categoria/conversao-e-sites"><span class="tag k-act">Tema</span><b>Conversão e sites<small>26 artigos</small></b><span>Páginas, testes e experiência que transformam visita em contato e em pedido.</span></a></div></div>
+</div>
+
+<main id="app" tabindex="-1"><section class="band c-tec "><span class="dots" aria-hidden="true"></span><svg class="mark" aria-hidden="true" viewBox="0 -8 84 84" preserveAspectRatio="xMaxYMax meet"><path class="line" pathLength="1" d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="rgba(238,243,247,0.08)" stroke-width="5" stroke-linejoin="round"></path></svg><span class="coin k-act" aria-hidden="true"><i></i><i></i></span><div class="box band-in"><nav class="crumb" aria-label="Caminho"><ol><li><a href="/">Núcleo</a></li><li><a href="/blog">Blog</a></li><li><span aria-current="page">CRM e receita</span></li></ol></nav><span class="label">Tema · 40 artigos</span><h1 class="h1"><span class="l">CRM e <span class="it">receita.</span></span></h1><p class="lede">Do lead à venda: qualificação, funil, automação e a receita que cada canal traz de fato.</p></div></section><section class="sec c-gelo"><div class="box"><div class="sec-head"><div><span class="label">Os três primeiros, na ordem em que se apoiam</span><h2 class="h2">Comece <span class="it">por aqui.</span></h2></div></div><div class="feat"><a class="big c-act" href="/blog/automacao-de-marketing"><span class="disc" aria-hidden="true"></span><span class="tag">CRM e receita</span><h3>Automação de marketing: o que automatizar sem perder a relação</h3><p>Automação de marketing serve para repetir o que já funciona. Veja quais réguas montar primeiro, como ligá-las ao CRM e o que deixar com pessoas.</p><span class="meta"><time datetime="2026-11-28">28 nov. 2026</time> · 8 min de leitura</span></a><div class="list"><a class="row" href="/blog/leads-qualificados"><span class="tag k-act">CRM e receita</span><h3>Leads qualificados: por que o volume sobe e a venda não</h3><span class="meta"><time datetime="2026-11-28">28 nov. 2026</time> · 7 min de leitura</span></a><a class="row" href="/blog/prospeccao-b2b"><span class="tag k-act">CRM e receita</span><h3>Prospecção B2B: lista, canal e cadência que o vendedor aceita</h3><span class="meta"><time datetime="2026-11-28">28 nov. 2026</time> · 8 min de leitura</span></a></div></div></div></section><section class="sec c-tec band" id="ccta-s"><span class="dots" aria-hidden="true"></span><div class="box" id="ccta"><aside class="banner res" aria-label="Automação com relação."><span class="shape" aria-hidden="true"></span><span class="b-label">CRM e automação</span><p class="b-title">Automação com <em>relação.</em></p><p class="b-text">Mapeamos o que a sua operação pode automatizar primeiro.</p><div class="b-row"><a class="b-btn" href="/servicos/crm-automacao">Fale com a Núcleo</a><span class="b-sign">Núcleo · AI Marketing Agency</span></div></aside></div></section><section class="sec c-gelo"><div class="box"><div class="sec-head"><div><span class="label">Arquivo do tema</span><h2 class="h2">Todos os <span class="it">artigos.</span></h2></div><div class="chips" id="sort"><button class="chip" type="button" data-o="new" aria-pressed="true">Mais recentes</button><button class="chip" type="button" data-o="old" aria-pressed="false">Ordem de leitura</button></div></div><div id="plist"><div class="grid"><a class="card" href="/blog/crm-para-ecommerce"><span><span class="tag k-act">CRM e receita</span></span><h3>CRM para e-commerce: o que integrar com a loja e com o ERP</h3><p>CRM para e-commerce: que dado vem da loja, que dado vem do ERP, como unificar o cliente, tratar o consentimento e levar a base limpa até a mídia.</p><span class="meta"><time datetime="2026-12-14">14 dez. 2026</time> · 7 min de leitura</span></a><a class="card" href="/blog/recompra-ecommerce"><span><span class="tag k-act">CRM e receita</span></span><h3>Recompra no e-commerce: segmentação por safra e por produto</h3><p>Recompra no e-commerce se mede por safra de primeira compra e por produto de entrada. Como montar as duas leituras e usar o intervalo certo de contato.</p><span class="meta"><time datetime="2026-12-14">14 dez. 2026</time> · 8 min de leitura</span></a><a class="card" href="/blog/taxa-de-churn"><span><span class="tag k-act">CRM e receita</span></span><h3>Taxa de churn: como medir e o que o marketing pode fazer</h3><p>Taxa de churn: a fórmula, churn de clientes e de receita, mensal e anual, os erros de cálculo e o que o marketing pode fazer para perder menos clientes.</p><span class="meta"><time datetime="2026-12-11">11 dez. 2026</time> · 7 min de leitura</span></a><a class="card" href="/blog/topo-meio-e-fundo-de-funil"><span><span class="tag k-act">CRM e receita</span></span><h3>Topo, meio e fundo de funil: o conteúdo certo para cada etapa</h3><p>O que publicar no topo, no meio e no fundo de funil, que porta cada conteúdo abre para a etapa seguinte e como medir cada etapa.</p><span class="meta"><time datetime="2026-12-11">11 dez. 2026</time> · 8 min de leitura</span></a><a class="card" href="/blog/upsell-e-cross-sell"><span><span class="tag k-act">CRM e receita</span></span><h3>Upsell e cross-sell: como o dado de compra orienta a oferta</h3><p>Upsell e cross-sell: como achar na base de pedidos os pares de produto que andam juntos, quando oferecer cada um e como medir se a oferta vendeu mais.</p><span class="meta"><time datetime="2026-12-10">10 dez. 2026</time> · 8 min de leitura</span></a><a class="card" href="/blog/o-que-e-crm"><span><span class="tag k-act">CRM e receita</span></span><h3>O que é CRM e por que ele muda a decisão de mídia</h3><p>O que é CRM, o que ele registra além de contatos e por que o dado de venda que mora nele muda a forma de escolher campanha, lance e verba.</p><span class="meta"><time datetime="2026-12-09">9 dez. 2026</time> · 8 min de leitura</span></a><a class="card" href="/blog/ltv"><span><span class="tag k-act">CRM e receita</span></span><h3>LTV: o valor do cliente ao longo do tempo, com fórmula e exemplo</h3><p>LTV é a margem que um cliente deixa durante todo o relacionamento. As três fórmulas, um exemplo completo e como ler o LTV por origem do cliente.</p><span class="meta"><time datetime="2026-12-09">9 dez. 2026</time> · 7 min de leitura</span></a><a class="card" href="/blog/calculadora-nps"><span><span class="tag k-act">CRM e receita</span></span><h3>NPS: como calcular e ligar à receita</h3><p>Calculadora de NPS passo a passo: a fórmula, a margem de erro da nota e como cruzar promotores e detratores com a recompra para saber o que o NPS vale.</p><span class="meta"><time datetime="2026-12-09">9 dez. 2026</time> · 7 min de leitura</span></a><a class="card" href="/blog/hubspot-ou-rd-station"><span><span class="tag k-act">CRM e receita</span></span><h3>HubSpot ou RD Station: como escolher pelo processo de venda</h3><p>HubSpot ou RD Station: compare pelo processo de venda, pelo modelo de cobrança de cada um e pelo que a ferramenta precisa registrar para orientar a mídia.</p><span class="meta"><time datetime="2026-12-04">4 dez. 2026</time> · 8 min de leitura</span></a><a class="card" href="/blog/revops"><span><span class="tag k-act">CRM e receita</span></span><h3>RevOps: marketing, vendas e pós-venda sobre o mesmo dado</h3><p>RevOps une marketing, vendas e pós-venda sob o mesmo dado e as mesmas definições. Veja para que porte de empresa faz sentido e por onde começar.</p><span class="meta"><time datetime="2026-12-03">3 dez. 2026</time> · 7 min de leitura</span></a><a class="card" href="/blog/oportunidade-aceita"><span><span class="tag k-act">CRM e receita</span></span><h3>Oportunidade aceita: a métrica que alinha marketing e vendas</h3><p>O que é oportunidade aceita, como definir os critérios com o time comercial, como registrar no CRM e por que ela é melhor meta para a mídia do que o lead.</p><span class="meta"><time datetime="2026-12-03">3 dez. 2026</time> · 7 min de leitura</span></a><a class="card" href="/blog/formulario-de-captacao-de-leads"><span><span class="tag k-act">CRM e receita</span></span><h3>Formulário de captação de leads que qualifica: e-mail corporativo, faturamento e site</h3><p>Como desenhar o formulário de captação de leads com e-mail corporativo, faturamento e site, para que cada campo alimente uma regra de qualificação.</p><span class="meta"><time datetime="2026-12-03">3 dez. 2026</time> · 9 min de leitura</span></a></div><nav class="pages" aria-label="Paginação"><button type="button" data-p="0" disabled="" aria-label="Página anterior">Anterior</button><button type="button" data-p="1" aria-current="page">1</button><button type="button" data-p="2">2</button><span class="gap">…</span><button type="button" data-p="4">4</button><button type="button" data-p="2" aria-label="Próxima página">Próxima</button></nav><p class="pages-note">Página 1 de 4 · no site: /blog/categoria/crm-e-receita/</p></div></div></section><section class="sec c-cri"><div class="box"><div class="sec-head"><div><span class="label">Outros temas</span><h2 class="h2">Continue por <span class="it">outro lado.</span></h2></div></div><div class="chips"><a class="chip" href="/blog/categoria/geo-e-busca-em-ia">GEO e busca em IA</a><a class="chip" href="/blog/categoria/seo-para-receita">SEO para receita</a><a class="chip" href="/blog/categoria/midia-paga-pela-margem">Mídia paga pela margem</a><a class="chip" href="/blog/categoria/ia-e-operacao-de-marketing">IA e operação de marketing</a><a class="chip" href="/blog/categoria/dados-e-medicao">Dados e medição</a><a class="chip" href="/blog/categoria/marca-e-conteudo">Marca e conteúdo</a><a class="chip" href="/blog/categoria/conversao-e-sites">Conversão e sites</a></div></div></section></main>
+
+<section class="blogfoot c-gelo" aria-label="Blog"><div class="box">
+  <div><span class="label">Temas do blog</span><ul id="fTemas"><li><a href="/blog/categoria/geo-e-busca-em-ia">GEO e busca em IA</a></li><li><a href="/blog/categoria/seo-para-receita">SEO para receita</a></li><li><a href="/blog/categoria/midia-paga-pela-margem">Mídia paga pela margem</a></li><li><a href="/blog/categoria/ia-e-operacao-de-marketing">IA e operação de marketing</a></li><li><a href="/blog/categoria/dados-e-medicao">Dados e medição</a></li><li><a href="/blog/categoria/crm-e-receita">CRM e receita</a></li><li><a href="/blog/categoria/marca-e-conteudo">Marca e conteúdo</a></li><li><a href="/blog/categoria/conversao-e-sites">Conversão e sites</a></li></ul></div>
+  <div><span class="label">Blog</span><ul><li><a href="/blog#recentes">Mais recentes</a></li><li><a href="/blog/mapa">Mapa do blog</a></li><li><a href="/blog/feed.xml">Feed RSS</a></li><li><a href="/blog/sitemap.xml">sitemap.xml</a></li><li><a href="/blog/llms.txt">llms.txt</a></li></ul></div>
+</div></section>
+<footer style="background: rgb(0, 27, 46); color: rgb(157, 180, 200); padding: 72px clamp(16px, 3.5vw, 48px) 40px;"><p style="margin: 0px; font-size: clamp(48px, 8vw, 140px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800; color: rgb(238, 243, 247);">Núcleo. <span style="font-family: &quot;Instrument Serif&quot;, serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em; color: rgb(255, 141, 198);">Crescimento que se sustenta.</span></p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 28px 22px; margin-top: 64px; border-top: 1px solid rgba(238, 243, 247, 0.14); padding-top: 32px;"><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px;">Aquisição e visibilidade</span><a href="/servicos/midia-paga" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">Mídia paga</a><a href="/servicos/seo" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">SEO</a><a href="/servicos/geo" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">GEO</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px;">Marca e conteúdo</span><a href="/servicos/branding-design" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">Branding &amp; Design</a><a href="/servicos/social-conteudo" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">Social &amp; Conteúdo</a><a href="/servicos/campanhas-ativacoes" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">Campanhas &amp; Ativações</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px;">Experiência e conversão</span><a href="/servicos/sites-ecommerce" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">Sites &amp; e-commerce</a><a href="/servicos/cro" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">CRO</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px;">Relacionamento</span><a href="/servicos/crm-automacao" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">CRM &amp; automação</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px;">Dados e mensuração</span><a href="/servicos/dados-analytics" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">Dados &amp; Analytics</a></div><div style="display: flex; flex-direction: column; gap: 9px;"><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 12.5px; letter-spacing: 0px;">Engenharia de IA</span><a href="/servicos/ai-labs" style="text-decoration: none; color: rgb(238, 243, 247); font-size: 15px;">AI Labs</a></div></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; margin-top: 48px; font-size: 14px;"><nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; gap: 10px 28px;"><a href="/servicos" style="text-decoration: none;">Serviços</a><a href="/como-operamos" style="text-decoration: none;">Como operamos</a><a href="/arkhen" style="text-decoration: none;">Arkhen</a><a href="/conteudos" style="text-decoration: none;">Conteúdos</a><a href="/blog" style="text-decoration: none;">Blog</a><a href="/a-nucleo" style="text-decoration: none;">A Núcleo</a><a href="/a-nucleo" style="text-decoration: none;">Carreiras</a><a href="/contato" style="text-decoration: none;">Contato</a><a href="/privacidade" style="text-decoration: none;">Privacidade</a></nav><span style="font-family: Outfit, sans-serif; font-weight: 500; font-size: 13.5px;">© 2026 Núcleo · AI Marketing Agency · São Paulo</span></div></footer>
+
+<aside class="seo" id="seo" hidden="" aria-label="O que o buscador lê nesta página"></aside>
+<div class="toast" id="toast" hidden=""></div>
+
+<script>
+var SITE="https://somosnucleo.ai";
+var CATS={
+  "geo-e-busca-em-ia":{n:"GEO e busca em IA",k:"cri",d:"Como ChatGPT, Gemini, Perplexity e o Google com IA escolhem as fontes que citam, e o que muda no site, no conteúdo e na reputação para a sua marca ser uma delas."},
+  "seo-para-receita":{n:"SEO para receita",k:"tec",d:"Busca orgânica medida pelo que vira oportunidade, e não só por visita: pauta, técnica, migração e os relatórios que mostram o retorno."},
+  "midia-paga-pela-margem":{n:"Mídia paga pela margem",k:"act",d:"Google Ads, Meta Ads e orçamento lidos pela margem de cada venda, e não pelo custo por clique."},
+  "ia-e-operacao-de-marketing":{n:"IA e operação de marketing",k:"cri",d:"Onde a IA ajuda a operar o marketing, com que dados, sob que regras e com que limites."},
+  "dados-e-medicao":{n:"Dados e medição",k:"tec",d:"Tracking, atribuição e painéis para decidir com números conferidos antes da análise."},
+  "crm-e-receita":{n:"CRM e receita",k:"act",d:"Do lead à venda: qualificação, funil, automação e a receita que cada canal traz de fato."},
+  "marca-e-conteudo":{n:"Marca e conteúdo",k:"cri",d:"Posicionamento, nome, voz e conteúdo que sustentam a marca quando o comprador compara."},
+  "conversao-e-sites":{n:"Conversão e sites",k:"act",d:"Páginas, testes e experiência que transformam visita em contato e em pedido."}
+};
+var ORDER=Object.keys(CATS);
+var DEST={"LP de auditoria SEO e GEO":"/auditoria-seo","Contato":"/contato","Página do Arkhen":"/arkhen","Página de Mídia paga, diagnóstico da conta":"/servicos/midia-paga","Página de Dados, revisão de tracking":"/servicos/dados-analytics","Página de Relacionamento":"/servicos/crm-automacao","Página de Marca e conteúdo":"/servicos/branding-design","Página de Conversão":"/servicos/cro"};
+function tgt(h){return /^http/.test(h)?' target="_blank" rel="noopener"':""}
+var HOME_CTA={r:"GEO · busca em IA",t:"Veja quem a IA indica na sua categoria.",v:"categoria.",a:"A auditoria mostra o que ChatGPT, Gemini e Perplexity respondem quando o seu cliente pesquisa.",b:"Pedir a auditoria SEO e GEO",dst:"LP de auditoria SEO e GEO",k:"tec"};
+var HOME_DESC="Artigos sobre mídia paga, SEO, GEO, dados e CRM para quem responde pelo orçamento e pela operação. Cada um com método, fonte e os limites do que afirma.";
+var POSTS=[],BY={},BODIES=null,bodiesP=null,QUERY="",SEO={};
+var MES=["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
+var app=document.getElementById("app");
+
+/* artigo agendado ainda não está no ar: o link para ele vira texto até a data dele */ function semFuturos(h){return String(h).replace(/<a href="\/blog\/([a-z0-9-]+)\/?"[^>]*>([\s\S]*?)<\/a>/g,function(m,x,t){return (BY[x]||x==="mapa"||x==="busca")?m:t})} function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fdate(d){var p=d.split("-");return (+p[2])+" "+MES[+p[1]-1]+" "+p[0]}
+function meta(p){return '<time datetime="'+p.dt+'">'+fdate(p.dt)+'</time> · '+p.min+' min de leitura'}
+function catOf(p){return CATS[p.c]?CATS[p.c].n:p.c}
+function kOf(c){return CATS[c]?CATS[c].k:"cri"}
+function tag(p){return '<span class="tag k-'+kOf(p.c)+'">'+esc(catOf(p))+'</span>'}
+function card(p){return '<a class="card" href="/blog/'+p.s+'"><span>'+tag(p)+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><span class="meta">'+meta(p)+'</span></a>'}
+function row(p){return '<a class="row" href="/blog/'+p.s+'">'+tag(p)+'<h3>'+esc(p.t)+'</h3><span class="meta">'+meta(p)+'</span></a>'}
+function big(p){var k=kOf(p.c);return '<a class="big c-'+k+'" href="/blog/'+p.s+'">'+(k==="tec"?'<span class="dots" aria-hidden="true"></span>':'<span class="disc" aria-hidden="true"></span>')+'<span class="tag">'+esc(catOf(p))+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><span class="meta">'+meta(p)+'</span></a>'}
+function banner(c){
+  var t=esc(c.t), v=esc(c.v);
+  if(v && t.lastIndexOf(v)>-1){var i=t.lastIndexOf(v);t=t.slice(0,i)+"<em>"+v+"</em>"+t.slice(i+v.length)}
+  var href=DEST[c.dst];
+  var btn=href?'<a class="b-btn" href="'+href+'"'+tgt(href)+'>'+esc(c.b)+'</a>':'<button class="b-btn" type="button" data-dst="'+esc(c.dst)+'">'+esc(c.b)+'</button>';
+  return '<aside class="banner '+esc(c.k)+'" aria-label="'+esc(c.t)+'"><span class="shape" aria-hidden="true"></span><span class="b-label">'+esc(c.r)+'</span><p class="b-title">'+t+'</p><p class="b-text">'+esc(c.a)+'</p><div class="b-row">'+btn+'<span class="b-sign">Núcleo · AI Marketing Agency</span></div></aside>';
+}
+var MARK='<svg class="mark" aria-hidden="true" viewBox="0 -8 84 84" preserveAspectRatio="xMaxYMax meet"><path class="line" pathLength="1" d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="rgba(238,243,247,0.08)" stroke-width="5" stroke-linejoin="round"/></svg>';
+/* abertura sempre em Azul Núcleo; a cor do tema entra como detalhe, num círculo que sangra pelo canto */
+function band(inner,k,cls){
+  return '<section class="band c-tec '+(cls||"")+'"><span class="dots" aria-hidden="true"></span>'+MARK+'<span class="coin k-'+k+'" aria-hidden="true"><i></i><i></i></span><div class="box band-in">'+inner+'</div></section>';
+}
+function other(k,avoid){var o=["cri","act","tec"].filter(function(x){return x!==k&&avoid.indexOf(x)<0});return o[0]||"tec"}
+
+/* breadcrumb visível; o mesmo caminho vai para o BreadcrumbList */
+function crumbs(items){
+  return '<nav class="crumb" aria-label="Caminho"><ol>'+items.map(function(it,i){
+    return '<li>'+(i<items.length-1?'<a href="'+it.h+'">'+esc(it.n)+'</a>':'<span aria-current="page">'+esc(it.n)+'</span>')+'</li>'}).join("")+'</ol></nav>';
+}
+function crumbLd(items){return {"@type":"BreadcrumbList",itemListElement:items.map(function(it,i){return {"@type":"ListItem",position:i+1,name:it.n,item:it.u}})}}
+var C_HOME={n:"Núcleo",h:"/",u:SITE+"/"}, C_BLOG={n:"Blog",h:"/blog",u:SITE+"/blog/"};
+var ORG={"@type":"Organization","@id":SITE+"/#org",name:"Núcleo",alternateName:"Núcleo de Performance",url:SITE+"/",logo:SITE+"/logo.png",description:"AI Marketing Agency com sede em São Paulo.",address:{"@type":"PostalAddress",addressLocality:"São Paulo",addressCountry:"BR"}};
+
+/* paginação numerada: no site, ?pagina=N com URL própria e canônica de si mesma */
+function paginate(el,list,per,base,onPage){
+  var total=Math.max(1,Math.ceil(list.length/per)),cur=1;
+  function draw(){
+    var g=el.querySelector(".grid");
+    g.innerHTML=list.length?list.slice((cur-1)*per,cur*per).map(card).join(""):'<div class="empty">Nenhum artigo com esses termos. Tente outra palavra, como GA4, ChatGPT ou orçamento.</div>';
+    var nums=[],out="";
+    for(var i=1;i<=total;i++){if(i===1||i===total||Math.abs(i-cur)<=1)nums.push(i);else if(nums[nums.length-1]!=="…")nums.push("…")}
+    if(total>1){
+      out+='<button type="button" data-p="'+(cur-1)+'" '+(cur===1?"disabled":"")+' aria-label="Página anterior">Anterior</button>';
+      nums.forEach(function(n){out+=n==="…"?'<span class="gap">…</span>':'<button type="button" data-p="'+n+'" '+(n===cur?'aria-current="page"':"")+'>'+n+'</button>'});
+      out+='<button type="button" data-p="'+(cur+1)+'" '+(cur===total?"disabled":"")+' aria-label="Próxima página">Próxima</button>';
+    }
+    el.querySelector(".pages").innerHTML=out;
+    el.querySelector(".pages-note").textContent=total>1?"Página "+cur+" de "+total+(base?" · no site: "+base+(cur>1?"?pagina="+cur:""):""):"";
+    if(onPage)onPage(cur,total);
+  }
+  el.querySelector(".pages").onclick=function(e){var b=e.target.closest("[data-p]");if(!b||b.disabled)return;cur=+b.dataset.p;draw();el.closest("section").scrollIntoView({behavior:"smooth"})};
+  draw();
+}
+var PAGER='<div class="grid"></div><nav class="pages" aria-label="Paginação"></nav><p class="pages-note"></p>';
+
+/* cabeça do documento: title, description, canonical, Open Graph e JSON-LD, como no site */
+function setHead(o){
+  SEO=o; document.title=o.title;
+  function m(attr,key,val){var el=document.head.querySelector('meta['+attr+'="'+key+'"]');if(!el){el=document.createElement("meta");el.setAttribute(attr,key);document.head.appendChild(el)}el.setAttribute("content",val)}
+  m("name","description",o.desc); m("name","robots",o.robots||"index, follow, max-image-preview:large");
+  m("property","og:title",o.title); m("property","og:description",o.desc); m("property","og:url",o.url); m("property","og:type",o.type||"website"); m("property","og:locale","pt_BR"); m("property","og:site_name","Núcleo");
+  m("name","twitter:card","summary_large_image"); var img=o.img||SITE+"/blog/og/blog.png"; m("property","og:image",img); m("property","og:image:width","1200"); m("property","og:image:height","630"); m("property","og:image:alt",o.title); m("name","twitter:title",o.title); m("name","twitter:description",o.desc); m("name","twitter:image",img);
+  var l=document.head.querySelector('link[rel="canonical"]');if(!l){l=document.createElement("link");l.rel="canonical";document.head.appendChild(l)}l.href=o.url;
+  var old=document.getElementById("ld");if(old)old.remove();
+  var sc=document.createElement("script");sc.type="application/ld+json";sc.id="ld";sc.textContent=JSON.stringify({"@context":"https://schema.org","@graph":o.ld});document.head.appendChild(sc);
+  if(!document.getElementById("seo").hidden)drawSeo();
+}
+function drawSeo(){
+  var o=SEO,types=o.ld.map(function(x){return x["@type"]}).join(", ");
+  document.getElementById("seo").innerHTML='<button class="x" type="button" aria-label="Fechar">×</button><h2>O que o buscador lê aqui</h2><p>Protótipo: no site, cada item abaixo sai no HTML servido, sem depender de JavaScript.</p>'+
+    '<dl><dt>URL</dt><dd>'+esc(o.url)+'</dd><dt>Title</dt><dd>'+esc(o.title)+' <small>('+o.title.length+' caracteres)</small></dd><dt>Description</dt><dd>'+esc(o.desc)+' <small>('+o.desc.length+')</small></dd><dt>Canonical</dt><dd>'+esc(o.url)+'</dd><dt>Robots</dt><dd>'+esc(o.robots||"index, follow, max-image-preview:large")+'</dd><dt>H1</dt><dd>'+esc(o.h1)+'</dd><dt>Dados</dt><dd class="ok">'+esc(types)+'</dd>'+(o.extra||"")+'</dl>'+
+    '<h3>JSON-LD</h3><pre>'+esc(JSON.stringify({"@context":"https://schema.org","@graph":o.ld},null,2))+'</pre>';
+}
+
+/* ---------- home ---------- */
+function viewHome(anchor){
+  var recent=POSTS.slice(0,5);
+  var chips=ORDER.map(function(k){return '<a class="chip" href="/blog/categoria/'+k+'">'+esc(CATS[k].n)+'</a>'}).join("");
+  var pil=ORDER.map(function(k){
+    var ps=POSTS.filter(function(p){return p.c===k});
+    return '<a class="pcard c-'+CATS[k].k+'" href="/blog/categoria/'+k+'"><span class="n">'+ps.length+'<small>artigos</small></span><h3>'+esc(CATS[k].n)+'</h3><p>'+esc(CATS[k].d)+'</p><ul>'+ps.slice(0,3).map(function(p){return "<li>"+esc(p.t)+"</li>"}).join("")+'</ul></a>';
+  }).join("");
+  app.innerHTML=
+    band(crumbs([C_HOME,{n:"Blog"}])+
+      '<h1 class="h1"><span class="l">Marketing explicado</span><span class="l">por quem <span class="it">opera.</span></span></h1>'+
+      '<p class="lede">'+HOME_DESC+'</p>'+
+      '<div class="chips">'+chips+'</div>',"tec")+
+    '<section class="sec c-gelo" id="s-recentes"><div class="box"><div class="sec-head"><div><span class="label">O que saiu agora</span><h2 class="h2">Mais <span class="it">recentes.</span></h2></div></div>'+
+      '<div class="feat">'+big(recent[0])+'<div class="list">'+recent.slice(1).map(row).join("")+'</div></div></div></section>'+
+    '<section class="sec c-tec band"><span class="dots" aria-hidden="true"></span><div class="box"><div class="sec-head"><div><span class="label">'+POSTS.length+' artigos em oito temas</span><h2 class="h2">Escolha por onde <span class="it">começar.</span></h2></div></div><div class="pil">'+pil+'</div></div></section>'+
+    '<section class="sec c-gelo" id="todos"><div class="box"><div class="sec-head"><div><span class="label">Arquivo</span><h2 class="h2">Todos os <span class="it">artigos.</span></h2></div><div class="chips" id="fchips"></div></div><div id="plist">'+PAGER+'</div></div></section>'+
+    '<section class="sec c-act"><div class="box">'+banner(HOME_CTA)+'</div></section>';
+  var cur="", fchips=document.getElementById("fchips");
+  fchips.innerHTML='<button class="chip" type="button" data-f="" aria-pressed="true">Todos</button>'+ORDER.map(function(k){return '<button class="chip" type="button" data-f="'+k+'" aria-pressed="false">'+esc(CATS[k].n)+'</button>'}).join("");
+  function apply(){paginate(document.getElementById("plist"),POSTS.filter(function(p){return !cur||p.c===cur}),12,cur?"/blog/categoria/"+cur+"/":"/blog/")}
+  fchips.onclick=function(e){var b=e.target.closest("[data-f]");if(!b)return;cur=b.dataset.f;fchips.querySelectorAll("[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});apply()};
+  apply();
+  var items=[C_HOME,C_BLOG];
+  setHead({title:"Blog da Núcleo: mídia paga, SEO, GEO, dados e CRM",desc:HOME_DESC,url:SITE+"/blog/",h1:"Marketing explicado por quem opera.",
+    ld:[ORG,
+      {"@type":"WebSite","@id":SITE+"/#site",url:SITE+"/",name:"Núcleo",inLanguage:"pt-BR",publisher:{"@id":SITE+"/#org"},potentialAction:{"@type":"SearchAction",target:SITE+"/blog/busca/?q={search_term_string}","query-input":"required name=search_term_string"}},
+      {"@type":"Blog","@id":SITE+"/blog/#blog",name:"Blog da Núcleo",url:SITE+"/blog/",description:HOME_DESC,inLanguage:"pt-BR",publisher:{"@id":SITE+"/#org"},blogPost:recent.map(function(p){return{"@type":"BlogPosting",headline:p.t,url:SITE+"/blog/"+p.s+"/",datePublished:p.dt}})},
+      crumbLd(items)]});
+  if(anchor==="recentes")setTimeout(function(){document.getElementById("s-recentes").scrollIntoView()},0);
+}
+
+/* ---------- busca (noindex) ---------- */
+function viewSearch(){
+  var q=QUERY.trim(),t=norm(q);
+  var list=q?POSTS.filter(function(p){return norm(p.t+" "+p.d+" "+p.kw).indexOf(t)>-1}):[];
+  app.innerHTML=band(crumbs([C_HOME,C_BLOG,{n:"Busca"}])+'<span class="label">'+list.length+' artigos encontrados</span><h1 class="h1"><span class="l">Busca por <span class="it">'+esc(q||"…")+'</span></span></h1>',"tec")+
+    '<section class="sec c-gelo"><div class="box" id="plist">'+PAGER+'</div></section>';
+  paginate(document.getElementById("plist"),list,12,"");
+  setHead({title:"Busca: "+q+" · Blog da Núcleo",desc:"Resultados da busca no blog da Núcleo.",url:SITE+"/blog/busca/?q="+encodeURIComponent(q),h1:"Busca por "+q,robots:"noindex, follow",ld:[crumbLd([C_HOME,C_BLOG,{n:"Busca",u:SITE+"/blog/busca/"}])]});
+}
+function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+
+/* ---------- mapa do blog (HTML), espelho do sitemap.xml ---------- */
+function viewMap(){
+  var html=ORDER.map(function(k){var ps=POSTS.filter(function(p){return p.c===k}).slice().reverse();
+    return '<section><h2><a href="/blog/categoria/'+k+'">'+esc(CATS[k].n)+'</a></h2><ul>'+ps.map(function(p){return '<li><a href="/blog/'+p.s+'">'+esc(p.t)+'</a></li>'}).join("")+'</ul></section>'}).join("");
+  app.innerHTML=band(crumbs([C_HOME,C_BLOG,{n:"Mapa do blog"}])+'<h1 class="h1"><span class="l">Mapa do <span class="it">blog.</span></span></h1><p class="lede">Todos os '+POSTS.length+' artigos, por tema e na ordem de leitura. A mesma lista está no sitemap.xml e no llms.txt.</p>',"tec")+
+    '<section class="sec c-gelo"><div class="box map">'+html+'</div></section>';
+  setHead({title:"Mapa do blog · Núcleo",desc:"Todos os artigos do blog da Núcleo, organizados por tema.",url:SITE+"/blog/mapa/",h1:"Mapa do blog.",ld:[{"@type":"CollectionPage",name:"Mapa do blog",url:SITE+"/blog/mapa/",isPartOf:{"@id":SITE+"/blog/#blog"}},crumbLd([C_HOME,C_BLOG,{n:"Mapa do blog",u:SITE+"/blog/mapa/"}])]});
+}
+
+/* ---------- categoria ---------- */
+function viewCat(k){
+  var c=CATS[k]; if(!c){go("/blog");return}
+  var ps=POSTS.filter(function(p){return p.c===k});
+  var start=ps.slice().sort(function(a,b){return a.dt<b.dt?-1:a.dt>b.dt?1:POSTS.indexOf(a)-POSTS.indexOf(b)}).slice(0,3);
+  var words=c.n.split(" "), last=words.pop();
+  var others=ORDER.filter(function(x){return x!==k}).map(function(x){return '<a class="chip" href="/blog/categoria/'+x+'">'+esc(CATS[x].n)+'</a>'}).join("");
+  var endK=other(c.k,["tec"]), url=SITE+"/blog/categoria/"+k+"/";
+  var items=[C_HOME,C_BLOG,{n:c.n,u:url}];
+  app.innerHTML=
+    band(crumbs(items)+
+      '<span class="label">Tema · '+ps.length+' artigos</span>'+
+      '<h1 class="h1"><span class="l">'+esc(words.join(" "))+' <span class="it">'+esc(last)+'.</span></span></h1>'+
+      '<p class="lede">'+esc(c.d)+'</p>',c.k)+
+    '<section class="sec c-gelo"><div class="box"><div class="sec-head"><div><span class="label">Os três primeiros, na ordem em que se apoiam</span><h2 class="h2">Comece <span class="it">por aqui.</span></h2></div></div>'+
+      '<div class="feat">'+big(start[0])+'<div class="list">'+start.slice(1).map(row).join("")+'</div></div></div></section>'+
+    '<section class="sec c-tec band" id="ccta-s"><span class="dots" aria-hidden="true"></span><div class="box" id="ccta"></div></section>'+
+    '<section class="sec c-gelo"><div class="box"><div class="sec-head"><div><span class="label">Arquivo do tema</span><h2 class="h2">Todos os <span class="it">artigos.</span></h2></div><div class="chips" id="sort"><button class="chip" type="button" data-o="new" aria-pressed="true">Mais recentes</button><button class="chip" type="button" data-o="old" aria-pressed="false">Ordem de leitura</button></div></div><div id="plist">'+PAGER+'</div></div></section>'+
+    '<section class="sec c-'+endK+'"><div class="box"><div class="sec-head"><div><span class="label">Outros temas</span><h2 class="h2">Continue por <span class="it">outro lado.</span></h2></div></div><div class="chips">'+others+'</div></div></section>';
+  var sort=document.getElementById("sort");
+  sort.onclick=function(e){var b=e.target.closest("[data-o]");if(!b)return;sort.querySelectorAll("[data-o]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    paginate(document.getElementById("plist"),b.dataset.o==="old"?ps.slice().reverse():ps,12,"/blog/categoria/"+k+"/")};
+  paginate(document.getElementById("plist"),ps,12,"/blog/categoria/"+k+"/");
+  setHead({title:c.n+": artigos e guias · Blog da Núcleo",desc:c.d,url:url,img:SITE+"/blog/og/c-"+k+".png",h1:c.n+".",
+    extra:'<dt>Paginação</dt><dd>'+Math.ceil(ps.length/12)+' páginas, cada uma com URL e canônica própria (?pagina=N)</dd>',
+    ld:[{"@type":"CollectionPage","@id":url,name:c.n,description:c.d,url:url,inLanguage:"pt-BR",isPartOf:{"@id":SITE+"/blog/#blog"},
+      mainEntity:{"@type":"ItemList",numberOfItems:ps.length,itemListElement:ps.slice(0,12).map(function(p,i){return{"@type":"ListItem",position:i+1,url:SITE+"/blog/"+p.s+"/",name:p.t}})}},
+      crumbLd(items)]});
+  loadBody(start[0].s).then(function(x){var el=document.getElementById("ccta");if(!x||!el)return;
+    el.innerHTML=banner(x.cta);
+    if(x.cta.k==="tec"){var s=document.getElementById("ccta-s");s.className="sec c-act";var d=s.querySelector(".dots");if(d)d.remove();}
+    ready();
+  }).catch(function(){ready()});
+}
+
+/* ---------- artigo ---------- */
+var BCACHE={};
+function loadBody(s){
+  if(!BCACHE[s])BCACHE[s]=fetch("/blog/data/"+s+".json").then(function(r){if(!r.ok)throw 0;return r.json()});
+  return BCACHE[s];
+}
+var AV='<svg viewBox="0 0 84 84" width="30" height="30" aria-hidden="true"><path d="M8 69.5V41C8 18 42 18 42 41V49C42 72 76 72 76 49V20.5" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg>';
+function viewPost(s){
+  var p=BY[s]; if(!p){go("/blog");return}
+  var k=kOf(p.c), url=SITE+"/blog/"+s+"/";
+  var items=[C_HOME,C_BLOG,{n:catOf(p),h:"/blog/categoria/"+p.c,u:SITE+"/blog/categoria/"+p.c+"/"},{n:p.t,u:url}];
+  app.innerHTML=
+    band(crumbs([C_HOME,C_BLOG,{n:catOf(p),h:"/blog/categoria/"+p.c},{n:p.t}])+
+      '<h1 class="h1"><span class="l">'+esc(p.t)+'</span></h1>'+
+      '<p class="lede">'+esc(p.d)+'</p>'+
+      '<div class="art-meta"><span>Publicado em <b><time datetime="'+p.dt+'">'+fdate(p.dt)+'</time></b></span><span>Atualizado em <b><time datetime="'+p.dt+'">'+fdate(p.dt)+'</time></b></span><span><b>'+p.min+' min</b> de leitura</span><span>Por <b>Equipe Núcleo</b></span></div>',k,'art-head')+
+    '<div class="c-gelo"><div class="box reader"><aside class="toc" id="toc" aria-label="Sumário"></aside><article class="prose" id="prose"><p class="loading">Carregando o artigo…</p></article></div></div>'+
+    '<section class="sec c-'+other(k,[])+'"><div class="box"><div class="sec-head"><div><span class="label">Do mesmo tema e citados no texto</span><h2 class="h2">Continue <span class="it">lendo.</span></h2></div><a class="link" href="/blog/categoria/'+p.c+'">Ver todos de '+esc(catOf(p))+' →</a></div><div class="grid" id="rel"></div></div></section>';
+  window.scrollTo(0,0);
+  document.getElementById("rel").innerHTML=POSTS.filter(function(q){return q.c===p.c&&q.s!==s}).slice(0,6).map(card).join("");
+  var baseLd={"@type":"BlogPosting","@id":url+"#artigo",headline:p.t,description:p.d,url:url,mainEntityOfPage:url,datePublished:p.dt,dateModified:p.dt,inLanguage:"pt-BR",articleSection:catOf(p),keywords:p.kw,timeRequired:"PT"+p.min+"M",
+    image:SITE+"/blog/og/"+s+".png",author:{"@type":"Organization",name:"Equipe Núcleo",url:SITE+"/"},publisher:{"@id":SITE+"/#org"},isPartOf:{"@id":SITE+"/blog/#blog"}};
+  var head={title:p.t,desc:p.d,url:url,type:"article",img:SITE+"/blog/og/"+s+".png",h1:p.t,ld:[baseLd,crumbLd(items),ORG]};
+  setHead(head);
+  loadBody(s).then(function(b){
+    var prose=document.getElementById("prose"); if(!prose)return;
+    if(!b){prose.innerHTML='<p>Este artigo ainda não tem texto.</p>';return}
+    prose.innerHTML=semFuturos(b.h)+'<div class="after">'+
+      '<div class="author"><span class="av">'+AV+'</span><div><b>Equipe Núcleo</b><p>Artigo da equipe editorial da Núcleo, AI Marketing Agency com sede em São Paulo. As fontes consultadas estão listadas abaixo.</p></div></div>'+
+      banner(b.cta)+
+      (b.src.length?'<section class="src"><h2>Fontes consultadas</h2><ol>'+b.src.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join("")+'</ol></section>':'')+'</div>';
+    /* leia também: um link interno no meio do texto */
+    var rel=b.rel.map(function(x){return BY[x]}).filter(Boolean);
+    POSTS.forEach(function(q){if(rel.length<6&&q.c===p.c&&q.s!==s&&rel.indexOf(q)<0)rel.push(q)});
+    var h2s=[].slice.call(prose.querySelectorAll(":scope > h2")).filter(function(h){return !/perguntas frequentes/i.test(h.textContent)});
+    if(h2s.length>=3&&rel[0]){var at=h2s[Math.floor(h2s.length/2)];at.insertAdjacentHTML("beforebegin",'<a class="also" href="/blog/'+rel[0].s+'"><span>Leia também</span><b>'+esc(rel[0].t)+'</b></a>')}
+    var toc=document.getElementById("toc");
+    toc.innerHTML='<b>Neste artigo</b>'+b.toc.map(function(t){return '<a data-to="'+t.id+'">'+esc(t.t)+'</a>'}).join("")+
+      '<div class="mini"><strong>'+esc(b.cta.t)+'</strong><span>'+esc(b.cta.a)+'</span>'+(DEST[b.cta.dst]?'<a class="btn sm" href="'+DEST[b.cta.dst]+'"'+tgt(DEST[b.cta.dst])+'>'+esc(b.cta.b)+'</a>':'<button class="btn sm" type="button" data-dst="'+esc(b.cta.dst)+'">'+esc(b.cta.b)+'</button>')+'</div>';
+    toc.onclick=function(e){var a=e.target.closest("[data-to]");if(!a)return;var h=document.getElementById(a.dataset.to);if(h)h.scrollIntoView({behavior:"smooth"})};
+    spy(b.toc);
+    document.getElementById("rel").innerHTML=rel.slice(0,6).map(card).join("");
+    var words=prose.textContent.split(/\s+/).length;
+    baseLd.wordCount=words; baseLd.citation=b.src;
+    baseLd.hasPart=b.toc.map(function(t){return{"@type":"WebPageElement",name:t.t,url:url+"#"+t.id}});
+    head.ld=[baseLd,crumbLd(items),ORG];
+    if(b.faq.length)head.ld.push({"@type":"FAQPage","@id":url+"#perguntas",mainEntity:b.faq.map(function(f){return{"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}})});
+    head.extra='<dt>Âncoras</dt><dd>'+b.toc.length+' seções com id próprio (#'+esc(b.toc[0]?b.toc[0].id:"")+'…)</dd><dt>Links internos</dt><dd>'+prose.querySelectorAll('a[href^="/blog/"]:not([href^="/blog/categoria"])').length+' no texto, '+rel.slice(0,6).length+' em Continue lendo</dd><dt>Fontes</dt><dd>'+b.src.length+' citadas e visíveis</dd>';
+    setHead(head);ready();
+  }).catch(function(){ready();var pr=document.getElementById("prose");if(pr)pr.innerHTML='<p>Não conseguimos carregar o texto agora. Recarregue a página para tentar de novo.</p>'});
+}
+var spyObs=null;
+function spy(toc){
+  if(spyObs)spyObs.disconnect();
+  if(!("IntersectionObserver" in window))return;
+  spyObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){document.querySelectorAll(".toc a").forEach(function(a){a.classList.toggle("on",a.dataset.to===e.target.id)})}})},{rootMargin:"-90px 0px -70% 0px"});
+  toc.forEach(function(t){var h=document.getElementById(t.id);if(h)spyObs.observe(h)});
+}
+
+/* ---------- rotas ---------- */
+function ready(){document.documentElement.setAttribute("data-ready",location.pathname+location.search)}
+function go(url){history.pushState(null,"",url);route()}
+function route(){
+  var path=location.pathname.replace(/\/+$/,"").replace(/^\/blog/,"").replace(/^\//,""), h=location.hash.slice(1);
+  document.documentElement.removeAttribute("data-ready");
+  closeMega();
+  document.querySelectorAll(".blinks [data-r]").forEach(function(a){a.toggleAttribute("aria-current",a.dataset.r===(path||h))});
+  if(path.indexOf("categoria/")===0){viewCat(path.slice(10))}
+  else if(path==="mapa"){viewMap();ready()}
+  else if(path==="busca"){QUERY=new URLSearchParams(location.search).get("q")||"";viewSearch();ready()}
+  else if(path){viewPost(path)}
+  else{viewHome(h);ready()}
+  if(!(path===""&&h==="recentes"))window.scrollTo(0,0);
+  document.getElementById("progress").style.width="0";
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest("a[href]");if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;
+  var u=new URL(a.href,location.href);
+  if(u.origin!==location.origin||!/^\/blog(\/|$)/.test(u.pathname)||/\.(xml|txt|json)$/.test(u.pathname))return;
+  e.preventDefault();
+  if(u.pathname===location.pathname&&u.hash){var t=document.getElementById(u.hash==="#recentes"?"s-recentes":u.hash.slice(1));if(t)t.scrollIntoView({behavior:"smooth"});return}
+  go(u.pathname+u.search+u.hash);
+});
+window.addEventListener("popstate",route);
+var mega=document.getElementById("mega"),temasBtn=document.getElementById("temasBtn");
+function closeMega(){mega.hidden=true;temasBtn.setAttribute("aria-expanded","false")}
+temasBtn.onclick=function(){var open=mega.hidden;mega.hidden=!open;temasBtn.setAttribute("aria-expanded",open)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeMega();document.getElementById("seo").hidden=true}});
+document.addEventListener("click",function(e){if(!mega.hidden&&!e.target.closest("#mega")&&!e.target.closest("#temasBtn"))closeMega()});
+/* menu Serviços do cabeçalho do site */
+var nxBtn=document.querySelector('.nx-nav button[aria-controls="nx-mega"]'),nxMega=document.getElementById("nx-mega");
+function nxSet(o){nxMega.style.display=o?"block":"none";nxBtn.setAttribute("aria-expanded",o);nxBtn.querySelector(".nx-sign").textContent=o?"−":"+"}
+nxBtn.onclick=function(e){e.stopPropagation();nxSet(nxMega.style.display==="none")};
+document.addEventListener("click",function(e){if(nxMega.style.display!=="none"&&!e.target.closest("#nx-mega"))nxSet(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")nxSet(false)});
+var bs=document.getElementById("bsearch"),bq=document.getElementById("bq");
+bs.onsubmit=function(e){e.preventDefault();
+  if(matchMedia("(max-width:900px)").matches&&!bs.classList.contains("open")){bs.classList.add("open");bq.focus();return}
+  var q=bq.value.trim(); if(!q)return; bs.classList.remove("open"); go("/blog/busca?q="+encodeURIComponent(q))};
+bq.addEventListener("blur",function(){setTimeout(function(){if(!bq.value)bs.classList.remove("open")},150)});
+(document.getElementById("seoBtn")||{}).onclick=function(){var el=document.getElementById("seo"),o=el.hidden;el.hidden=!o;this.setAttribute("aria-expanded",o);if(o)drawSeo()};
+document.getElementById("seo").onclick=function(e){if(e.target.closest(".x")){this.hidden=true;document.getElementById("seoBtn").setAttribute("aria-expanded","false")}};
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-dst]");if(!b)return;
+  var t=document.getElementById("toast");t.textContent="No site, este link leva para: "+b.dataset.dst+".";t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},3200);
+});
+window.addEventListener("scroll",function(){
+  var pr=document.getElementById("prose"),bar=document.getElementById("progress");
+  if(!pr||document.querySelector(".art-head")===null){bar.style.width="0";return}
+  var r=pr.getBoundingClientRect(),tot=r.height-innerHeight*.6;bar.style.width=Math.max(0,Math.min(100,(-r.top+120)/tot*100))+"%";
+},{passive:true});
+fetch("/blog/posts.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var HOJE=window.__HOJE__||new Date(Date.now()-108e5).toISOString().slice(0,10); POSTS=j.filter(function(p){return p.dt<=HOJE});POSTS.forEach(function(p){BY[p.s]=p});
+  document.getElementById("megaIn").innerHTML=ORDER.map(function(k){var n=POSTS.filter(function(p){return p.c===k}).length;
+    return '<a href="/blog/categoria/'+k+'"><span class="tag k-'+CATS[k].k+'">Tema</span><b>'+esc(CATS[k].n)+'<small>'+n+' artigos</small></b><span>'+esc(CATS[k].d)+'</span></a>'}).join("");
+  document.getElementById("fTemas").innerHTML=ORDER.map(function(k){return '<li><a href="/blog/categoria/'+k+'">'+esc(CATS[k].n)+'</a></li>'}).join("");
+  route();
+}).catch(function(){app.innerHTML='<div class="box loading">Não conseguimos carregar a lista de artigos. Recarregue a página.</div>'});
+</script>
+
+
+
+</body></html>

@@ -413,7 +413,7 @@ var POSTS=[],BY={},BODIES=null,bodiesP=null,QUERY="",SEO={};
 var MES=["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
 var app=document.getElementById("app");
 
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* artigo agendado ainda não está no ar: o link para ele vira texto até a data dele */ function semFuturos(h){return String(h).replace(/<a href="\/blog\/([a-z0-9-]+)\/?"[^>]*>([\s\S]*?)<\/a>/g,function(m,x,t){return (BY[x]||x==="mapa"||x==="busca")?m:t})} function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fdate(d){var p=d.split("-");return (+p[2])+" "+MES[+p[1]-1]+" "+p[0]}
 function meta(p){return '<time datetime="'+p.dt+'">'+fdate(p.dt)+'</time> · '+p.min+' min de leitura'}
 function catOf(p){return CATS[p.c]?CATS[p.c].n:p.c}
@@ -600,7 +600,7 @@ function viewPost(s){
   loadBody(s).then(function(b){
     var prose=document.getElementById("prose"); if(!prose)return;
     if(!b){prose.innerHTML='<p>Este artigo ainda não tem texto.</p>';return}
-    prose.innerHTML=b.h+'<div class="after">'+
+    prose.innerHTML=semFuturos(b.h)+'<div class="after">'+
       '<div class="author"><span class="av">'+AV+'</span><div><b>Equipe Núcleo</b><p>Artigo da equipe editorial da Núcleo, AI Marketing Agency com sede em São Paulo. As fontes consultadas estão listadas abaixo.</p></div></div>'+
       banner(b.cta)+
       (b.src.length?'<section class="src"><h2>Fontes consultadas</h2><ol>'+b.src.map(function(u){return '<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></li>'}).join("")+'</ol></section>':'')+'</div>';
@@ -685,7 +685,7 @@ window.addEventListener("scroll",function(){
   var r=pr.getBoundingClientRect(),tot=r.height-innerHeight*.6;bar.style.width=Math.max(0,Math.min(100,(-r.top+120)/tot*100))+"%";
 },{passive:true});
 fetch("/blog/posts.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-  POSTS=j;j.forEach(function(p){BY[p.s]=p});
+  var HOJE=window.__HOJE__||new Date(Date.now()-108e5).toISOString().slice(0,10); POSTS=j.filter(function(p){return p.dt<=HOJE});POSTS.forEach(function(p){BY[p.s]=p});
   document.getElementById("megaIn").innerHTML=ORDER.map(function(k){var n=POSTS.filter(function(p){return p.c===k}).length;
     return '<a href="/blog/categoria/'+k+'"><span class="tag k-'+CATS[k].k+'">Tema</span><b>'+esc(CATS[k].n)+'<small>'+n+' artigos</small></b><span>'+esc(CATS[k].d)+'</span></a>'}).join("");
   document.getElementById("fTemas").innerHTML=ORDER.map(function(k){return '<li><a href="/blog/categoria/'+k+'">'+esc(CATS[k].n)+'</a></li>'}).join("");
