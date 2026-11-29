@@ -13,6 +13,8 @@
  *   - frentes de serviço: o baralho do desktop, com o cartão de baixo encolhendo ao ser coberto;
  *   - direção de arte: a galeria trava e desliza de lado com a rolagem;
  *   - resultados (celular e desktop): os números do placar contam ao entrar na tela.
+ * Nas outras páginas (ligação em iniciar()): Arkhen e Como operamos ganham o baralho nos cartões
+ * longos; A Núcleo, a linha do tempo que trava e desliza de lado.
  *
  * Entra pelo pos_build.py em todas as páginas do site e do blog. Com "reduzir movimento" ligado
  * no aparelho, nada trava: as galerias ficam de arrastar e as frentes abrem por toque.
@@ -160,26 +162,61 @@
    No celular o cartão de baixo ainda encolhe e escurece conforme é coberto, deixando uma fresta de
    cada um aparecendo no topo, como um baralho. O quanto cada cartão está coberto vai na variável
    --nd-cobre (0 a 1); o css/nucleo.css faz o resto. */
-  function servicos() {
-    var sec = document.getElementById('nd-servicos');
-    var cards = sec ? sec.querySelectorAll('article') : [];
-    if (cards.length < 2) return false;
-    if (sec.__nd) return true;
-    sec.__nd = true;
-    if (reduz) return true;
-    quadros.push(function () {
-      var ativo = celular() && window.innerWidth <= 700;
-      for (var i = 0; i < cards.length; i++) {
-        var c = cards[i];
-        if (!ativo || i === cards.length - 1) { c.style.removeProperty('--nd-cobre'); continue; }
-        var topo = parseFloat(getComputedStyle(c).top) || 0;
-        var prox = cards[i + 1].getBoundingClientRect().top;
-        // 0 enquanto o próximo está a mais de meia tela; 1 quando ele já cobriu este
-        var cobre = limite(1 - (prox - topo) / (window.innerHeight * 0.5), 0, 1);
-        c.style.setProperty('--nd-cobre', cobre.toFixed(3));
+  // achaCartas: função que devolve a lista de cartões (ou null enquanto a página não montou)
+  function baralho(achaCartas, classe) {
+    return function () {
+      var cards = achaCartas();
+      if (!cards || cards.length < 2) return false;
+      var pai = cards[0].parentNode;
+      if (pai.__nd) return true;
+      pai.__nd = true;
+      if (classe) {
+        pai.classList.add('nd-baralho');
+        for (var k = 0; k < cards.length; k++) { cards[k].classList.add('nd-carta'); cards[k].style.setProperty('--nd-i', k); }
       }
-    });
-    return true;
+      if (reduz) return true;
+      quadros.push(function () {
+        var ativo = celular() && window.innerWidth <= 700;
+        for (var i = 0; i < cards.length; i++) {
+          var c = cards[i];
+          if (!ativo || i === cards.length - 1) { c.style.removeProperty('--nd-cobre'); continue; }
+          var topo = parseFloat(getComputedStyle(c).top) || 0;
+          var prox = cards[i + 1].getBoundingClientRect().top;
+          // 0 enquanto o próximo está a mais de meia tela; 1 quando ele já cobriu este
+          var cobre = limite(1 - (prox - topo) / (window.innerHeight * 0.5), 0, 1);
+          c.style.setProperty('--nd-cobre', cobre.toFixed(3));
+        }
+      });
+      return true;
+    };
+  }
+  var servicos = baralho(function () {
+    var sec = document.getElementById('nd-servicos');
+    return sec ? sec.querySelectorAll('article') : null;
+  });
+
+  /* Cartões de uma seção achada pelo título (h2). "seletor" escolhe os cartões dentro dela. */
+  function cartasDaSecao(titulo, seletor) {
+    return function () {
+      var hs = document.querySelectorAll('h2');
+      for (var i = 0; i < hs.length; i++) {
+        if (hs[i].textContent.replace(/\s+/g, ' ').trim().indexOf(titulo) === 0) {
+          var sec = hs[i].closest('section');
+          return sec ? sec.querySelectorAll(seletor) : null;
+        }
+      }
+      return null;
+    };
+  }
+  /* Marca o contêiner dos cartões de uma seção como galeria (para a galeria() achar). */
+  function marcaGaleria(titulo, seletor) {
+    var acha = cartasDaSecao(titulo, seletor);
+    return function () {
+      var c = acha();
+      if (!c || c.length < 2) return false;
+      c[0].parentNode.classList.add('nd-galeria');
+      return true;
+    };
   }
 
   /* ---------- Pergunte à Luna: a cena trava e a rolagem passa pelas três perguntas ----------
@@ -318,10 +355,17 @@
   function iniciar() {
     raiz.classList.add('nd-m');
     if (!reduz) raiz.classList.add('nd-cenas');
-    var home = location.pathname === '/' || /\/index\.html$/.test(location.pathname);
-    var passos = home
-      ? [menu, arkhen, luna, dia, servicos, galeria('.nd-cgrid'), contagem]
-      : [menu];
+    var rota = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+    var porPagina = {
+      '/': [arkhen, luna, dia, servicos, galeria('.nd-cgrid'), contagem],
+      // Arkhen: os agentes de cada vertical viram o baralho
+      '/arkhen': [baralho(cartasDaSecao('Agentes em cada vertical', 'a.nx-card'), true)],
+      // Como operamos: os quatro primeiros passos viram o baralho
+      '/como-operamos': [baralho(cartasDaSecao('Como começa', 'ol > li'), true)],
+      // A Núcleo: a linha do tempo (2021, 2023, 2025) trava e desliza de lado
+      '/a-nucleo': [marcaGaleria('Três movimentos', 'ol > li'), galeria('.nd-galeria')]
+    };
+    var passos = [menu].concat(porPagina[rota] || []);
     var n = 0, t = setInterval(function () {
       passos = passos.filter(function (f) { try { return !f(); } catch (e) { return false; } });
       agendar();

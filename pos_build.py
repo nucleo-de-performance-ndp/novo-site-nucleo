@@ -16,6 +16,8 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
      à rolagem do celular e a "Pergunte à Luna" (celular e desktop);
   9. na home, liga no celular as cenas presas à rolagem (antes só acima de 900px);
   10. em A Núcleo, marca o manifesto (classe nd-manifesto) para ele ganhar hierarquia de leitura;
+  11. nas páginas do canvas (fora as landings), o espaço vertical grande das seções vira o ritmo
+      único var(--nd-r) (64px no celular a 108px no desktop);
   8. em A Núcleo, põe a foto do Gabriel Müller (img/equipe) no lugar do arco com as iniciais.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
 """
@@ -121,6 +123,10 @@ def pagina(caminho):
         s = s.replace("this._reduce || vw < 900 || vh > 1500", "this._reduce || vh > 1500")
     # 10. A Núcleo: marca o texto do manifesto, para o css/nucleo.css dar hierarquia a ele
     s = s.replace(MANIFESTO, 'class="nd-manifesto" ' + MANIFESTO) if 'class="nd-manifesto"' not in s else s
+    # 11. ritmo único entre seções (páginas do canvas, fora as landings): o espaço vertical das
+    #     seções que passava de 84px vira var(--nd-r), definida no css/nucleo.css
+    if canvas and not rel.startswith("landing-pages/"):
+        s = re.sub(r'<section[^>]*>', ritmo, s)
     # 6. "Fale com a Núcleo" repetidos no meio das seções
     s = tirar_ctas_do_meio(s)
     if s != o:
@@ -142,6 +148,17 @@ def rodape(m):
 
 
 MANIFESTO = 'style="flex: 1 1 620px; min-width: 0; max-width: 980px; display: flex; flex-direction: column;'
+CLAMP_GRANDE = re.compile(r"clamp\((\d+)px, [\d.]+vw, \d+px\)")
+
+
+def ritmo(m):
+    """Na declaração padding do style de uma <section>, troca os clamp() de 84px para cima por var(--nd-r)."""
+    tag = m.group(0)
+    def pad(d):
+        return CLAMP_GRANDE.sub(lambda c: "var(--nd-r)" if int(c.group(1)) >= 84 else c.group(0), d.group(0))
+    return re.sub(r"padding: [^;\"]*", pad, tag, count=1)
+
+
 GM_VAZIO = re.compile(r'<span aria-hidden="true" style="aspect-ratio: 4 / 5; border-radius: 999px 999px 28px 28px; background: #FF8DC6;[^"]*">GM</span>')
 GM_FOTO = (
     '<img loading="lazy" decoding="async" width="760" height="950" alt="Gabriel Müller, CEO da Núcleo" '
