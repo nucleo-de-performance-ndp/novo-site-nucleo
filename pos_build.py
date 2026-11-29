@@ -15,6 +15,7 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   7. liga as interações do celular (js/mobile.js): menu do cabeçalho e, na home, carrosséis de
      arrastar, sanfona das frentes e a linha do Arkhen;
   9. na home, liga no celular as cenas presas à rolagem (antes só acima de 900px);
+  10. em A Núcleo, marca o manifesto (classe nd-manifesto) para ele ganhar hierarquia de leitura;
   8. em A Núcleo, põe a foto do Gabriel Müller (img/equipe) no lugar do arco com as iniciais.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
 """
@@ -111,6 +112,8 @@ def pagina(caminho):
     #    css/nucleo.css e o js/mobile.js completa); "reduzir movimento" continua desligando tudo
     if home:
         s = s.replace("this._reduce || vw < 900 || vh > 1500", "this._reduce || vh > 1500")
+    # 10. A Núcleo: marca o texto do manifesto, para o css/nucleo.css dar hierarquia a ele
+    s = s.replace(MANIFESTO, 'class="nd-manifesto" ' + MANIFESTO) if 'class="nd-manifesto"' not in s else s
     # 6. "Fale com a Núcleo" repetidos: o botão fixo faz esse papel enquanto se rola a página
     s = tirar_ctas_do_meio(s)
     if s != o:
@@ -131,6 +134,7 @@ def rodape(m):
     return nav
 
 
+MANIFESTO = 'style="flex: 1 1 620px; min-width: 0; max-width: 980px; display: flex; flex-direction: column;'
 GM_VAZIO = re.compile(r'<span aria-hidden="true" style="aspect-ratio: 4 / 5; border-radius: 999px 999px 28px 28px; background: #FF8DC6;[^"]*">GM</span>')
 GM_FOTO = (
     '<img loading="lazy" decoding="async" width="760" height="950" alt="Gabriel Müller, CEO da Núcleo" '
