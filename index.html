@@ -665,7 +665,7 @@ class Component extends DCLogic {
     var vh = window.innerHeight || 800;
     var vw = window.innerWidth || 1440;
     var scrollable = de.scrollHeight - vh > 40;
-    var isStatic = this._reduce || vw < 900 || vh > 1500 || !scrollable;
+    var isStatic = this._reduce || vh > 1500 || !scrollable;
     var rs = de.style;
     var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
     var prog = function (id) {

@@ -14,6 +14,7 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
      cabeçalho, o da abertura e o do fechamento;
   7. liga as interações do celular (js/mobile.js): menu do cabeçalho e, na home, carrosséis de
      arrastar, sanfona das frentes e a linha do Arkhen;
+  9. na home, liga no celular as cenas presas à rolagem (antes só acima de 900px);
   8. em A Núcleo, põe a foto do Gabriel Müller (img/equipe) no lugar do arco com as iniciais.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
 """
@@ -106,6 +107,10 @@ def pagina(caminho):
     s = re.sub(r'(<nav aria-label="Rodapé".*?</nav>)', rodape, s, flags=re.S)
     # 8. A Núcleo: a foto do Gabriel Müller entra no lugar do arco com as iniciais
     s = GM_VAZIO.sub(GM_FOTO, s)
+    # 9. home: as cenas presas à rolagem também valem no celular (o layout de celular fica no
+    #    css/nucleo.css e o js/mobile.js completa); "reduzir movimento" continua desligando tudo
+    if home:
+        s = s.replace("this._reduce || vw < 900 || vh > 1500", "this._reduce || vh > 1500")
     # 6. "Fale com a Núcleo" repetidos: o botão fixo faz esse papel enquanto se rola a página
     s = tirar_ctas_do_meio(s)
     if s != o:

@@ -1,15 +1,18 @@
 /* Interações do celular (telas até 900px). As regras de layout ficam em /css/nucleo.css.
  *
- * No desktop, a home conta a história com cenas presas à rolagem; no celular essas cenas viravam
- * listas compridas, uma embaixo da outra. Aqui cada uma ganha um gesto próprio do celular:
+ * No desktop, a home conta a história com cenas que travam a tela enquanto a rolagem conduz a
+ * animação. No celular essas cenas eram desligadas e viravam listas paradas. Aqui elas voltam,
+ * com o layout refeito para caber numa tela de celular:
  *   - cabeçalho: os links entram num menu (botão de duas barras);
- *   - "O dia começa à meia-noite": os cartões viram um carrossel de arrastar e o relógio acompanha;
- *   - Arkhen: a linha se desenha quando o diagrama entra na tela;
- *   - frentes de serviço: sanfona (toque para abrir), no lugar dos cartões empilhados.
- * Os carrosséis de direção de arte e de resultados são só CSS.
+ *   - Arkhen: a tela trava, a linha se desenha com a rolagem e aparece um passo de cada vez
+ *     (a cena é do componente da página; o pos_build.py a liga no celular);
+ *   - "O dia começa à meia-noite": a tela trava, o relógio anda e os cartões correm de lado,
+ *     com o cartão da hora sempre na tela;
+ *   - frentes de serviço: a pilha trava e cada frente se abre na sua vez (toque também abre);
+ *   - direção de arte e resultados: a galeria trava e desliza de lado com a rolagem.
  *
- * Entra pelo pos_build.py em todas as páginas do site e do blog. Tudo aqui é acréscimo: se o script
- * não rodar, a página continua como era (a classe nd-m, que liga as regras de CSS, não é posta).
+ * Entra pelo pos_build.py em todas as páginas do site e do blog. Com "reduzir movimento" ligado
+ * no aparelho, nada trava: as galerias ficam de arrastar e as frentes abrem por toque.
  */
 (function () {
   if (window.__ndMobile) return;
@@ -18,8 +21,20 @@
   var mq = window.matchMedia ? window.matchMedia('(max-width: 900px)') : null;
   var reduz = false;
   try { reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var raiz = document.documentElement;
+  var quadros = [];   // funções chamadas a cada rolagem (um requestAnimationFrame para todas)
+  var raf = 0;
 
   function celular() { return !!(mq && mq.matches); }
+  function limite(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rodar() { raf = 0; for (var i = 0; i < quadros.length; i++) { try { quadros[i](); } catch (e) {} } }
+  // roda de novo no quadro seguinte: as variáveis da cena (--p-dia, --ark-off) são escritas pelo
+  // componente da página no mesmo quadro, e a última leitura não pode ficar um passo atrás
+  function agendar() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { rodar(); raf = requestAnimationFrame(rodar); });
+  }
+  function variavel(nome) { return parseFloat(getComputedStyle(raiz).getPropertyValue(nome)) || 0; }
 
   /* ---------- Cabeçalho: menu ---------- */
   function menu() {
@@ -45,118 +60,171 @@
     return true;
   }
 
-  /* ---------- O dia: carrossel e relógio ---------- */
+  /* ---------- Arkhen: um passo de cada vez, no ritmo da linha ---------- */
+  function arkhen() {
+    var sec = document.getElementById('nd-arkhen');
+    var lis = sec ? sec.querySelectorAll('ol > li') : [];
+    if (lis.length < 4) return false;
+    if (sec.__nd) return true;
+    sec.__nd = true;
+    quadros.push(function () {
+      var d = 1 - variavel('--ark-off');
+      var passo = d >= 0.99 ? 3 : d >= 0.674 ? 2 : d >= 0.326 ? 1 : 0;
+      var atuais = sec.querySelectorAll('ol > li');
+      for (var i = 0; i < atuais.length; i++) atuais[i].classList.toggle('nd-cur', i === passo);
+    });
+    return true;
+  }
+
+  /* ---------- O dia: o cartão da hora fica sempre na tela ---------- */
   function dia() {
     var sec = document.getElementById('nd-dia');
     var ol = sec && sec.querySelector('ol[aria-label="O que acontece ao longo do dia"]');
-    if (!ol || !ol.children.length) return false;
+    if (!ol || ol.children.length < 2) return false;
     if (ol.__nd) return true;
     ol.__nd = true;
-    var relogio = null, spans = sec.querySelectorAll('span');
-    for (var i = 0; i < spans.length; i++) {
-      if (!spans[i].children.length && spans[i].textContent.trim() === '24h') { relogio = spans[i]; break; }
-    }
-    var raf = 0;
-    function ler() {
-      raf = 0;
-      if (!celular()) {
-        sec.style.removeProperty('--p-dia'); sec.style.removeProperty('--dia-off');
-        if (relogio && relogio.__nd) { relogio.textContent = '24h'; relogio.__nd = false; }
-        return;
+    quadros.push(function () {
+      if (!celular()) { sec.style.removeProperty('--nd-dia-x'); return; }
+      var li = ol.children, horas = [], i;
+      for (i = 0; i < li.length; i++) {
+        var m = /(\d{1,2}):(\d{2})/.exec(li[i].textContent || '');
+        horas.push(m ? parseInt(m[1], 10) + parseInt(m[2], 10) / 60 : i);
       }
-      // cartão mais perto da margem esquerda do carrossel
-      var base = ol.getBoundingClientRect().left, melhor = null, dist = 1e9;
-      for (var k = 0; k < ol.children.length; k++) {
-        var d = Math.abs(ol.children[k].getBoundingClientRect().left - base - 16);
-        if (d < dist) { dist = d; melhor = ol.children[k]; }
-      }
-      var m = melhor && /(\d{1,2}):(\d{2})/.exec(melhor.textContent || '');
-      if (!m) return;
-      var fim = ol.scrollLeft >= ol.scrollWidth - ol.clientWidth - 4;
-      var p = fim ? 1 : (parseInt(m[1], 10) + parseInt(m[2], 10) / 60) / 24;
-      sec.style.setProperty('--p-dia', p.toFixed(4));
-      sec.style.setProperty('--dia-off', (1 - p).toFixed(4));
-      if (relogio) { relogio.textContent = m[1] + ':' + m[2]; relogio.__nd = true; }
-    }
-    function agendar() { if (!raf) raf = requestAnimationFrame(ler); }
-    ol.addEventListener('scroll', agendar, { passive: true });
-    window.addEventListener('resize', agendar);
-    ler();
+      var h = variavel('--p-dia') * 24, a = 0;
+      for (i = 0; i < horas.length; i++) if (h >= horas[i]) a = i;
+      var b = Math.min(a + 1, li.length - 1);
+      var f = b > a ? limite((h - horas[a]) / Math.max(0.01, horas[b] - horas[a]), 0, 1) : 0;
+      // o cartão da hora fica parado e inteiro na tela; a troca acontece no fim do intervalo
+      f = f < 0.6 ? 0 : (f - 0.6) / 0.4;
+      f = f * f * (3 - 2 * f);
+      var x0 = li[0].offsetLeft;
+      var x = (li[a].offsetLeft - x0) + f * (li[b].offsetLeft - li[a].offsetLeft);
+      var max = Math.max(0, ol.scrollWidth - window.innerWidth);
+      sec.style.setProperty('--nd-dia-x', (-limite(x, 0, max)).toFixed(1) + 'px');
+    });
     return true;
   }
 
-  /* ---------- Arkhen: a linha se desenha ao entrar na tela ---------- */
-  function arkhen() {
-    var sec = document.getElementById('nd-arkhen');
-    var svg = sec && sec.querySelector('svg[viewBox="0 -8 84 98"]');
-    if (!svg) return false;
-    if (sec.__nd) return true;
-    sec.__nd = true;
-    if (!celular() || reduz || !('IntersectionObserver' in window)) return true;
-    sec.style.setProperty('--ark-off', '1');
-    sec.style.setProperty('--tick-off', '1');
-    var feito = false;
-    function desenhar() {
-      if (feito) return;
-      feito = true;
-      var t0 = null, DUR = 1700;
-      (function passo(t) {
-        if (t0 === null) t0 = t;
-        var k = Math.min(1, (t - t0) / DUR);
-        var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        sec.style.setProperty('--ark-off', (1 - e).toFixed(4));
-        if (k < 1) requestAnimationFrame(passo);
-        else { sec.style.removeProperty('--ark-off'); sec.style.removeProperty('--tick-off'); }
-      })(performance.now());
-    }
-    var io = new IntersectionObserver(function (es) {
-      for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { io.disconnect(); desenhar(); }
-    }, { threshold: 0.35 });
-    io.observe(svg);
-    // rede de segurança: a linha nunca fica escondida para sempre
-    setTimeout(function () { if (!feito && !document.hidden) { var r = svg.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) desenhar(); } }, 4000);
-    return true;
+  /* ---------- Cena travada: quanto já se rolou desde que o elemento prendeu ---------- */
+  // O elemento fica "sticky"; um espaçador logo depois dele dá o percurso da cena.
+  function percurso(el, alturaDoPercurso) {
+    var esp = document.createElement('div');
+    esp.className = 'nd-percurso';
+    esp.setAttribute('aria-hidden', 'true');
+    el.parentNode.appendChild(esp);
+    return {
+      ajustar: function () { esp.style.height = Math.max(0, Math.round(alturaDoPercurso())) + 'px'; },
+      rolado: function () {
+        var topo = parseFloat(getComputedStyle(el).top) || 0;
+        return topo + el.offsetHeight - esp.getBoundingClientRect().top;
+      },
+      total: function () { return esp.offsetHeight; }
+    };
   }
 
-  /* ---------- Frentes de serviço: sanfona ---------- */
+  /* ---------- Galerias (direção de arte, resultados): deslizam de lado com a rolagem ---------- */
+  function galeria(seletor) {
+    return function () {
+      var el = document.querySelector(seletor);
+      if (!el || el.children.length < 2) return false;
+      if (el.__nd) return true;
+      el.__nd = true;
+      if (reduz) return true;
+      var p = percurso(el, function () { return celular() ? el.scrollWidth - el.clientWidth : 0; });
+      function medir() {
+        if (!celular()) { el.classList.remove('nd-trava'); el.style.removeProperty('top'); el.style.removeProperty('--nd-x'); p.ajustar(); return; }
+        el.classList.add('nd-trava');
+        el.style.setProperty('--nd-x', '0px');
+        el.style.top = Math.max(12, Math.round((window.innerHeight - el.offsetHeight) / 2)) + 'px';
+        p.ajustar();
+      }
+      medir();
+      window.addEventListener('resize', medir);
+      window.addEventListener('load', medir);
+      setTimeout(medir, 1200);
+      quadros.push(function () {
+        if (!el.classList.contains('nd-trava')) return;
+        el.style.setProperty('--nd-x', (-limite(p.rolado(), 0, p.total())).toFixed(1) + 'px');
+      });
+      return true;
+    };
+  }
+
+  /* ---------- Frentes de serviço: a pilha trava e cada frente abre na sua vez ---------- */
   function servicos() {
     var sec = document.getElementById('nd-servicos');
+    var pilha = sec && sec.lastElementChild;
     var cards = sec ? sec.querySelectorAll('article') : [];
-    if (!cards.length) return false;
+    if (!cards.length || !pilha || pilha.tagName !== 'DIV') return false;
     if (sec.__nd) return true;
     sec.__nd = true;
-    function abrir(alvo) {
+    pilha.classList.add('nd-pilha');
+    function abrir(alvo, fechaSeAberto) {
       for (var i = 0; i < cards.length; i++) {
-        var on = cards[i] === alvo && !cards[i].classList.contains('nd-on');
+        var on = cards[i] === alvo && !(fechaSeAberto && cards[i].classList.contains('nd-on'));
         cards[i].classList.toggle('nd-on', on);
         cards[i].setAttribute('aria-expanded', on ? 'true' : 'false');
       }
     }
     for (var i = 0; i < cards.length; i++) (function (c) {
-      c.setAttribute('aria-expanded', 'false');
+      c.tabIndex = 0;
       c.addEventListener('click', function (e) {
         if (!celular() || (e.target.closest && e.target.closest('a'))) return;
-        abrir(c);
+        abrir(c, true);
       });
       c.addEventListener('keydown', function (e) {
         if (!celular() || e.target !== c || (e.key !== 'Enter' && e.key !== ' ')) return;
-        e.preventDefault(); abrir(c);
+        e.preventDefault(); abrir(c, true);
       });
-      c.tabIndex = 0;
     })(cards[i]);
     abrir(cards[0]);
+    if (reduz) return true;
+
+    var cabeca = pilha.previousElementSibling;
+    var p = percurso(pilha, function () { return celular() && window.innerWidth <= 700 ? cards.length * window.innerHeight * 0.34 : 0; });
+    function medir() {
+      pilha.classList.toggle('nd-trava', celular() && window.innerWidth <= 700);
+      p.ajustar();
+    }
+    medir();
+    window.addEventListener('resize', medir);
+    var vez = 0;
+    quadros.push(function () {
+      if (!pilha.classList.contains('nd-trava') || !cabeca) return;
+      // referência estável (a altura da pilha muda quando uma frente abre): o fim do cabeçalho da seção
+      var topo = parseFloat(getComputedStyle(pilha).top) || 0;
+      var folga = parseFloat(getComputedStyle(pilha).marginTop) || 0;
+      var rolado = topo - (cabeca.getBoundingClientRect().bottom + folga);
+      var n = limite(Math.floor(rolado / (p.total() / cards.length)), 0, cards.length - 1);
+      if (n !== vez) { vez = n; abrir(cards[n]); }
+    });
     return true;
   }
 
   /* As páginas do canvas são montadas pelo React depois do carregamento: tenta até existir. */
   function iniciar() {
-    document.documentElement.classList.add('nd-m');
+    raiz.classList.add('nd-m');
+    if (!reduz) raiz.classList.add('nd-cenas');
     var home = location.pathname === '/' || /\/index\.html$/.test(location.pathname);
-    var passos = home ? [menu, dia, arkhen, servicos] : [menu];
+    var passos = home
+      ? [menu, arkhen, dia, servicos, galeria('.nd-cgrid'), galeria('[data-nd-casos]')]
+      : [menu];
+    if (home) {
+      // marca a galeria de resultados (não tem classe própria no canvas)
+      passos.unshift(function () {
+        var a = document.querySelector('a.nd-open');
+        if (!a) return false;
+        a.parentNode.setAttribute('data-nd-casos', '');
+        return true;
+      });
+    }
     var n = 0, t = setInterval(function () {
       passos = passos.filter(function (f) { try { return !f(); } catch (e) { return false; } });
+      agendar();
       if (!passos.length || ++n > 60) clearInterval(t);
     }, 150);
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();

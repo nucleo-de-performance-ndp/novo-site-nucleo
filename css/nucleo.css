@@ -91,40 +91,79 @@
   header.nd-head.nd-menu-on nav[aria-label="Principal"]>a,header.nd-head.nd-menu-on nav[aria-label="Principal"]>button{display:flex !important;justify-content:space-between;align-items:center;margin:0 !important;padding:15px 2px !important;min-height:0 !important;font-size:21px !important;font-weight:700 !important;letter-spacing:-.02em;border-bottom:1px solid rgba(128,140,155,.35) !important;text-align:left}
 }
 
-/* ---------- Celular: home sem rolagem sem fim (js/mobile.js liga a classe nd-m) ---------- */
+/* ---------- Celular: cenas que travam a tela (js/mobile.js) ----------
+   nd-m = script rodou; nd-cenas = cenas ligadas (fica fora com "reduzir movimento"). */
+.nd-percurso{height:0;pointer-events:none}
 @media (max-width:900px){
-  /* O dia começa à meia-noite: os cartões viram um carrossel de arrastar; o relógio acompanha. */
-  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]{flex-wrap:nowrap !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px !important}
-  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]::-webkit-scrollbar{display:none}
-  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]>li{flex:0 0 min(78vw,320px) !important;scroll-snap-align:start}
-  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]::after{content:"";flex:0 0 1px}
-  .nd-m #nd-dia div[style*="aspect-ratio: 1 / 1"]{width:min(56vw,230px) !important;min-width:0 !important;margin:8px auto !important}
-  .nd-m #nd-dia div[style*="aspect-ratio: 1 / 1"] span[style*="font-size: 12.5px"]{font-size:11.5px !important;white-space:nowrap}
-
-  /* Arkhen: o diagrama cabe na tela e a etiqueta 04 sai de cima da linha. */
-  .nd-m #nd-arkhen div[style*="aspect-ratio: 84 / 98"]{flex:0 1 300px !important;min-width:0 !important;width:min(74vw,300px);margin-top:8px !important}
+  /* Arkhen: a tela trava, a linha se desenha com a rolagem e aparece um passo de cada vez. */
+  .nd-cenas #nd-arkhen{height:300svh !important}
+  .nd-cenas #nd-arkhen>div{height:100svh !important;flex-direction:column;flex-wrap:nowrap !important;justify-content:center;align-items:stretch !important;gap:10px !important;padding-top:18px !important;padding-bottom:88px !important}
+  .nd-cenas #nd-arkhen>div>div:first-of-type{flex:0 0 auto !important}
+  .nd-cenas #nd-arkhen>div>div:first-of-type>p:nth-of-type(3){display:none}
+  .nd-cenas #nd-arkhen h2{font-size:min(19vw,11svh) !important}
+  .nd-cenas #nd-arkhen ol{margin-top:14px !important;min-height:104px}
+  .nd-cenas #nd-arkhen ol>li{display:none !important;opacity:1 !important;border-left-color:#FF8DC6 !important}
+  .nd-cenas #nd-arkhen ol>li.nd-cur,.nd-cenas #nd-arkhen ol:not(:has(.nd-cur))>li:first-child{display:grid !important;animation:nd-entra .35s ease both}
+  .nd-cenas #nd-arkhen div[style*="aspect-ratio: 84 / 98"]{flex:0 0 auto !important;min-width:0 !important;width:min(66vw,36svh) !important;margin:0 auto !important}
   .nd-m #nd-arkhen span[style*="left: 85.12%"]{top:43% !important;left:84% !important}
+  .nd-m:not(.nd-cenas) #nd-arkhen div[style*="aspect-ratio: 84 / 98"]{flex:0 1 300px !important;min-width:0 !important;width:min(74vw,300px);margin-top:8px !important}
+
+  /* O dia começa à meia-noite: a tela trava, o relógio anda e os cartões correm de lado. */
+  .nd-cenas #nd-dia{height:400svh !important}
+  .nd-cenas #nd-dia>div{height:100svh !important;gap:12px !important;padding:16px 0 88px !important}
+  .nd-cenas #nd-dia>div>div:first-of-type{gap:6px 20px !important}
+  .nd-cenas #nd-dia h2{font-size:min(8.6vw,36px) !important;margin-top:10px !important}
+  .nd-cenas #nd-dia h2+p{margin-top:10px !important;font-size:15px !important;line-height:1.4 !important}
+  .nd-cenas #nd-dia h2+p+div{margin-top:12px !important}
+  .nd-cenas #nd-dia ol[aria-label="O que acontece ao longo do dia"]{transform:translateX(var(--nd-dia-x,0px)) !important;will-change:transform}
+  .nd-m #nd-dia ol[aria-label="O que acontece ao longo do dia"]>li{flex:0 0 min(78vw,320px) !important}
+  .nd-m #nd-dia div[style*="aspect-ratio: 1 / 1"]{width:min(52vw,25svh,220px) !important;min-width:0 !important;margin:24px auto 22px !important}
+  .nd-m #nd-dia div[style*="aspect-ratio: 1 / 1"] span[style*="font-size: 12.5px"]{font-size:11.5px !important;white-space:nowrap}
+  /* sem as cenas ("reduzir movimento"): os cartões ficam num carrossel de arrastar */
+  .nd-m:not(.nd-cenas) #nd-dia ol[aria-label="O que acontece ao longo do dia"]{flex-wrap:nowrap !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none}
+  .nd-m:not(.nd-cenas) #nd-dia ol[aria-label="O que acontece ao longo do dia"]>li{scroll-snap-align:start}
 }
+@media (max-width:900px) and (max-height:700px){
+  .nd-cenas #nd-dia h2+p,.nd-cenas #nd-arkhen>div>div:first-of-type>p:nth-of-type(2){display:none}
+  /* tela baixa: saem as etiquetas de legenda e o relógio ganha o espaço */
+  .nd-cenas #nd-dia h2+p+div{display:none !important}
+  .nd-cenas #nd-dia div[style*="aspect-ratio: 1 / 1"]{width:min(56vw,31svh,220px) !important;margin:22px auto 20px !important}
+}
+@keyframes nd-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:700px){
-  /* Frentes de serviço: sanfona no lugar dos cartões empilhados (que se cobriam). */
-  .nd-m #nd-servicos>div:last-child{gap:10px !important}
-  .nd-m #nd-servicos article{position:relative !important;top:auto !important;min-height:0 !important;padding:20px 22px !important;border-radius:26px !important;gap:0 !important;box-shadow:none !important;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .nd-m #nd-servicos article::after{content:"+";position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font:500 22px/1 'Outfit',sans-serif;transition:transform .25s ease}
+  /* Frentes de serviço: a pilha trava e cada frente se abre na sua vez (toque também abre). */
+  .nd-m #nd-servicos .nd-pilha{gap:8px !important}
+  .nd-m #nd-servicos .nd-pilha.nd-trava{position:sticky;top:10px}
+  .nd-m #nd-servicos article{position:relative !important;top:auto !important;min-height:0 !important;padding:15px 18px !important;border-radius:24px !important;gap:0 !important;box-shadow:none !important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nd-m #nd-servicos article::after{content:"+";position:absolute;right:14px;top:11px;width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font:500 20px/1 'Outfit',sans-serif}
   .nd-m #nd-servicos article.nd-on::after{content:"–"}
-  .nd-m #nd-servicos article>div:first-of-type{flex:1 1 100% !important;gap:8px !important;padding-right:48px}
-  .nd-m #nd-servicos article>div:first-of-type>span:last-child{gap:6px !important}
-  .nd-m #nd-servicos article>div:first-of-type>span:last-child>span:first-child{font-size:34px !important;line-height:.95 !important}
-  .nd-m #nd-servicos article>div:first-of-type>span:last-child>span:last-child{font-size:19px !important}
-  .nd-m #nd-servicos article>div:last-of-type{display:none !important;flex:1 1 100% !important;margin-top:22px}
-  .nd-m #nd-servicos article.nd-on>div:last-of-type{display:flex !important}
-  .nd-m #nd-servicos article:not(.nd-on)>span[aria-hidden="true"]{display:none !important}
+  .nd-m #nd-servicos article>div:first-of-type{flex:1 1 100% !important;flex-direction:row !important;align-items:baseline !important;justify-content:flex-start !important;gap:10px !important;padding-right:40px}
+  .nd-m #nd-servicos article>div:first-of-type>span:first-child{font-size:13px !important;flex:none}
+  .nd-m #nd-servicos article>div:first-of-type>span:last-child{gap:6px !important;min-width:0}
+  .nd-m #nd-servicos article>div:first-of-type>span:last-child>span:first-child{font-size:27px !important;line-height:1 !important}
+  .nd-m #nd-servicos article>div:first-of-type>span:last-child>span:last-child{display:none;font-size:18px !important}
+  .nd-m #nd-servicos article.nd-on>div:first-of-type>span:last-child>span:last-child{display:block}
+  .nd-m #nd-servicos article>div:last-of-type{display:none !important;flex:1 1 100% !important;margin-top:14px;gap:10px !important}
+  .nd-m #nd-servicos article.nd-on>div:last-of-type{display:flex !important;animation:nd-entra .3s ease both}
+  .nd-m #nd-servicos article>div:last-of-type>div{padding-bottom:9px !important}
+  .nd-m #nd-servicos article>div:last-of-type>div>span:first-child{font-size:18px !important}
+  .nd-m #nd-servicos article>div:last-of-type>div>span:last-child{font-size:14px !important;line-height:1.35 !important}
+  .nd-m #nd-servicos article>div:last-of-type>p{margin-top:2px !important;font-size:14px !important;line-height:1.35 !important}
+  /* o círculo decorativo do canto cobria o texto no cartão estreito */
+  .nd-m #nd-servicos article>span[aria-hidden="true"]{display:none !important}
   .nd-m #nd-servicos article:focus-visible{outline:2px solid #FF8DC6;outline-offset:3px}
 
-  /* Direção de arte e resultados: galerias de arrastar, com a peça seguinte aparecendo na borda. */
-  .nd-m .nd-cgrid,.nd-m div:has(>a.nd-open){display:flex !important;flex-wrap:nowrap !important;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  /* Direção de arte e resultados: a galeria trava e desliza de lado com a rolagem.
+     Sem as cenas, fica de arrastar com o dedo. */
+  .nd-m .nd-cgrid,.nd-m div:has(>a.nd-open){display:flex !important;flex-wrap:nowrap !important;gap:12px !important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
   .nd-m .nd-cgrid::-webkit-scrollbar,.nd-m div:has(>a.nd-open)::-webkit-scrollbar{display:none}
-  .nd-m .nd-cgrid>.nd-cpanel{flex:0 0 82vw !important;min-height:400px !important;scroll-snap-align:start;animation:none !important}
-  .nd-m div:has(>a.nd-open)>a.nd-open{flex:0 0 78vw !important;min-height:380px !important;scroll-snap-align:start;animation:none !important}
+  .nd-m .nd-cgrid>.nd-cpanel{flex:0 0 82vw !important;min-height:min(400px,62svh) !important;scroll-snap-align:start;animation:none !important}
+  .nd-m div:has(>a.nd-open)>a.nd-open{flex:0 0 78vw !important;min-height:min(380px,60svh) !important;scroll-snap-align:start;animation:none !important}
+  .nd-m .nd-cgrid.nd-trava,.nd-m div.nd-trava:has(>a.nd-open){position:sticky;overflow:visible !important;scroll-snap-type:none;transform:translateX(var(--nd-x,0px));will-change:transform}
+  .nd-m section:has(>.nd-trava){overflow:clip !important}
+}
+@media (max-width:700px) and (max-height:740px){
+  .nd-m #nd-servicos article>div:last-of-type>div>span:last-child,.nd-m #nd-servicos article>div:last-of-type>p{display:none !important}
 }
 
 @media (max-width:480px){
