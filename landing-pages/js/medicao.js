@@ -6,7 +6,7 @@
  * O clique no WhatsApp conta em "WhatsApp - Site Núcleo", ação secundária que serve só para observação.
  * As duas ações são exclusivas do site novo. As do site antigo continuam como estavam.
  * Meta: pixel 1523731624974717, com PageView em toda página, Lead nos leads e Contact no WhatsApp.
- * Solabs: pixel de rastreamento (website-id 6a524dfe-…), o mesmo do site antigo.
+ * Solabs: pixel de rastreamento, site do somosnucleo.ai (website-id b4f82668-…).
  * As tags de mídia e a Solabs só disparam em somosnucleo.ai e nucleo-lps-geo.vercel.app (ou com ?midia_teste).
  *
  * Como funciona:
@@ -96,13 +96,13 @@
   }
 
   // Solabs (rastreamento da Núcleo, base Umami): mede a navegação e acrescenta um código às mensagens
-  // de WhatsApp para ligar a conversa à visita. Mesmo site (website-id) e mesma mensagem padrão do
-  // site antigo. Só nos domínios de produção, como a mídia.
+  // de WhatsApp para ligar a conversa à visita. Site próprio do somosnucleo.ai na Solabs (o do
+  // nucleodeperformance.com.br recusa outro domínio). Só nos domínios de produção, como a mídia.
   if (MIDIA && !document.querySelector('script[src*="solabs.com.br"]')) {
     var solabs = document.createElement('script');
     solabs.defer = true;
     solabs.src = 'https://app.solabs.com.br/public/api/solabs/tracking/pixel.js';
-    solabs.setAttribute('data-website-id', '6a524dfe-4bd7-4753-9f53-68907e75d131');
+    solabs.setAttribute('data-website-id', 'b4f82668-af69-493e-862c-a5580f437e25');
     solabs.setAttribute('data-whatsapp-text', 'Olá! Quero entender como a Núcleo pode ajudar minha empresa a crescer com marketing, performance e IA.');
     (document.head || document.documentElement).appendChild(solabs);
   }
