@@ -18,10 +18,19 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   10. em A Núcleo, marca o manifesto (classe nd-manifesto) para ele ganhar hierarquia de leitura;
   11. nas páginas do canvas (fora as landings), o espaço vertical grande das seções vira o ritmo
       único var(--nd-r) (64px no celular a 108px no desktop);
-  8. em A Núcleo, põe a foto do Gabriel Müller (img/equipe) no lugar do arco com as iniciais.
+  8. em A Núcleo, põe a foto do Gabriel Müller (img/equipe) no lugar do arco com as iniciais;
+  12. na home, a faixa de clientes mostra as logos (img/clientes) no lugar dos nomes;
+  13. SEO das páginas do canvas (SEO_DADOS): title, description, canonical, robots, Open Graph e
+      Twitter com a imagem de img/og (feita pelo og_imagens.py; rode-o antes se mudar um texto) e JSON-LD;
+  14. tira do ar os textos provisórios entre colchetes e as seções que só tinham "Espaço reservado";
+  15. em Conteúdos, os cartões ilustrativos viram artigos reais do blog; o link "Área do cliente" sai.
+O blog: blog_indices.py refaz sitemap, feed e llms.txt a partir de blog/posts.json; depois de mudar
+blog/_app.html ou posts.json, as páginas do blog precisam ser pré-renderizadas de novo.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
 """
 import glob
+import html
+import json
 import os
 import re
 
@@ -132,6 +141,15 @@ def pagina(caminho):
         s = FAIXA.sub(faixa_de_logos, s)
     # 6. "Fale com a Núcleo" repetidos no meio das seções
     s = tirar_ctas_do_meio(s)
+    # 14. textos provisórios: o que tem dado real entra, o que não tem sai do ar
+    if canvas:
+        s = sem_provisorios(s)
+    # não existe área do cliente: o link (cabeçalho e rodapé, site e blog) levava ao formulário de contato
+    s = re.sub(r'<a href="/contato"[^>]*>Área do cliente</a>\n?', "", s)
+    if rel == "conteudos.html":
+        s = conteudos_reais(s)
+    # 13. SEO: title, description, canonical, Open Graph com imagem (img/og, feita pelo og_imagens.py) e JSON-LD
+    s = seo(rel, s)
     if s != o:
         open(caminho, "w", encoding="utf-8").write(s)
     return s != o
@@ -156,6 +174,221 @@ def faixa_de_logos(m):
     lista = "".join(logo(*c, 0) + TRACO for c in CLIENTES)
     copia = "".join(logo(*c, 1) + TRACO for c in CLIENTES)
     return m.group(1) + "\n" + lista + "\n" + copia + "\n" + m.group(2)
+
+
+# rel: (url, título, descrição, texto da imagem, rótulo da imagem, tipo)
+SEO_DADOS = {
+ "index.html": ("/", "Núcleo · AI Marketing Agency: mídia, SEO, GEO e dados",
+  "AI Marketing Agency em São Paulo. Mídia paga, SEO, GEO, conteúdo, design e dados operados pelo Arkhen e por especialistas que respondem pelo resultado.",
+  "Inteligência que gera resultados hoje e potencializa os de amanhã.", "AI Marketing Agency · São Paulo", "home"),
+ "a-nucleo.html": ("/a-nucleo", "A Núcleo · AI Marketing Agency em São Paulo",
+  "Conheça a Núcleo: especialistas e tecnologia proprietária operando o marketing a partir de uma inteligência compartilhada sobre o seu negócio.",
+  "Gerar resultados hoje enquanto construímos a capacidade de crescer melhor amanhã.", "A Núcleo", "sobre"),
+ "arkhen.html": ("/arkhen", "Arkhen · a tecnologia proprietária da Núcleo",
+  "Arkhen conecta dados e conhecimento do negócio, calcula com código, executa com agentes sob regras escritas e registra cada decisão com o efeito dela.",
+  "Arkhen: a infraestrutura de inteligência que opera o seu marketing.", "Tecnologia proprietária", "pagina"),
+ "como-operamos.html": ("/como-operamos", "Como operamos · squad e IA no seu marketing · Núcleo",
+  "Como a Núcleo opera: especialistas e tecnologia proprietária conduzem cada vertical de marketing a partir de uma inteligência compartilhada sobre o negócio.",
+  "Seu marketing precisa saber mais do que marketing.", "Como operamos", "pagina"),
+ "servicos.html": ("/servicos", "Serviços de marketing com IA · Núcleo",
+  "Onze serviços em seis frentes: mídia paga, SEO, GEO, conteúdo, branding, CRO, CRM, dados, sites e AI Labs, com o mesmo squad e a mesma inteligência.",
+  "Escolha as frentes. A inteligência vem junto.", "Serviços", "pagina"),
+ "conteudos.html": ("/conteudos", "Conteúdos · estudos e artigos da Núcleo",
+  "Artigos e estudos da Núcleo sobre marketing, inteligência artificial e crescimento, escritos por quem opera e com o método declarado.",
+  "Estudos e artigos escritos por quem opera.", "Conteúdos", "pagina"),
+ "contato.html": ("/contato", "Contato · Fale com a Núcleo",
+  "Conte o que a sua empresa quer destravar. Um especialista da Núcleo lê a sua mensagem e responde com os próximos passos.",
+  "Fale com a Núcleo.", "Contato", "contato"),
+ "privacidade.html": ("/privacidade", "Política de Privacidade · Núcleo",
+  "Como a Núcleo coleta, usa, armazena e protege os dados pessoais, em conformidade com a LGPD (Lei nº 13.709/2018).",
+  "Política de Privacidade", "Núcleo", "pagina"),
+ "servicos/ai-labs.html": ("/servicos/ai-labs", "AI Labs · agentes e projetos de IA sob medida · Núcleo",
+  "Agentes de IA sob medida, automações e projetos de IA dentro da sua empresa, construídos pelo mesmo time que constrói o Arkhen e entregues em produção.",
+  "AI Labs: agentes e projetos de IA sob medida.", "Serviços · Engenharia de IA", "servico"),
+ "servicos/branding-design.html": ("/servicos/branding-design", "Branding e design · identidade visual e rebranding · Núcleo",
+  "Construção de marca, rebranding, identidade visual e design de peças. Conceito e direção de arte de pessoas, produção em escala com IA generativa.",
+  "Branding & Design: uma ideia no centro, um sistema em volta.", "Serviços · Marca e conteúdo", "servico"),
+ "servicos/campanhas-ativacoes.html": ("/servicos/campanhas-ativacoes", "Campanhas e ativações publicitárias · Núcleo",
+  "Campanhas publicitárias, mídia off e eventos com ideia criada por pessoas e IA na pesquisa, na exploração de caminhos e na produção das peças.",
+  "Campanhas & Ativações que conversam com o digital.", "Serviços · Marca e conteúdo", "servico"),
+ "servicos/crm-automacao.html": ("/servicos/crm-automacao", "CRM e automação de marketing · Núcleo",
+  "Jornadas, e-mail marketing e fluxos de automação para aumentar a recompra e reduzir a dependência de mídia, com o dado do cliente a serviço da operação.",
+  "CRM & automação: o cliente mais barato já está na sua base.", "Serviços · Relacionamento", "servico"),
+ "servicos/cro.html": ("/servicos/cro", "CRO · otimização de conversão com testes · Núcleo",
+  "Otimização de conversão com pesquisa de comportamento, hipóteses e experimentos. A IA analisa mapas de calor e funis; o especialista decide o teste.",
+  "CRO: hipótese, teste e registro.", "Serviços · Experiência e conversão", "servico"),
+ "servicos/dados-analytics.html": ("/servicos/dados-analytics", "Dados e analytics · tracking, mensuração e BI · Núcleo",
+  "Tracking, mensuração e BI: medição implantada, painéis que respondem às perguntas do negócio e dados conferidos todos os dias antes de qualquer conclusão.",
+  "Dados & Analytics: número errado decide errado.", "Serviços · Dados e mensuração", "servico"),
+ "servicos/geo.html": ("/servicos/geo", "GEO · como fazer a IA citar a sua marca · Núcleo",
+  "Generative Engine Optimization: trabalhamos para ChatGPT, Gemini, Perplexity e os resumos de IA do Google conhecerem, entenderem e citarem a sua marca.",
+  "GEO: quando o seu cliente pergunta a uma IA, quem ela cita?", "Serviços · Aquisição e visibilidade", "servico"),
+ "servicos/midia-paga.html": ("/servicos/midia-paga", "Mídia paga · Google, Meta, LinkedIn e TikTok Ads · Núcleo",
+  "Campanhas em Google, Meta, LinkedIn, TikTok e programática, avaliadas todos os dias pelo Arkhen e decididas pela margem, não só pelo custo por lead.",
+  "Mídia paga: o custo conta uma parte. A margem conta o resto.", "Serviços · Aquisição e visibilidade", "servico"),
+ "servicos/seo.html": ("/servicos/seo", "SEO técnico e de conteúdo · Núcleo",
+  "SEO técnico e de conteúdo para o site ser encontrado, compreendido e escolhido, com posições, demanda e saúde técnica acompanhadas todos os dias.",
+  "SEO: tráfego orgânico é um ativo.", "Serviços · Aquisição e visibilidade", "servico"),
+ "servicos/sites-ecommerce.html": ("/servicos/sites-ecommerce", "Sites, e-commerce e landing pages · Núcleo",
+  "Sites institucionais, lojas e landing pages feitos por engenheiros e designers, pensados para conversão, busca e mensuração desde o primeiro protótipo.",
+  "Sites & e-commerce: o site é onde todo o investimento chega.", "Serviços · Experiência e conversão", "servico"),
+ "servicos/social-conteudo.html": ("/servicos/social-conteudo", "Social media, copywriting e vídeo · Núcleo",
+  "Social media, copywriting e vídeo que partem do que os dados mostram e do que o cliente pergunta, com linha criativa e voz decididas pelo time.",
+  "Social & Conteúdo: o que o cliente pergunta vira o que a marca publica.", "Serviços · Marca e conteúdo", "servico"),
+ "landing-pages/auditoria-seo.html": ("/auditoria-seo", "Auditoria de GEO grátis: a IA cita a sua marca? · Núcleo",
+  "Pergunte à IA qual a melhor empresa do seu setor. Peça a auditoria de GEO grátis e veja se ChatGPT, Gemini e Perplexity citam a sua marca.",
+  "Pergunte à IA qual a melhor empresa do seu setor. O seu nome aparece?", "Auditoria de GEO · grátis", "landing"),
+ "landing-pages/captura.html": ("/captura", "O maior case de GEO do Brasil · Fale com a Núcleo",
+  "+175% contra +35%: o maior case de GEO do Brasil. Fale com a Núcleo e veja como fazer a IA citar a sua marca quando o seu cliente pergunta.",
+  "A gente fez o maior case de GEO do Brasil. O próximo é o seu.", "GEO · Núcleo", "landing"),
+ "landing-pages/vsl.html": ("/vsl", "O maior case de GEO do Brasil, passo a passo · Núcleo",
+  "Veja, passo a passo, como a Núcleo fez uma marca ser citada pela IA em dois meses: +175% contra +35%. O maior case de GEO do Brasil.",
+  "O maior case de GEO do Brasil, passo a passo.", "GEO · Núcleo", "landing"),
+}
+
+SITE = "https://somosnucleo.ai"
+SEO = {rel: {"url": SITE + v[0], "titulo": v[1], "desc": v[2], "og": v[3], "rotulo": v[4], "tipo": v[5],
+             "img": "home" if rel == "index.html" else os.path.splitext(rel)[0].replace("landing-pages/", "").replace("/", "-")}
+       for rel, v in SEO_DADOS.items()}
+OG_VERSOES = json.load(open(os.path.join(D, "og_imagens.json"))) if os.path.exists(os.path.join(D, "og_imagens.json")) else {}
+SEO_INI, SEO_FIM = "<!--nucleo:seo-->", "<!--/nucleo:seo-->"
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Núcleo", "alternateName": "Núcleo de Performance",
+       "url": SITE + "/", "logo": SITE + "/logo.png", "description": "AI Marketing Agency com sede em São Paulo.",
+       "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR"},
+       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+55-32-9923-7426",
+                        "url": SITE + "/contato", "availableLanguage": "pt-BR"}}
+
+
+def esc_attr(t):
+    return html.escape(t, quote=True)
+
+
+def bloco_seo(rel, s):
+    """title, description, canonical, robots, Open Graph, Twitter e JSON-LD de cada página do canvas."""
+    d = SEO[rel]
+    desc = d["desc"]
+    img = f'{SITE}/img/og/{d["img"]}.png'
+    chave = OG_VERSOES.get(f'img/og/{d["img"]}.png', "1")
+    img_v = img + "?v=" + chave
+    tem_robots = re.search(r'<meta name="robots"[^>]*>', s)
+    migalhas = [("Núcleo", SITE + "/")]
+    if d["tipo"] == "servico":
+        migalhas.append(("Serviços", SITE + "/servicos"))
+    if rel != "index.html":
+        migalhas.append((d["titulo"].split(" · ")[0], d["url"]))
+    grafo = [ORG] if d["tipo"] in ("home", "sobre", "contato") else []
+    if d["tipo"] == "home":
+        grafo.append({"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Núcleo",
+                      "inLanguage": "pt-BR", "publisher": {"@id": SITE + "/#org"}})
+    tipo_pag = {"sobre": "AboutPage", "contato": "ContactPage"}.get(d["tipo"], "WebPage")
+    pag = {"@type": tipo_pag, "@id": d["url"] + "#pagina", "url": d["url"], "name": d["titulo"], "description": desc,
+           "inLanguage": "pt-BR", "isPartOf": {"@id": SITE + "/#site"}, "publisher": {"@id": SITE + "/#org"},
+           "primaryImageOfPage": {"@type": "ImageObject", "url": img, "width": 1200, "height": 630}}
+    if len(migalhas) > 1:
+        pag["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(migalhas)]}
+    grafo.append(pag)
+    if d["tipo"] == "servico":
+        grafo.append({"@type": "Service", "@id": d["url"] + "#servico", "name": d["titulo"].split(" · ")[0],
+                      "description": desc, "url": d["url"], "provider": {"@id": SITE + "/#org"},
+                      "areaServed": {"@type": "Country", "name": "Brasil"}, "serviceType": d["titulo"].split(" · ")[0]})
+    ld = json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    linhas = [SEO_INI, f'<title>{html.escape(d["titulo"], quote=False)}</title>',
+              f'<meta name="description" content="{esc_attr(desc)}">',
+              f'<link rel="canonical" href="{d["url"]}">']
+    if not tem_robots:
+        linhas.append('<meta name="robots" content="index, follow, max-image-preview:large">')
+    linhas += [f'<meta property="og:type" content="website">',
+               f'<meta property="og:site_name" content="Núcleo">',
+               f'<meta property="og:locale" content="pt_BR">',
+               f'<meta property="og:title" content="{esc_attr(d["titulo"])}">',
+               f'<meta property="og:description" content="{esc_attr(desc)}">',
+               f'<meta property="og:url" content="{d["url"]}">',
+               f'<meta property="og:image" content="{img_v}">',
+               '<meta property="og:image:width" content="1200">',
+               '<meta property="og:image:height" content="630">',
+               f'<meta property="og:image:alt" content="{esc_attr(d["og"])}">',
+               '<meta name="twitter:card" content="summary_large_image">',
+               f'<meta name="twitter:title" content="{esc_attr(d["titulo"])}">',
+               f'<meta name="twitter:description" content="{esc_attr(desc)}">',
+               f'<meta name="twitter:image" content="{img_v}">',
+               '<meta name="theme-color" content="#001B2E">',
+               f'<script type="application/ld+json">{ld}</script>', SEO_FIM]
+    return "\n".join(linhas) + "\n"
+
+
+def seo(rel, s):
+    if rel not in SEO:
+        return s
+    s = re.sub(re.escape(SEO_INI) + r".*?" + re.escape(SEO_FIM) + r"\n?", "", s, flags=re.S)
+    novo = bloco_seo(rel, s)
+    # o que o bloco passa a cuidar sai de fora dele (só no <head>, nunca no corpo)
+    cab, corpo = s.split("</head>", 1)
+    cab = re.sub(r'<title>.*?</title>\n?', "", cab, flags=re.S)
+    cab = re.sub(r'<meta (?:name="description"|property="og:[^"]*"|name="twitter:[^"]*"|name="theme-color")[^>]*>\n?', "", cab)
+    cab = re.sub(r'<link rel="canonical"[^>]*>\n?', "", cab)
+    cab = cab.replace(FIM + "\n", FIM + "\n" + novo, 1) if FIM + "\n" in cab else cab + novo
+    return cab + "</head>" + corpo
+
+
+# 14. textos provisórios entre colchetes que estavam no ar
+CAIXA_RESERVADA = re.compile(r'<div style="[^"]*dashed[^"]*">(?:(?!<div).)*?Espaço reservado.*?</div>', re.S)
+TROCAS_PROVISORIAS = [
+    # Arkhen, pergunta sobre acesso aos dados: a nota interna sai, a resposta fica
+    (' [DETALHAR COM A ENGENHARIA: hospedagem, controles de acesso e LGPD]', ''),
+    # Contato: o telefone é o WhatsApp da Núcleo; e-mail comercial e área do cliente ainda não existem
+    ('<span>[e-mail comercial] · [telefone]</span>',
+     '<a href="https://wa.me/553299237426" target="_blank" rel="noopener" style="color: inherit;">WhatsApp +55 32 9923-7426</a>'),
+    ('<span>Área do cliente: [link do painel do cliente]</span>\n', ''),
+    ('Fale com o seu squad ou acesse a área do cliente. [link do painel do cliente]', 'Fale com o seu squad pelo canal de sempre.'),
+    ('[Texto e link da política de privacidade, a cargo do jurídico]',
+     'Os dados enviados são usados somente para este contato, conforme a <a href="/privacidade" style="color: inherit;">Política de Privacidade</a>.'),
+]
+LINHAS_PROVISORIAS = re.compile(
+    r'\n?<span style="[^"]*">\[(?:faixas a validar com o comercial|Canal de candidatura: página de vagas ou e-mail de carreiras'
+    r'|link do site da Solabs)\]</span>')
+
+
+def sem_provisorios(s):
+    for a, b in TROCAS_PROVISORIAS:
+        s = s.replace(a, b)
+    s = LINHAS_PROVISORIAS.sub("", s)
+    # seção que só tem espaço reservado (case, depoimento, estudo) sai inteira; se tem conteúdo real, sai só a caixa
+    while "Espaço reservado" in s:
+        i = s.find("Espaço reservado")
+        ini, fim = s.rfind("<section", 0, i), s.find("</section>", i) + len("</section>")
+        secao = s[ini:fim]
+        resto = CAIXA_RESERVADA.sub("", secao)
+        if 'class="nd-open"' in resto:
+            s = s[:ini] + resto + s[fim:]
+        else:
+            antes = s[:ini]
+            antes = re.sub(r"\n<!-- [A-ZÇÃÕÉÍ ]+ -->\n$", "\n", antes)
+            s = antes.rstrip("\n") + "\n" + s[fim:].lstrip("\n")
+    return s
+
+
+# 15. Conteúdos: os cartões com "título ilustrativo" passam a ser artigos reais do blog, do mesmo tema
+CONTEUDOS_REAIS = ["roas-por-margem", "custo-por-lead", "citacoes-em-ia", "conteudo-para-ia-citar", "social-listening",
+                   "auditoria-de-tracking", "conversao-caiu-e-trafego-estavel", "agentes-de-ia-no-marketing",
+                   "automacao-com-ia"]
+CARTAO_ILUSTRATIVO = re.compile(r'<span>(?:Estudo|Artigo)</span><span>título ilustrativo</span></span>'
+                                r'(<span[^>]*>)<h2([^>]*)>.*?</h2>', re.S)
+
+
+def conteudos_reais(s):
+    if "título ilustrativo" not in s:
+        return s
+    posts = {p["s"]: p["t"] for p in json.load(open(os.path.join(D, "blog/posts.json")))}
+    fila = iter(CONTEUDOS_REAIS)
+
+    def troca(m):
+        slug = next(fila)
+        return (f'<span>Artigo</span><span>Blog</span></span>{m.group(1)}<h2{m.group(2)}>'
+                f'<a href="/blog/{slug}/" style="color: inherit; text-decoration: none;">{html.escape(posts[slug], quote=False)}</a></h2>')
+    s = CARTAO_ILUSTRATIVO.sub(troca, s)
+    return s.replace("Títulos ilustrativos. Os artigos do blog atual e os estudos próprios entram aqui na migração.",
+                     'Uma seleção do blog. Todos os artigos estão no <a href="/blog" style="color: inherit;">Blog da Núcleo</a>.')
 
 
 BLOG = '<a href="/blog" style="text-decoration: none;">Blog</a>'
