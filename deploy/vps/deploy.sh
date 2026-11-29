@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# somosnucleo.ai — publicação na VPS da Hostinger (srv861921: Docker Swarm + Traefik).
+# Roteiro da virada e caminho de volta: deploy/vps/VIRADA.md
+#
+# uso: deploy/vps/deploy.sh <comando>
+#   local          monta a versão e testa nginx + api em contêineres locais (não toca na VPS)
+#   upload         envia uma versão nova para /opt/somosnucleo (com o site no ar, vale na hora)
+#   stage          sobe a stack "no escuro": responde na VPS, sem certificado real
+#   live           espera o DNS do somosnucleo.ai apontar para a VPS e liga o certificado
+#   antigo         nucleodeperformance.com.br e www passam a redirecionar para o somosnucleo.ai
+#   desfaz-antigo  devolve o domínio antigo ao site antigo (stack ndp-site, que fica de pé)
+#   check          confere tudo direto na VPS
+#   dns            mostra para onde os nomes apontam (não muda nada)
+#   releases       lista as versões enviadas
+#   use <versão>   volta para (ou avança até) uma versão já enviada
+set -euo pipefail
+
+AQUI="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$AQUI/../.." && pwd)"
+VPS=31.97.20.17
+VPS_USER=root
+STACK=somosnucleo
+DIR=/opt/somosnucleo
+KEEP=5
+# Traefik da VPS (conferidos em 28/11/2026)
+TRAEFIK_NET="${TRAEFIK_NET:-PREENCHER}"
+TRAEFIK_ENTRY="${TRAEFIK_ENTRY:-websecure}"
+TRAEFIK_CERT="${TRAEFIK_CERT:-PREENCHER}"
+
+ssh_vps() { ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=yes "$VPS_USER@$VPS" "$@"; }
+remote() { ssh_vps "$@" </dev/null; }
+confirm() { [ "${YES:-}" = 1 ] && return; read -r -p "$1 Digite '$2' para continuar: " r; [ "$r" = "$2" ] || { echo "Cancelado."; exit 1; }; }
+estado() { remote "cat $DIR/estado 2>/dev/null || echo 'LIVE=0 ANTIGO=0'"; }
+flag() { estado | tr ' ' '\n' | grep "^$1=" | cut -d= -f2; }
+
+# deploy_stack <live 0|1> <antigo 0|1>
+deploy_stack() {
+  local f="-c $DIR/stack.yml"
+  [ "$1" = 1 ] && f="$f -c $DIR/stack.live.yml"
+  [ "$2" = 1 ] && f="$f -c $DIR/stack.antigo.yml"
+  remote "set -e; export TRAEFIK_NET='$TRAEFIK_NET' TRAEFIK_ENTRY='$TRAEFIK_ENTRY' TRAEFIK_CERT='$TRAEFIK_CERT'; docker stack deploy --detach=false $f $STACK >/dev/null; echo 'LIVE=$1 ANTIGO=$2' > $DIR/estado"
+  echo "Stack $STACK: certificado do somosnucleo.ai=$1, domínio antigo redirecionando=$2"
+}
+
+conferir_vps() {
+  local extra=() h p
+  for h in somosnucleo.ai www.somosnucleo.ai nucleodeperformance.com.br www.nucleodeperformance.com.br; do
+    for p in 80 443; do extra+=(--resolve "$h:$p:$VPS"); done
+  done
+  [ "$(flag LIVE)" = 1 ] || extra+=(-k)
+  CONFERIR_ANTIGO="$(flag ANTIGO)" "$AQUI/conferir.sh" https "${extra[@]}"
+}
+
+# O Let's Encrypt valida pelo DNS público: os dois nomes precisam apontar só para a VPS.
+dns_ok() {
+  local ok=0 ns name ips
+  for ns in $(dig +short NS somosnucleo.ai) 1.1.1.1 8.8.8.8; do
+    for name in somosnucleo.ai www.somosnucleo.ai; do
+      ips="$(dig +short A "$name" "@$ns" | grep -E '^[0-9.]+$' | sort -u | tr '\n' ' ')"
+      [ "$ips" = "$VPS " ] || ok=1
+      printf '  %-20s %-24s %s\n' "$name" "$ns" "${ips:-(nenhum)}"
+    done
+  done
+  return $ok
+}
+
+case "${1:-}" in
+  local)
+    tmp="$(mktemp -d)"; trap 'docker rm -f sn-local-web sn-local-api >/dev/null 2>&1; docker network rm sn-local >/dev/null 2>&1; rm -rf "$tmp"' EXIT
+    "$AQUI/montar.sh" "$tmp/current"; mkdir -p "$tmp/conf"; cp "$tmp/current/conf/"* "$tmp/conf/"
+    docker network create sn-local >/dev/null
+    docker run -d --name sn-local-api --network sn-local --network-alias api -v "$tmp:/srv/somosnucleo:ro" node:22-alpine node /srv/somosnucleo/current/api/server.js >/dev/null
+    docker run -d --name sn-local-web --network sn-local -p 127.0.0.1:8091:80 -v "$tmp:/srv/somosnucleo:ro" -v "$tmp/conf:/etc/nginx/conf.d:ro" nginx:alpine >/dev/null
+    sleep 2; docker exec sn-local-web nginx -t
+    "$AQUI/conferir.sh" http --connect-to ::127.0.0.1:8091
+    ;;
+  upload)
+    ver="$(date +%Y%m%d-%H%M%S)"; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+    "$AQUI/montar.sh" "$tmp/$ver"
+    n="$(find "$tmp/$ver" -type f | wc -l | tr -d ' ')"
+    echo "Enviando a versão $ver ($n arquivos)..."
+    COPYFILE_DISABLE=1 tar -C "$tmp" --no-xattrs -czf - "$ver" | ssh_vps "set -e; mkdir -p $DIR/releases $DIR/conf; tar -xzf - --no-same-owner -C $DIR/releases; chmod -R a+rX $DIR/releases/$ver"
+    COPYFILE_DISABLE=1 tar -C "$AQUI" --no-xattrs -czf - stack.yml stack.live.yml stack.antigo.yml | ssh_vps "tar -xzf - --no-same-owner -C $DIR"
+    enviados="$(remote "find $DIR/releases/$ver -type f | wc -l")"
+    [ "$enviados" = "$n" ] || { echo "Envio incompleto: $enviados de $n. A versão ativa não mudou."; exit 1; }
+    # Troca atômica do "current", configuração do nginx da versão nova e limpeza das versões antigas.
+    remote "set -e; cd $DIR; ln -sfn releases/$ver current.new; mv -T current.new current; cp current/conf/* conf/; cd releases; ls -1d 20* | sort | head -n -$KEEP | xargs -r rm -rf"
+    echo "Versão $ver ativa em $DIR/current."
+    if remote "docker service inspect ${STACK}_web >/dev/null 2>&1"; then
+      remote "set -e; c=\$(docker ps -q -f name=${STACK}_web | head -1); docker exec \$c nginx -t && docker exec \$c nginx -s reload; docker service update --force --detach=false ${STACK}_api >/dev/null"
+      echo "Site no ar com a versão nova (nginx recarregado, api reiniciada)."
+    else
+      echo "A stack ainda não existe na VPS: nada mudou para os visitantes. Próximo passo: stage."
+    fi
+    ;;
+  stage)
+    [ "$(flag LIVE)" = 1 ] && { echo "O somosnucleo.ai já está com certificado real; use 'live' ou 'check'."; exit 1; }
+    remote "test -e $DIR/current" || { echo "Rode 'upload' antes."; exit 1; }
+    deploy_stack 0 "$(flag ANTIGO)"
+    for _ in $(seq 1 20); do [ "$(curl -sk -o /dev/null -m 5 -w '%{http_code}' --resolve "somosnucleo.ai:443:$VPS" https://somosnucleo.ai/robots.txt)" = 200 ] && break; sleep 3; done
+    conferir_vps
+    ;;
+  live)
+    remote "test -e $DIR/current" || { echo "Rode 'upload' antes."; exit 1; }
+    for i in $(seq 1 180); do
+      st="$(dns_ok)" && break
+      [ "$i" = 1 ] && printf 'Aguardando o DNS do somosnucleo.ai apontar só para %s (Ctrl+C cancela sem mudar nada):\n%s\n' "$VPS" "$st"
+      [ "$i" = 180 ] && { echo "O DNS não virou em 30 minutos."; exit 1; }
+      sleep 10
+    done
+    echo "DNS conferido."
+    deploy_stack 1 "$(flag ANTIGO)"
+    echo "Aguardando o certificado..."
+    for i in $(seq 1 40); do
+      curl -s -m 10 -o /dev/null --resolve "somosnucleo.ai:443:$VPS" https://somosnucleo.ai/ && curl -s -m 10 -o /dev/null --resolve "www.somosnucleo.ai:443:$VPS" https://www.somosnucleo.ai/ && { echo "Certificado válido."; break; }
+      [ "$i" = 40 ] && { echo "Certificado não emitido. Veja o log do Traefik (acme) antes de insistir."; exit 1; }
+      sleep 3
+    done
+    conferir_vps
+    ;;
+  antigo)
+    [ "$(flag LIVE)" = 1 ] || { echo "Ligue o somosnucleo.ai antes ('live'): o domínio antigo vai redirecionar para ele."; exit 1; }
+    confirm "nucleodeperformance.com.br e www vão redirecionar para o somosnucleo.ai (o site antigo sai do ar para os visitantes)." VIRAR
+    deploy_stack 1 1
+    sleep 5; conferir_vps
+    ;;
+  desfaz-antigo)
+    deploy_stack "$(flag LIVE)" 0
+    echo "nucleodeperformance.com.br voltou para a stack antiga (ndp-site)."
+    ;;
+  check) conferir_vps ;;
+  dns) dns_ok && echo "somosnucleo.ai e www já apontam só para $VPS." || echo "Ainda não apontam só para $VPS." ;;
+  releases) remote "cd $DIR && echo \"ativa: \$(readlink current)\" && ls -1 releases" ;;
+  use)
+    [ -n "${2:-}" ] || { echo "uso: deploy.sh use <versão>"; exit 1; }
+    remote "set -e; cd $DIR; test -d releases/$2; ln -sfn releases/$2 current.new; mv -T current.new current; cp current/conf/* conf/; c=\$(docker ps -q -f name=${STACK}_web | head -1); docker exec \$c nginx -s reload; docker service update --force --detach=false ${STACK}_api >/dev/null; echo \"ativa: \$(readlink current)\""
+    ;;
+  *) sed -n '2,15p' "$0"; exit 1 ;;
+esac

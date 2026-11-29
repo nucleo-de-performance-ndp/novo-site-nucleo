@@ -1,0 +1,66 @@
+# somosnucleo.ai no Swarm da VPS srv861921 (31.97.20.17), atrás do Traefik.
+# Sozinho, sobe o site "no escuro": responde pelo domínio, mas com o certificado padrão do Traefik,
+# sem pedir nada ao Let's Encrypt. Serve para conferir tudo antes de o DNS apontar para cá.
+#   stack.live.yml   liga o certificado do somosnucleo.ai e do www (depois do DNS na GoDaddy)
+#   stack.antigo.yml faz nucleodeperformance.com.br e www redirecionarem para o somosnucleo.ai
+# As variáveis (rede e entrada do Traefik) vêm do deploy.sh.
+version: "3.8"
+
+services:
+  web:
+    image: nginx:alpine
+    volumes:
+      - /opt/somosnucleo:/srv/somosnucleo:ro
+      - /opt/somosnucleo/conf:/etc/nginx/conf.d:ro
+    networks:
+      - traefik
+      - interna
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/robots.txt"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      replicas: 1
+      update_config:
+        order: start-first
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=${TRAEFIK_NET}"
+        - "traefik.http.services.somosnucleo.loadbalancer.server.port=80"
+        - "traefik.http.routers.somosnucleo.rule=Host(`somosnucleo.ai`)"
+        - "traefik.http.routers.somosnucleo.entrypoints=${TRAEFIK_ENTRY}"
+        - "traefik.http.routers.somosnucleo.tls=true"
+        - "traefik.http.routers.somosnucleo.middlewares=somosnucleo-headers@docker"
+        # www: o nginx redireciona para o domínio principal. Router separado: cada nome tem o seu certificado.
+        - "traefik.http.routers.somosnucleo-www.rule=Host(`www.somosnucleo.ai`)"
+        - "traefik.http.routers.somosnucleo-www.entrypoints=${TRAEFIK_ENTRY}"
+        - "traefik.http.routers.somosnucleo-www.tls=true"
+        - "traefik.http.routers.somosnucleo-www.middlewares=somosnucleo-headers@docker"
+        - "traefik.http.middlewares.somosnucleo-headers.headers.stsSeconds=31536000"
+        - "traefik.http.middlewares.somosnucleo-headers.headers.contentTypeNosniff=true"
+
+  # Função da auditoria (api/audit.js), chamada pelo nginx em /api/audit.
+  api:
+    image: node:22-alpine
+    command: ["node", "/srv/somosnucleo/current/api/server.js"]
+    volumes:
+      - /opt/somosnucleo:/srv/somosnucleo:ro
+    networks:
+      - interna
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('net').connect(3000,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      replicas: 1
+      update_config:
+        order: start-first
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NET}
+  interna:
+    driver: overlay

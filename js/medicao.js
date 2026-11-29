@@ -17,6 +17,7 @@
  *   porque o GA proíbe PII. Parâmetro novo precisa entrar na lista e virar dimensão
  *   personalizada no GA4.
  * - Registra cliques em links de WhatsApp, e-mail e telefone em qualquer página.
+ * - Guarda na sessão as UTMs e os IDs de clique da chegada, que o js/leads.js manda junto com o lead.
  * - Visualização de página (inclusive a navegação do blog por pushState), rolagem, cliques
  *   de saída, busca no blog (?q=) e formulários vêm da métrica otimizada do próprio GA4.
  * - Os testes locais também chegam ao GA, com o nome do host "localhost": filtre por ele nos relatórios.
@@ -49,6 +50,20 @@
   // campanhas. Em outro host, o que seria enviado aparece no console. ?midia_teste força o envio.
   var MIDIA = /(^|\.)somosnucleo\.ai$|^nucleo-lps-geo\.vercel\.app$/.test(location.hostname) ||
     /[?&]midia_teste\b/.test(location.search);
+
+  // Campanha da chegada (UTMs e IDs de clique), guardada na sessão para o js/leads.js mandar junto
+  // com o lead ao CRM, mesmo que a pessoa navegue antes de preencher. Uma chegada nova com
+  // parâmetros substitui o conjunto inteiro.
+  try {
+    var q = new URLSearchParams(location.search);
+    var CAMPANHA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid'];
+    if (CAMPANHA.some(function (k) { return q.get(k); })) {
+      CAMPANHA.forEach(function (k) {
+        var v = q.get(k);
+        if (v) sessionStorage.setItem('nucleo_' + k, v.slice(0, 300)); else sessionStorage.removeItem('nucleo_' + k);
+      });
+    }
+  } catch (e) {}
 
   var camada = window[CAMADA] = window[CAMADA] || [];
   function gtag() { camada.push(arguments); }

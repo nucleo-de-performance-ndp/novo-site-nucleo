@@ -12,6 +12,7 @@
 <link rel="preload" as="script" href="/_dc/react-dom.js" crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1">
 <!--/nucleo:head-->
 <script async src="/js/medicao.js"></script>
+<script async src="/js/leads.js"></script>
 <title>Fale com a Núcleo · GEO</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -389,6 +390,7 @@ class Component extends DCLogic {
     if (s.tel.replace(/\D/g, '').length < 10) erros.tel = 'Coloque o telefone com DDD.';
     if (Object.keys(erros).length) { this.setState({ erros: erros }); return; }
     try { (window.dataLayer = window.dataLayer || []).push({ event: EVENTO_LEAD, faixa_faturamento: s.faixa, qualificado: s.faixa !== 'ate100', pergunta_ia: String(s.pergunta || '').trim() }); } catch (err) {}
+    try { var fx = FAIXAS.filter(function (f) { return f.id === s.faixa; })[0]; if (window.nucleoLead) window.nucleoLead({ origem: EVENTO_LEAD, nome: s.nome, email: s.email, telefone: s.tel, investimento: fx ? 'Faturamento: ' + fx.nome : '', faixa_faturamento: s.faixa, qualificado: s.faixa !== 'ate100', pergunta_ia: String(s.pergunta || '').trim() }); } catch (err) {}
     this.setState({ done: true, erros: {} });
   }
   base() {

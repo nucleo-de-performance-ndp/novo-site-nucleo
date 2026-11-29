@@ -12,8 +12,8 @@
 <link rel="preload" as="script" href="/_dc/react-dom.js" crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1">
 <!--/nucleo:head-->
 <script async src="/js/medicao.js"></script>
+<script async src="/js/leads.js"></script>
 <title>Contato · Fale com a Núcleo</title>
-<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/_dc/dc-runtime.js"></script>
 </head>
@@ -270,7 +270,7 @@ class Component extends DCLogic {
       return {
         faixas: fx.map(function (n, i) { return { nome: n, on: st.faixa === i ? 'true' : 'false', pick: function () { self.setState({ faixa: i }); },
           style: st.faixa === i ? 'background: #001B2E; color: #EEF3F7; border: 1px solid #001B2E;' : 'background: #FFFFFF; color: #001B2E; border: 1px solid #9DB4C8;' }; }),
-        submit: function (e) { if (e && e.preventDefault) e.preventDefault(); try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_contato_site', faixa_investimento: fx[st.faixa] }); } catch (err) {} self.setState({ sent: true }); },
+        submit: function (e) { if (e && e.preventDefault) e.preventDefault(); try { (window.dataLayer = window.dataLayer || []).push({ event: 'lead_contato_site', faixa_investimento: fx[st.faixa] }); } catch (err) {} try { var fm = e && (e.currentTarget || e.target); fm = fm && fm.elements; if (window.nucleoLead && fm) window.nucleoLead({ origem: 'lead_contato_site', nome: fm.nome.value, email: fm.email.value, telefone: fm.telefone.value, empresa: fm.empresa.value, cargo: fm.cargo.value, site: fm.site.value, mensagem: fm.mensagem.value, investimento: fx[st.faixa] }); } catch (err) {} self.setState({ sent: true }); },
         reset: function () { self.setState({ sent: false }); },
         formStyle: st.sent ? 'display: none;' : 'display: flex;',
         okStyle: st.sent ? 'display: flex;' : 'display: none;'

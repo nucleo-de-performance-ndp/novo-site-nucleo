@@ -1,0 +1,23 @@
+# Domínio antigo: nucleodeperformance.com.br e www passam a ser atendidos por esta stack, que
+# redireciona (301) cada endereço para a página equivalente no somosnucleo.ai (ver redirects.tsv).
+# A prioridade alta faz estes routers valerem sobre os da stack antiga (ndp-site), que continua de pé:
+# tirar este arquivo do deploy devolve o domínio ao site antigo na hora (deploy.sh desfaz-antigo).
+# O DNS do domínio antigo já aponta para esta VPS, e os certificados já existem no Traefik.
+version: "3.8"
+
+services:
+  web:
+    deploy:
+      labels:
+        - "traefik.http.routers.somosnucleo-antigo.rule=Host(`nucleodeperformance.com.br`)"
+        - "traefik.http.routers.somosnucleo-antigo.entrypoints=${TRAEFIK_ENTRY}"
+        - "traefik.http.routers.somosnucleo-antigo.priority=1000"
+        - "traefik.http.routers.somosnucleo-antigo.tls=true"
+        - "traefik.http.routers.somosnucleo-antigo.tls.certresolver=${TRAEFIK_CERT}"
+        - "traefik.http.routers.somosnucleo-antigo.middlewares=somosnucleo-headers@docker"
+        - "traefik.http.routers.somosnucleo-antigo-www.rule=Host(`www.nucleodeperformance.com.br`)"
+        - "traefik.http.routers.somosnucleo-antigo-www.entrypoints=${TRAEFIK_ENTRY}"
+        - "traefik.http.routers.somosnucleo-antigo-www.priority=1000"
+        - "traefik.http.routers.somosnucleo-antigo-www.tls=true"
+        - "traefik.http.routers.somosnucleo-antigo-www.tls.certresolver=${TRAEFIK_CERT}"
+        - "traefik.http.routers.somosnucleo-antigo-www.middlewares=somosnucleo-headers@docker"

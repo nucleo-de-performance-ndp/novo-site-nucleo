@@ -1,2 +1,8 @@
 User-agent: *
-Disallow: /
+Allow: /
+# As landings são servidas em /auditoria-seo, /captura e /vsl; a pasta é só a origem delas.
+Disallow: /landing-pages/
+Disallow: /api/
+
+Sitemap: https://somosnucleo.ai/sitemap.xml
+Sitemap: https://somosnucleo.ai/blog/sitemap.xml

@@ -5,7 +5,7 @@
 <link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/nucleo.css">
 <!--/nucleo:head-->
-<meta name="robots" content="noindex, nofollow, noarchive"><meta charset=utf8><script async src="/js/medicao.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<meta name="robots" content="noindex, nofollow, noarchive"><meta charset=utf8><script async src="/js/medicao.js"></script><script async src="/js/leads.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* Caixa de pergunta em uma linha, na coluna do texto: barra de chat com borda Chiclete chapada; cursor é o Ponto Luna. */
 .ask-wrap{display:flex;flex-direction:column;gap:10px;width:100%;max-width:600px}
 .ask-lab{display:flex;align-items:center;gap:12px;font:500 15px "Outfit",system-ui,sans-serif;color:#B9CCE0}
@@ -589,6 +589,7 @@ select.inp{appearance:none;-webkit-appearance:none;text-align:left;text-overflow
     lead.qualificado=lead.fat>CONFIG.classeX;
     atual(); lead.pergunta=pergunta;
     try{(window.dataLayer=window.dataLayer||[]).push({event:"lead_auditoria_geo",faixa_faturamento:FAIXAS[lead.fat],qualificado:lead.qualificado,tem_pergunta:!!pergunta});}catch(err){}
+    try{if(window.nucleoLead)window.nucleoLead({origem:"lead_auditoria_geo",nome:lead.nome,email:lead.email,telefone:lead.tel,empresa:lead.dom,dominio:lead.dom,investimento:"Faturamento: "+FAIXAS[lead.fat],faixa_faturamento:FAIXAS[lead.fat],qualificado:lead.qualificado,pergunta_ia:pergunta||""});}catch(err){}
     if(lead.qualificado){$("dom").value=lead.dom; if(pergunta&&!$("ctx").value.trim())$("ctx").value="Pergunta que o cliente faz à IA: "+pergunta; show("v-site"); prog(2); $("dom").focus();}
     else{
       var pn=esc(nome.split(" ")[0]); show("v-out"); prog(3);
