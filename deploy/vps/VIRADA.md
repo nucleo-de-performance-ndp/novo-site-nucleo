@@ -50,8 +50,26 @@ novo) está no contêiner dele. Os redirects do domínio antigo passam na frente
 - somosnucleo.ai de volta para a Vercel: na GoDaddy, apontar o DNS para a Vercel.
 
 ## Publicar uma versão nova
-`deploy/vps/deploy.sh upload`. A versão nova vale na hora (o nginx recarrega e a api reinicia).
-A Vercel continua publicando cada commit da main como prévia.
+
+O [workflow do GitHub Actions](../../.github/workflows/ci-cd.yml) monta a revisão do Git, valida
+o Docker Compose e testa o site com nginx e Node. Roda nos pull requests para `main`, nos pushes
+para `main` e pelo botão **Run workflow**. Para repetir a validação localmente, rode
+`REF=HEAD deploy/vps/deploy.sh local`. A montagem usa o conteúdo commitado na revisão indicada.
+
+Para habilitar a publicação automática na VPS existente:
+
+1. Crie o environment `producao` em **Settings → Environments** e autorize deploys somente de `main`.
+2. No environment, configure `VPS_SSH_KEY` com uma chave SSH exclusiva para o CI, sem senha, autorizada
+   na VPS para executar o fluxo existente. Configure `VPS_KNOWN_HOSTS` com a entrada de
+   `31.97.20.17` do `known_hosts`, conferida por um canal confiável.
+3. Em **Settings → Secrets and variables → Actions → Variables**, defina a variável de repositório
+   `VPS_DEPLOY_ENABLED` como `true`.
+
+Com a opção ativa, o workflow verifica se a revisão aprovada pelo CI ainda é a ponta de `main` antes
+de iniciar o deploy. Depois da publicação, confere as rotas em HTTPS. Se a conferência falhar, o
+script tenta voltar à versão anterior e marca a execução como falha. Para publicar manualmente com
+o mesmo fluxo, use `deploy/vps/deploy.sh publish`.
+`deploy/vps/deploy.sh upload` continua disponível para preparar o site antes de ativar a produção.
 
 ## Blog com calendário (15 artigos por dia)
 Todos os artigos ficam no repositório, cada um com a data de publicação em `blog/posts.json` ("dt").

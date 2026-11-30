@@ -6,6 +6,7 @@
 #   local          monta a versão e testa nginx + api em contêineres locais (não toca na VPS)
 #   upload         envia a origin/main para /opt/somosnucleo (com o site no ar, vale na hora).
 #                  Só sai o que está commitado; REF=<commit> deploy.sh upload envia outra ref.
+#   publish        publica como upload, confere pelo HTTPS e restaura a versão anterior se falhar
 #   stage          sobe o projeto "no escuro": responde na VPS, sem certificado real
 #   live           espera o DNS do somosnucleo.ai apontar para a VPS e liga o certificado
 #   antigo         nucleodeperformance.com.br e www passam a redirecionar para o somosnucleo.ai
@@ -42,12 +43,69 @@ subir() {
 }
 
 conferir_vps() {
-  local extra=() h p
+  local extra=() h p live antigo
+  live="$(flag LIVE)" || return
+  antigo="$(flag ANTIGO)" || return
   for h in somosnucleo.ai www.somosnucleo.ai nucleodeperformance.com.br www.nucleodeperformance.com.br; do
     for p in 80 443; do extra+=(--resolve "$h:$p:$VPS"); done
   done
-  [ "$(flag LIVE)" = 1 ] || extra+=(-k)
-  CONFERIR_ANTIGO="$(flag ANTIGO)" "$AQUI/conferir.sh" https "${extra[@]}"
+  [ "$live" = 1 ] || extra+=(-k)
+  CONFERIR_ANTIGO="$antigo" "$@" "$AQUI/conferir.sh" https --noproxy '*' "${extra[@]}"
+}
+
+ref_site() {
+  local ref="${REF:-origin/main}"
+  if [[ "$ref" == origin/* ]]; then git -C "$ROOT" fetch -q origin || return; fi
+  git -C "$ROOT" rev-parse --verify --end-of-options "$ref^{commit}"
+}
+
+# Em stdout sai apenas o alvo anterior. O segundo argumento protege o rollback de
+# sobrescrever outra publicação ou restauração feita durante a conferência.
+ativar_release() {
+  if [[ ! "$1" =~ ^[0-9]{8}-[0-9]{6}(-[0-9]+)?$ ]]; then
+    echo "Identificador de versão inválido: $1" >&2
+    return 1
+  fi
+  ssh_vps bash -s -- "$DIR" "$PROJETO" "$1" "${2:--}" <<'REMOTO'
+set -euo pipefail
+cd "$1"
+projeto="$2"; nova="releases/$3"; esperada="$4"
+exec 9>.publicacao.lock
+flock 9
+anterior="$(readlink current || true)"
+if [ "$esperada" != - ] && [ "$anterior" != "releases/$esperada" ]; then
+  echo "A versão ativa mudou durante a conferência: $anterior." >&2
+  exit 1
+fi
+
+apontar() {
+  test -d "$1" &&
+    cp "$1"/conf/* conf/ &&
+    ln -sfn "$1" current.new &&
+    mv -T current.new current
+}
+
+recarregar() {
+  if docker inspect "${projeto}-web-1" >/dev/null 2>&1; then
+    docker exec "${projeto}-web-1" nginx -t &&
+      docker exec "${projeto}-web-1" nginx -s reload &&
+      docker restart "${projeto}-api-1" >/dev/null
+  else
+    echo "O projeto ainda não está rodando na VPS. Próximo passo: stage."
+  fi
+}
+
+if apontar "$nova" && recarregar >&2; then
+  printf '%s\n' "$anterior"
+  exit 0
+fi
+if [ -n "$anterior" ] && apontar "$anterior" && recarregar >&2; then
+  echo "Versão restaurada: $anterior." >&2
+else
+  echo "Falha ao ativar $nova. Confira a configuração e o link current na VPS." >&2
+fi
+exit 1
+REMOTO
 }
 
 # O Let's Encrypt valida pelo DNS público: os dois nomes precisam apontar só para a VPS.
@@ -66,32 +124,68 @@ dns_ok() {
 
 case "${1:-}" in
   local)
-    tmp="$(mktemp -d)"; trap 'docker rm -f sn-local-web sn-local-api >/dev/null 2>&1; docker network rm sn-local >/dev/null 2>&1; rm -rf "$tmp"' EXIT
-    git -C "$ROOT" fetch -q origin; "$AQUI/montar.sh" "$tmp/current" "${REF:-origin/main}"; mkdir -p "$tmp/conf"; cp "$tmp/current/conf/"* "$tmp/conf/"
-    docker network create sn-local >/dev/null
-    docker run -d --name sn-local-api --network sn-local --network-alias somosnucleo-api -v "$tmp:/srv/somosnucleo:ro" node:22-alpine node /srv/somosnucleo/current/api/server.js >/dev/null
-    docker run -d --name sn-local-web --network sn-local -p 127.0.0.1:8091:80 -v "$tmp:/srv/somosnucleo:ro" -v "$tmp/conf:/etc/nginx/conf.d:ro" nginx:alpine >/dev/null
-    sleep 2; docker exec sn-local-web nginx -t
-    "$AQUI/conferir.sh" http --connect-to ::127.0.0.1:8091
+    ref="$(ref_site)"
+    tmp="$(mktemp -d)"
+    trap '
+      docker rm -f ${local_web:+"$local_web"} ${local_api:+"$local_api"} >/dev/null 2>&1 || true
+      docker network rm ${local_rede:+"$local_rede"} >/dev/null 2>&1 || true
+      rm -rf "$tmp"
+    ' EXIT
+    chmod a+x "$tmp" # Permite que o processo do nginx atravesse o diretório montado no Linux.
+    "$AQUI/montar.sh" "$tmp/current" "$ref"
+    local_rede="$(docker network create sn-local)"
+    local_api="$(docker create --name sn-local-api --network "$local_rede" --network-alias somosnucleo-api -v "$tmp:/srv/somosnucleo:ro" node:22-alpine node /srv/somosnucleo/current/api/server.js)"
+    local_web="$(docker create --name sn-local-web --network "$local_rede" -p 127.0.0.1:8091:80 -v "$tmp:/srv/somosnucleo:ro" -v "$tmp/current/conf:/etc/nginx/conf.d:ro" nginx:alpine)"
+    docker start "$local_api" "$local_web" >/dev/null
+    for _ in $(seq 1 20); do
+      status="$(curl --noproxy '*' -s -m 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:8091/api/audit || true)"
+      [ "$status" = 405 ] && break
+      sleep 1
+    done
+    if [ "$status" != 405 ]; then
+      docker logs "$local_web"
+      docker logs "$local_api"
+      exit 1
+    fi
+    docker exec "$local_web" nginx -t
+    "$AQUI/conferir.sh" http --noproxy '*' --connect-to ::127.0.0.1:8091
     ;;
-  upload)
-    ver="$(date +%Y%m%d-%H%M%S)"; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
-    git -C "$ROOT" fetch -q origin; "$AQUI/montar.sh" "$tmp/$ver" "${REF:-origin/main}"
+  upload|publish)
+    if [ "$1" = publish ]; then
+      [ "$(flag LIVE)" = 1 ] || { echo "A produção precisa estar ativa para publicar."; exit 1; }
+      remote "test -d $DIR/current"
+    fi
+    ref="$(ref_site)"
+    ver="$(date +%Y%m%d-%H%M%S)-$RANDOM"; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+    "$AQUI/montar.sh" "$tmp/$ver" "$ref"
     n="$(find "$tmp/$ver" -type f | wc -l | tr -d ' ')"
     echo "Enviando a versão $ver ($n arquivos)..."
-    COPYFILE_DISABLE=1 tar -C "$tmp" --no-xattrs -czf - "$ver" | ssh_vps "set -e; mkdir -p $DIR/releases $DIR/conf; tar -xzf - --no-same-owner -C $DIR/releases; chmod -R a+rX $DIR/releases/$ver"
-    COPYFILE_DISABLE=1 tar -C "$AQUI" --no-xattrs -czf - docker-compose.yml compose.live.yml compose.antigo.yml | ssh_vps "tar -xzf - --no-same-owner -C $DIR"
+    COPYFILE_DISABLE=1 tar -C "$tmp/$ver" --no-xattrs -czf - . | ssh_vps "set -e; mkdir -p $DIR/releases $DIR/conf; mkdir $DIR/releases/$ver; tar -xzf - --no-same-owner -C $DIR/releases/$ver; chmod -R a+rX $DIR/releases/$ver"
     enviados="$(remote "find $DIR/releases/$ver -type f | wc -l")"
     [ "$enviados" = "$n" ] || { echo "Envio incompleto: $enviados de $n. A versão ativa não mudou."; exit 1; }
-    # Troca atômica do "current", configuração do nginx da versão nova e limpeza das versões antigas.
-    remote "set -e; cd $DIR; ln -sfn releases/$ver current.new; mv -T current.new current; cp current/conf/* conf/; cd releases; ls -1d 20* | sort | head -n -$KEEP | xargs -r rm -rf"
+    git -C "$ROOT" archive --format=tar "$ref" deploy/vps/{docker-compose.yml,compose.live.yml,compose.antigo.yml} | ssh_vps "tar -xf - --no-same-owner --strip-components=2 -C $DIR"
+    anterior="$(ativar_release "$ver")"
     echo "Versão $ver ativa em $DIR/current."
-    if remote "docker inspect ${PROJETO}-web-1 >/dev/null 2>&1"; then
-      remote "set -e; docker exec ${PROJETO}-web-1 nginx -t 2>/dev/null; docker exec ${PROJETO}-web-1 nginx -s reload 2>/dev/null; docker restart ${PROJETO}-api-1 >/dev/null"
-      echo "Site no ar com a versão nova (nginx recarregado, api reiniciada)."
-    else
-      echo "O projeto ainda não está rodando na VPS: nada mudou para os visitantes. Próximo passo: stage."
+    if [ "$1" = publish ]; then
+      limite=()
+      if command -v timeout >/dev/null; then limite=(timeout 6m); fi
+      if ! conferir_vps "${limite[@]}"; then
+        if [ -n "$anterior" ] && ativar_release "${anterior#releases/}" "$ver" >/dev/null; then
+          echo "A conferência falhou. Versão restaurada: $anterior." >&2
+        else
+          echo "A conferência falhou e a versão anterior não foi restaurada automaticamente." >&2
+        fi
+        exit 1
+      fi
     fi
+    ssh_vps flock "$DIR/.publicacao.lock" bash -s -- "$DIR" "$KEEP" <<'REMOTO'
+set -euo pipefail
+cd "$1/releases"
+ativa="$(readlink ../current)"
+ls -1d 20* | sort | head -n "-$2" | while IFS= read -r versao; do
+  [ "releases/$versao" = "$ativa" ] || rm -rf -- "$versao"
+done
+REMOTO
     ;;
   stage)
     [ "$(flag LIVE)" = 1 ] && { echo "O somosnucleo.ai já está com certificado real; use 'live' ou 'check'."; exit 1; }
@@ -142,7 +236,8 @@ case "${1:-}" in
   releases) remote "cd $DIR && echo \"ativa: \$(readlink current)\" && ls -1 releases" ;;
   use)
     [ -n "${2:-}" ] || { echo "uso: deploy.sh use <versão>"; exit 1; }
-    remote "set -e; cd $DIR; test -d releases/$2; ln -sfn releases/$2 current.new; mv -T current.new current; cp current/conf/* conf/; docker exec ${PROJETO}-web-1 nginx -s reload; docker restart ${PROJETO}-api-1 >/dev/null; echo \"ativa: \$(readlink current)\""
+    ativar_release "$2" >/dev/null
+    echo "ativa: releases/$2"
     ;;
-  *) sed -n '2,15p' "$0"; exit 1 ;;
+  *) sed -n '2,16p' "$0"; exit 1 ;;
 esac
