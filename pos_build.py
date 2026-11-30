@@ -168,6 +168,9 @@ def pagina(caminho):
     # 19. faixas de faturamento das landings sem sobreposição (50 a 99 mil, 100 a 499 mil, 500 a 999 mil…)
     if rel.startswith("landing-pages/"):
         s = faixas_landings(s)
+    # 21. AI Labs: a Solabs aparece só como "Solabs", sem "Tecnologia & Inovação"
+    if rel == "servicos/ai-labs.html":
+        s = re.sub(r"Solabs Tecnologia (?:&amp;|&) Inovação", "Solabs", s)
     # 20. Arkhen: a pergunta sobre acesso aos dados diz que o tratamento respeita a LGPD
     if rel == "arkhen.html":
         s = re.sub(r"usadas apenas na sua operação\.(?! O tratamento)", "usadas apenas na sua operação. O tratamento dos dados respeita a LGPD.", s)
