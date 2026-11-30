@@ -353,10 +353,12 @@ details[open] .nx-sign{transform:rotate(45deg)}
 <script type="text/x-dc" data-dc-script data-props='{"cliente":{"editor":"text","default":"uma gigante global da logística"},"$preview":{"width":1440,"height":9200}}'>
 var EVENTO_LEAD = 'lead_vsl_geo';
 var FAIXAS = [
-  { id: 'ate100', nome: 'Até R$100 mil' },
-  { id: '100a500', nome: 'De R$100 mil a R$500 mil' },
-  { id: '500a2m', nome: 'De R$500 mil a R$2 milhões' },
-  { id: 'acima2m', nome: 'Acima de R$2 milhões' }
+  { id: 'ate49', nome: 'Até R$ 49 mil' },
+  { id: '50a99', nome: 'De R$ 50 a 99 mil' },
+  { id: '100a499', nome: 'De R$ 100 a 499 mil' },
+  { id: '500a999', nome: 'De R$ 500 a 999 mil' },
+  { id: '1a4m', nome: 'De R$ 1 a 4,9 milhões' },
+  { id: '5m', nome: 'R$ 5 milhões ou mais' }
 ];
 class Component extends DCLogic {
   constructor(props) {
@@ -397,8 +399,8 @@ class Component extends DCLogic {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim())) erros.email = 'Confira o e-mail: ele precisa ter o formato nome@empresa.com.br.';
     if (s.tel.replace(/\D/g, '').length < 10) erros.tel = 'Coloque o telefone com DDD.';
     if (Object.keys(erros).length) { this.setState({ erros: erros }); return; }
-    try { (window.dataLayer = window.dataLayer || []).push({ event: EVENTO_LEAD, faixa_faturamento: s.faixa, qualificado: s.faixa !== 'ate100' }); } catch (err) {}
-    try { var fx = FAIXAS.filter(function (f) { return f.id === s.faixa; })[0]; if (window.nucleoLead) window.nucleoLead({ origem: EVENTO_LEAD, nome: s.nome, email: s.email, telefone: s.tel, investimento: fx ? 'Faturamento: ' + fx.nome : '', faixa_faturamento: s.faixa, qualificado: s.faixa !== 'ate100' }); } catch (err) {}
+    try { (window.dataLayer = window.dataLayer || []).push({ event: EVENTO_LEAD, faixa_faturamento: s.faixa, qualificado: ['ate49', '50a99'].indexOf(s.faixa) < 0 }); } catch (err) {}
+    try { var fx = FAIXAS.filter(function (f) { return f.id === s.faixa; })[0]; if (window.nucleoLead) window.nucleoLead({ origem: EVENTO_LEAD, nome: s.nome, email: s.email, telefone: s.tel, investimento: fx ? 'Faturamento: ' + fx.nome : '', faixa_faturamento: s.faixa, qualificado: ['ate49', '50a99'].indexOf(s.faixa) < 0 }); } catch (err) {}
     this.setState({ done: true, erros: {} });
   }
   base() {
@@ -407,7 +409,7 @@ class Component extends DCLogic {
     var faixaAtual = FAIXAS.filter(function (f) { return f.id === s.faixa; })[0];
     return {
       cliente: this.props.cliente ?? 'uma gigante global da logística',
-      qualificado: !!(s.faixa && s.faixa !== 'ate100'),
+      qualificado: !!(s.faixa && ['ate49', '50a99'].indexOf(s.faixa) < 0),
       passo1: !s.done && s.step === 1,
       passo2: !s.done && s.step === 2,
       done: s.done,

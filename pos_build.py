@@ -165,6 +165,12 @@ def pagina(caminho):
     #     logo antes de "Fale com a Núcleo"
     if rel == "index.html":
         s = resultados_home(s)
+    # 19. faixas de faturamento das landings sem sobreposição (50 a 99 mil, 100 a 499 mil, 500 a 999 mil…)
+    if rel.startswith("landing-pages/"):
+        s = faixas_landings(s)
+    # 20. Arkhen: a pergunta sobre acesso aos dados diz que o tratamento respeita a LGPD
+    if rel == "arkhen.html":
+        s = re.sub(r"usadas apenas na sua operação\.(?! O tratamento)", "usadas apenas na sua operação. O tratamento dos dados respeita a LGPD.", s)
     # 13. SEO: title, description, canonical, Open Graph com imagem (img/og, feita pelo og_imagens.py) e JSON-LD
     s = seo(rel, s)
     if s != o:
@@ -635,6 +641,29 @@ def secao_resultados():
         '<div class="nd-res-cab"><h2 class="nd-reveal">Resultados que<br>já <span style="font-family: \'Instrument Serif\', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">assinamos.</span></h2>'
         '<a href="/contato" class="nd-res-cta">Quero um assim →</a></div>\n'
         '<div class="nd-res-grade">\n' + "\n".join(cards) + '\n</div>\n</section>\n')
+
+
+FAIXAS_NOVAS = (
+    "var FAIXAS = [\n"
+    "  { id: 'ate49', nome: 'Até R$ 49 mil' },\n"
+    "  { id: '50a99', nome: 'De R$ 50 a 99 mil' },\n"
+    "  { id: '100a499', nome: 'De R$ 100 a 499 mil' },\n"
+    "  { id: '500a999', nome: 'De R$ 500 a 999 mil' },\n"
+    "  { id: '1a4m', nome: 'De R$ 1 a 4,9 milhões' },\n"
+    "  { id: '5m', nome: 'R$ 5 milhões ou mais' }\n"
+    "];"
+)
+NAO_QUALIFICA = "['ate49', '50a99'].indexOf(s.faixa) < 0"
+
+
+def faixas_landings(s):
+    # VSL e captura: 6 faixas; qualifica a partir de R$ 100 mil por mês, como antes
+    s = re.sub(r"var FAIXAS = \[\s*\{ id: 'ate100'.*?\];", lambda m: FAIXAS_NOVAS, s, flags=re.S)
+    s = s.replace("s.faixa !== 'ate100'", NAO_QUALIFICA)
+    # auditoria: mesmas faixas (o índice 1 continua sendo o limite da qualificação)
+    s = s.replace('FAIXAS=["Até R$ 50 mil","R$ 50 a 99 mil","R$ 100 a 500 mil","R$ 500 mil a 1 mi","R$ 1 a 5 mi","Acima de R$ 5 mi"]',
+                  'FAIXAS=["Até R$ 49 mil","R$ 50 a 99 mil","R$ 100 a 499 mil","R$ 500 a 999 mil","R$ 1 a 4,9 mi","R$ 5 mi ou mais"]')
+    return s
 
 
 def resultados_home(s):
