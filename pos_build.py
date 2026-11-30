@@ -550,6 +550,8 @@ def rodape(m):
     # "Privacidade" leva à política de privacidade (/privacidade), não ao Contato
     nav = nav.replace('<a href="/contato" style="text-decoration: none;">Privacidade</a>',
                       '<a href="/privacidade" style="text-decoration: none;">Privacidade</a>')
+    # "Carreiras" sai: a Núcleo não tem página de carreiras (o link caía em /a-nucleo)
+    nav = re.sub(r'<a href="[^"]*"[^>]*>Carreiras</a>', '', nav)
     if BLOG not in nav:
         nav = nav.replace('<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>',
                           '<a href="/conteudos" style="text-decoration: none;">Conteúdos</a>' + BLOG, 1)
