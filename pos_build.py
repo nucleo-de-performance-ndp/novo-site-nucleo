@@ -69,6 +69,12 @@ ESCALA_B = "background-size: auto 86%;"
 URL_A = """this._ret + ".webp');"""
 URL_B = """this._ret + (window.__ndRetM ? '-m' : '') + ".webp');"""
 
+FAVICON = (
+    '<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">\n'
+    '<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">\n'
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">\n'
+)
+
 LUA = "67404ecea1b26402059bed8150e20b38"
 
 
@@ -100,8 +106,10 @@ def pagina(caminho):
     canvas = "/_dc/dc-runtime.js" in s
     home = os.path.relpath(caminho, D) == "index.html"
     bloco = INI + "\n"
-    if 'rel="icon"' not in s:
-        bloco += '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+    # favicon: o ícone redondo do pacote da identidade (04-avatar-e-icone); tira qualquer ícone
+    # antigo da página (o blog trazia um embutido em data:) e põe o conjunto completo no bloco
+    s = re.sub(r'<link rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>\s*', "", s)
+    bloco += FAVICON
     bloco += FONTES + '<link rel="stylesheet" href="/css/nucleo.css">\n'
     if canvas:
         bloco += REACT
