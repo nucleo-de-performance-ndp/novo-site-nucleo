@@ -161,6 +161,10 @@ def pagina(caminho):
     if canvas and not rel.startswith("landing-pages/"):
         s = textos_planilha(rel, s)
         s = topo_com_casos(rel, s)
+    # 18. home: "Resultados que já assinamos" refeita (arcos com o logo do cliente) e levada para o fim,
+    #     logo antes de "Fale com a Núcleo"
+    if rel == "index.html":
+        s = resultados_home(s)
     # 13. SEO: title, description, canonical, Open Graph com imagem (img/og, feita pelo og_imagens.py) e JSON-LD
     s = seo(rel, s)
     if s != o:
@@ -501,12 +505,6 @@ def topo_com_casos(rel, s):
     extra = CASOS.get(rel, "")
     if rel == "servicos/branding-design.html":
         extra = direcao_de_arte_como_case(open(os.path.join(D, "servicos/campanhas-ativacoes.html"), encoding="utf-8").read())
-    if rel == "index.html":
-        i = s.find(">Resultados que<br>")
-        if i > 0:
-            ini, fim = s.rfind("<section", 0, i), s.find("</section>", i) + len("</section>")
-            extra = s[ini:fim] + "\n"
-            s = s[:ini].rstrip("\n") + "\n\n" + s[fim:].lstrip("\n")
     # fim da abertura: a primeira seção do corpo
     ini = s.find("<section", corpo_ini)
     fim = s.find("</section>", ini) + len("</section>")
@@ -607,6 +605,45 @@ def tirar_ctas_do_meio(s):
                     ini = envolto.start() + len(envolto.group(1))
         s = s[:ini] + s[fim:]
     return s
+
+
+# 18. Resultados da home: quatro arcos (o mesmo arco da abertura) com o logo do cliente grande e o
+#     resultado dentro; a seção fica no fim da página, antes do "Fale com a Núcleo". Estilo em css/nucleo.css (.nd-res)
+RESULTADOS = [
+    # (fundo, logo(s), resultado, linha de baixo, classe do resultado)
+    ("navy", [("bblend-claro", "B.blend", "nd-res-largo")], "2,09×", "ROAS · B.blend", ""),
+    ("rosa", [("dream-store", "Dream Store", "")], "+107%", "conversão · Dream Store", ""),
+    ("navy", [("sellbie-claro", "Sellbie", "")], "Recorde de leads", "Sellbie, em 6 meses de trabalho", "nd-res-frase"),
+    ("azul", [("flamengo-claro", "Flamengo", ""), ("fluminense-claro", "Fluminense", "")],
+     "Maior lançamento de camisa da história", "Flamengo e Fluminense", "nd-res-frase nd-res-longa"),
+]
+
+
+def secao_resultados():
+    cards = []
+    for fundo, logos, valor, linha, cls in RESULTADOS:
+        imgs = "".join(f'<img src="/img/clientes/{a}.webp" alt="{alt}" class="{c}" decoding="async">'.replace(' class=""', "")
+                       for a, alt, c in logos)
+        cards.append(
+            f'<a href="/contato" class="nd-res-arco nd-res-{fundo}"><span class="nd-res-logo">{imgs}</span>'
+            f'<span class="nd-res-txt"><span class="nd-res-valor {cls}">{valor}</span>'
+            f'<span class="nd-res-linha"><span aria-hidden="true"></span>{linha}</span></span></a>')
+    return (
+        '<section class="nd-res" aria-label="Resultados que já assinamos">\n'
+        '<div class="nd-res-cab"><h2 class="nd-reveal">Resultados que<br>já <span style="font-family: \'Instrument Serif\', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">assinamos.</span></h2>'
+        '<a href="/contato" class="nd-res-cta">Quero um assim →</a></div>\n'
+        '<div class="nd-res-grade">\n' + "\n".join(cards) + '\n</div>\n</section>\n')
+
+
+def resultados_home(s):
+    i = s.find(">Resultados que<br>")
+    if i > 0:
+        ini, fim = s.rfind("<section", 0, i), s.find("</section>", i) + len("</section>")
+        s = s[:ini].rstrip("\n") + "\n\n" + s[fim:].lstrip("\n")
+    alvo = s.find('<section id="nd-contato"')
+    if alvo < 0:
+        return s
+    return s[:alvo] + secao_resultados() + "\n" + s[alvo:]
 
 
 if __name__ == "__main__":

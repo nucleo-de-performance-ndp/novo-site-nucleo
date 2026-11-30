@@ -372,3 +372,32 @@ img.nd-caso-logo{display:block;height:var(--h);width:auto;opacity:.9}
   .nd-casos-frase .nd-caso-num .n{font-size:34px}
   .nd-caso-num .l{font-size:14.5px}
 }
+
+/* ---------- Home: Resultados que já assinamos (pos_build passo 18) ---------- */
+.nd-res{background:#EEF3F7;color:#001B2E;padding:var(--nd-r) clamp(16px,3.5vw,48px)}
+.nd-res-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 64px}
+.nd-res-cab h2{margin:0;font-size:clamp(60px,8.6vw,150px);line-height:.86;letter-spacing:-.06em;font-weight:800}
+.nd-res-cta{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#001B2E;color:#EEF3F7;font-size:16px;font-weight:700;text-decoration:none;transition:background .2s}
+.nd-res-cta:hover{background:#1A3550}
+.nd-res-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,84px)}
+.nd-res-arco{position:relative;display:flex;flex-direction:column;height:clamp(560px,48vw,700px);border-radius:999px 999px 0 0;padding:clamp(20px,2vw,30px);padding-top:0;box-sizing:border-box;text-decoration:none;color:#EEF3F7;background:#001B2E;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nd-res-arco:hover{transform:translateY(-6px)}
+.nd-res-rosa{background:#FF8DC6;color:#001B2E}
+.nd-res-azul{background:#3A63FF}
+.nd-res-logo{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding-top:12%}
+.nd-res-logo img{height:clamp(84px,8.4vw,124px);width:auto}
+.nd-res-logo img.nd-res-largo{height:auto;width:min(80%,236px)}
+.nd-res-azul .nd-res-logo img{height:clamp(68px,6.8vw,104px)}
+.nd-res-txt{display:flex;flex-direction:column;gap:10px}
+.nd-res-valor{font-size:clamp(64px,6.6vw,104px);line-height:.86;letter-spacing:-.06em;font-weight:800}
+.nd-res-valor.nd-res-frase{font-size:clamp(36px,3.6vw,54px);line-height:.9;letter-spacing:-.055em}
+.nd-res-valor.nd-res-longa{font-size:clamp(30px,2.75vw,40px);line-height:.94;letter-spacing:-.045em}
+.nd-res-linha{display:flex;align-items:center;gap:12px;font-size:clamp(15px,1.25vw,18px);font-weight:700;line-height:1.25}
+.nd-res-linha>span{flex:none;width:18px;height:3px;background:#FF8DC6;transform:rotate(-43deg)}
+.nd-res-rosa .nd-res-linha>span{background:#001B2E}
+@media (max-width:1100px){.nd-res-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.nd-res-logo img{height:clamp(100px,11vw,124px)}.nd-res-azul .nd-res-logo img{height:clamp(84px,9vw,104px)}.nd-res-arco{height:clamp(520px,70vw,640px)}
+.nd-res-valor{font-size:clamp(64px,10vw,104px)}.nd-res-valor.nd-res-frase{font-size:clamp(38px,6vw,56px)}.nd-res-valor.nd-res-longa{font-size:clamp(32px,4.8vw,44px)}}
+@media (max-width:600px){.nd-res-grade{grid-template-columns:1fr;gap:12px}.nd-res-arco{height:auto;min-height:0;aspect-ratio:auto;padding:0 22px 24px}
+.nd-res-logo{padding:72px 0 40px}.nd-res-logo img{height:96px}.nd-res-azul .nd-res-logo img{height:84px}
+.nd-res-valor{font-size:76px}.nd-res-valor.nd-res-frase{font-size:46px}.nd-res-valor.nd-res-longa{font-size:38px}.nd-res-cta{min-height:48px}}
+@media (prefers-reduced-motion:reduce){.nd-res-arco,.nd-res-arco:hover{transition:none;transform:none}}
