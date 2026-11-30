@@ -334,3 +334,41 @@ p.nd-reveal[style*="max-width: 17.5em"]>span:last-child{font-size:.56em;line-hei
 /* Faixa de clientes: logos em azul-marinho no lugar dos nomes (pos_build, passo 12) */
 img.nd-logo{display:block;flex:none;height:var(--h);width:auto;opacity:.82}
 @media (max-width:700px){img.nd-logo{height:calc(var(--h)*.74)}}
+
+/* ---------- Cases das páginas de serviço (pos_build, passo 16): marca e resultado ---------- */
+.nd-casos{background:#EEF3F7;color:#001B2E;padding:var(--nd-r) clamp(16px,3.5vw,48px)}
+.nd-casos-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 48px;margin-bottom:clamp(28px,4vw,56px)}
+.nd-casos-cab h2{margin:0;font-size:clamp(44px,6vw,104px);line-height:.88;letter-spacing:-.06em;font-weight:800}
+.nd-casos-cab h2 .it{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.03em}
+.nd-casos-cab>a{font-size:16px;font-weight:700;color:inherit}
+.nd-casos-grade{display:grid;gap:14px}
+.nd-casos-dois{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+.nd-caso{background:#FFFFFF;border-radius:36px 110px 36px 36px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:clamp(20px,2.6vw,34px);min-width:0}
+.nd-caso-topo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+img.nd-caso-logo{display:block;height:var(--h);width:auto;opacity:.9}
+.nd-caso-marca{font-size:28px;font-weight:800;letter-spacing:-.04em}
+.nd-caso-titulo{margin:0;font-size:clamp(26px,2.6vw,40px);line-height:1;letter-spacing:-.04em;font-weight:800}
+.nd-caso-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:22px clamp(20px,2.4vw,36px)}
+.nd-caso-nums[data-n="1"]{grid-template-columns:1fr}
+.nd-caso-num{display:flex;flex-direction:column;gap:6px;border-top:2px solid #001B2E;padding-top:16px;min-width:0}
+.nd-caso-num .n{font-size:clamp(52px,6vw,104px);line-height:.86;letter-spacing:-.06em;font-weight:800;font-variant-numeric:tabular-nums}
+.nd-caso-nums[data-n="1"] .n{font-size:clamp(72px,10vw,170px)}
+.nd-caso-num .l{font-size:clamp(16px,1.3vw,19px);line-height:1.3;font-weight:700;max-width:24em}
+.nd-caso-num .d{font-family:'Outfit',sans-serif;font-weight:500;font-size:14px;color:#4A6275;font-variant-numeric:tabular-nums}
+.nd-casos-frase .nd-caso-num .n{font-size:clamp(36px,4.6vw,76px);line-height:.92;max-width:12em}
+.nd-casos-frase .nd-caso-num .l{font-weight:500;max-width:40em}
+.nd-caso-apoio{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.45;max-width:42em}
+.nd-caso-fonte{margin:0;font-family:'Outfit',sans-serif;font-weight:500;font-size:12.5px;color:#4A6275}
+.nd-caso-link{align-self:flex-start;font-size:16px;font-weight:700;color:inherit}
+.nd-caso-sol{border-radius:36px}
+.nd-casos-dois .nd-caso-sol:first-child{border-radius:36px 110px 36px 36px}
+.nd-casos-dois .nd-caso-sol:last-child{border-radius:110px 36px 36px 36px}
+@media (max-width:700px){
+  .nd-caso{border-radius:28px 72px 28px 28px}
+  .nd-caso-nums{grid-template-columns:1fr 1fr;gap:18px 14px}
+  .nd-caso-nums[data-n="1"]{grid-template-columns:1fr}
+  .nd-caso-num .n{font-size:clamp(40px,12vw,56px)}
+  .nd-caso-nums[data-n="1"] .n{font-size:clamp(64px,22vw,96px)}
+  .nd-casos-frase .nd-caso-num .n{font-size:34px}
+  .nd-caso-num .l{font-size:14.5px}
+}

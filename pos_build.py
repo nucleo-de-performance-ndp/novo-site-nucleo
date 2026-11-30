@@ -23,7 +23,9 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   13. SEO das páginas do canvas (SEO_DADOS): title, description, canonical, robots, Open Graph e
       Twitter com a imagem de img/og (feita pelo og_imagens.py; rode-o antes se mudar um texto) e JSON-LD;
   14. tira do ar os textos provisórios entre colchetes, as seções "Prova" e as que só tinham "Espaço reservado";
-  15. em Conteúdos, os cartões ilustrativos viram artigos reais do blog; o link "Área do cliente" sai.
+  15. em Conteúdos, os cartões ilustrativos viram artigos reais do blog; o link "Área do cliente" sai;
+  16. faixa de logos logo abaixo da abertura e, em seguida, os cases da planilha de ajustes (CASOS);
+  17. textos da planilha de ajustes (TEXTOS_PLANILHA), etiquetas de canais de Mídia paga e aviso de ensaios.
 O blog: blog_indices.py refaz sitemap, feed e llms.txt a partir de blog/posts.json; depois de mudar
 blog/_app.html ou posts.json, as páginas do blog precisam ser pré-renderizadas de novo.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
@@ -136,9 +138,8 @@ def pagina(caminho):
     #     seções que passava de 84px vira var(--nd-r), definida no css/nucleo.css
     if canvas and not rel.startswith("landing-pages/"):
         s = re.sub(r'<section[^>]*>', ritmo, s)
-    # 12. home: a faixa de clientes mostra as logos (img/clientes/) no lugar dos nomes
-    if home:
-        s = FAIXA.sub(faixa_de_logos, s)
+    # 12. a faixa de clientes mostra as logos (img/clientes/) no lugar dos nomes, em todas as páginas
+    s = FAIXA.sub(faixa_de_logos, s)
     # 6. "Fale com a Núcleo" repetidos no meio das seções
     s = tirar_ctas_do_meio(s)
     # 14. textos provisórios: o que tem dado real entra, o que não tem sai do ar
@@ -148,6 +149,10 @@ def pagina(caminho):
     s = re.sub(r'<a href="/contato"[^>]*>Área do cliente</a>\n?', "", s)
     if rel == "conteudos.html":
         s = conteudos_reais(s)
+    # 16 e 17. cases e textos da planilha de ajustes; a faixa de logos sobe para logo abaixo da abertura
+    if canvas and not rel.startswith("landing-pages/"):
+        s = textos_planilha(rel, s)
+        s = topo_com_casos(rel, s)
     # 13. SEO: title, description, canonical, Open Graph com imagem (img/og, feita pelo og_imagens.py) e JSON-LD
     s = seo(rel, s)
     if s != o:
@@ -395,6 +400,138 @@ def conteudos_reais(s):
     s = CARTAO_ILUSTRATIVO.sub(troca, s)
     return s.replace("Títulos ilustrativos. Os artigos do blog atual e os estudos próprios entram aqui na migração.",
                      'Uma seleção do blog. Todos os artigos estão no <a href="/blog" style="color: inherit;">Blog da Núcleo</a>.')
+
+
+# 16. cases das páginas de serviço (planilha "Site Núcleo — Sugestões de ajustes", linhas #24 a #39):
+#     só a marca e o resultado, logo abaixo da abertura e da faixa de logos (#27)
+PROP = {c[0]: c[2] for c in CLIENTES}
+PROP.update({"solabs": 4.18, "starhash": 0.99})
+
+
+def logo_caso(arq, nome, h=40):
+    r = PROP[arq]
+    return (f'<img class="nd-caso-logo" src="/img/clientes/{arq}.webp" alt="{html.escape(nome)}" width="{round(h * r)}" '
+            f'height="{h}" style="--h: {h}px;" decoding="async">')
+
+
+def caso_numeros(arq, nome, numeros, titulo="", apoio="", fonte=""):
+    nums = "".join(f'<div class="nd-caso-num"><span class="n">{n}</span><span class="l">{l}</span>'
+                   + (f'<span class="d">{d}</span>' if d else "") + "</div>" for n, l, d in numeros)
+    return ('<article class="nd-caso">' + '<div class="nd-caso-topo">' + logo_caso(arq, nome)
+            + (f'<h3 class="nd-caso-titulo">{titulo}</h3>' if titulo else "") + "</div>"
+            + f'<div class="nd-caso-nums" data-n="{len(numeros)}">{nums}</div>'
+            + (f'<p class="nd-caso-apoio">{apoio}</p>' if apoio else "")
+            + (f'<p class="nd-caso-fonte">{fonte}</p>' if fonte else "") + "</article>")
+
+
+def caso_solucao(arq, nome, frase, texto, url, marca=""):
+    return ('<article class="nd-caso nd-caso-sol"><div class="nd-caso-topo">' + logo_caso(arq, nome, 34 if arq == "solabs" else 44)
+            + (f'<span class="nd-caso-marca">{marca}</span>' if marca else "") + "</div>"
+            + f'<h3 class="nd-caso-titulo">{frase}</h3><p class="nd-caso-apoio">{texto}</p>'
+            + f'<a class="nd-caso-link" href="{url}" target="_blank" rel="noopener">Conhecer a {nome} ↗</a></article>')
+
+
+def secao_casos(conteudo, extra=""):
+    return ('<section class="nd-casos" aria-label="O que já assinamos">\n<div class="nd-casos-cab">'
+            '<h2>O que já <span class="it">assinamos.</span></h2><a href="/contato">Quero um assim →</a></div>\n'
+            f'<div class="nd-casos-grade{extra}">{conteudo}</div>\n</section>\n')
+
+
+DHL = "DHL Express"
+CASOS = {
+    "servicos/midia-paga.html": secao_casos(caso_numeros("bblend", "B.blend", [("2,09×", "Aumento do ROAS em 4 meses de trabalho", "")])),
+    "servicos/seo.html": secao_casos(caso_numeros("dhl", DHL, [
+        ("29,2×", "termos no top 3 do Google", "20 → 584"), ("10×", "visitas por dia", "34,9 → 350,7"),
+        ("7,5×", "impressões por dia", "4.262 → 31.976"), ("11×", "sites com link", "4 → 44")],
+        apoio="57 de 59 artigos novos no Google em 11 dias. 81% das visitas já vêm do conteúdo novo.",
+        fonte="Google Search Console, julho a novembro de 2026 · Ahrefs, 24/09 a 27/11/2026")),
+    "servicos/geo.html": secao_casos(caso_numeros("dhl", DHL, [
+        ("14,7×", "citações em respostas de IA", "91 → 1.335"), ("4,4×", "páginas citadas pela IA", "29 → 129"),
+        ("1.727", "citações em IA, mais que as duas maiores concorrentes globais (693 e 205)", ""),
+        ("+175%", "de citações em 24 dias, contra +35% da principal concorrente", "")],
+        titulo="O maior case de GEO do Brasil", fonte="Ahrefs, 24/09 a 27/11/2026")),
+    "servicos/sites-ecommerce.html": secao_casos(caso_numeros("dream-store", "Dream Store", [("+107%", "na taxa de conversão do e-commerce", "")])),
+    "servicos/crm-automacao.html": secao_casos(caso_numeros("taipe", "Taípe", [("CRM integrado de ponta a ponta",
+        "Integração do CRM de um empreendimento imobiliário de altíssimo padrão, com terrenos acima de R$ 10 milhões, "
+        "incluindo o agendamento de van para levar os clientes.", "")]), " nd-casos-frase"),
+    "servicos/ai-labs.html": secao_casos(
+        caso_solucao("solabs", "Solabs", "Infraestrutura autônoma de geração de receita.",
+                     "A Sol qualifica leads e agenda reuniões; a plataforma acompanha do anúncio até a receita.", "https://solabs.com.br/")
+        + caso_solucao("starhash", "Starhash", "Estrelar, sem estar.",
+                       "Marcas usam a imagem de estrelas reais, com licença, e a IA veste o catálogo com elas.", "https://starhash.ai/", "Starhash"),
+        " nd-casos-dois"),
+}
+FAIXA_SECAO = re.compile(r'\n*(?:<!-- LOGOS -->\n)?<section aria-label="Empresas que atendemos".*?</section>\n?', re.S)
+CASOS_SECAO = re.compile(r'<section class="nd-casos".*?</section>\n?', re.S)
+AVISO_ENSAIOS = "Ensaios criativos originais para explorar a linguagem da Núcleo. Não representam trabalhos entregues nem resultados de clientes."
+
+
+def direcao_de_arte_como_case(campanhas):
+    """#33: a seção de direção de arte de Campanhas, sem o aviso, com o título "O que já assinamos." (sem rótulo)."""
+    i = campanhas.find("direção de arte.</span></h2>")
+    if i < 0:
+        return ""
+    ini, fim = campanhas.rfind("<section", 0, i), campanhas.find("</section>", i) + len("</section>")
+    sec = campanhas[ini:fim]
+    sec = re.sub(r'<p style="[^"]*">\s*' + re.escape(AVISO_ENSAIOS) + r'\s*</p>', "", sec)
+    sec = re.sub(r'<p style="[^"]*"><span aria-hidden="true"[^>]*></span>Direção criativa</p>', "", sec)
+    sec = sec.replace('A inteligência também tem <span style="font-family: \'Instrument Serif\', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">direção de arte.</span>',
+                      'O que já <span style="font-family: \'Instrument Serif\', serif; font-style: italic; font-weight: 400; letter-spacing: -0.03em;">assinamos.</span>')
+    return sec.replace("<section ", '<section class="nd-casos-arte" aria-label="O que já assinamos" ', 1) + "\n"
+
+
+def topo_com_casos(rel, s):
+    """#23/#27: faixa de logos logo abaixo da abertura e, em seguida, o case da página (ou os resultados, na home)."""
+    corpo_ini = s.find("<body")
+    m = FAIXA_SECAO.search(s, corpo_ini)
+    if not m:
+        return s
+    faixa = m.group(0).strip("\n")
+    s = s[:m.start()] + "\n" + s[m.end():]
+    s = CASOS_SECAO.sub("", s)
+    s = re.sub(r'<section class="nd-casos-arte".*?</section>\n?', "", s, flags=re.S)
+    extra = CASOS.get(rel, "")
+    if rel == "servicos/branding-design.html":
+        extra = direcao_de_arte_como_case(open(os.path.join(D, "servicos/campanhas-ativacoes.html"), encoding="utf-8").read())
+    if rel == "index.html":
+        i = s.find(">Resultados que<br>")
+        if i > 0:
+            ini, fim = s.rfind("<section", 0, i), s.find("</section>", i) + len("</section>")
+            extra = s[ini:fim] + "\n"
+            s = s[:ini].rstrip("\n") + "\n\n" + s[fim:].lstrip("\n")
+    # fim da abertura: a primeira seção do corpo
+    ini = s.find("<section", corpo_ini)
+    fim = s.find("</section>", ini) + len("</section>")
+    return s[:fim] + "\n\n" + faixa + "\n\n" + extra + s[fim:].lstrip("\n")
+
+
+# 17. textos da planilha marcados como aplicados que não estavam no site (#14, #18, #19, #25, #26) e o aviso de ensaios (#34)
+TEXTOS_PLANILHA = [
+    # #15: cargo e minibiografia do Gabriel Müller
+    ('color: #9DB4C8;">CEO</span></div>',
+     'color: #9DB4C8;">CEO da Núcleo</span><span style="font-size: 15px; line-height: 1.5; color: #C9D6E0;">'
+     'Empreendedor experiente. Foi executivo da Pareto e membro do conselho da Tess.</span></div>'),
+    ("A Núcleo nasce como agência de performance e desenvolve, ao longo de uma década, uma metodologia validada na operação de grandes empresas.",
+     "A Núcleo nasce como agência de performance e desenvolve uma metodologia validada na operação de grandes empresas."),
+    ("Onze serviços em seis frentes, conduzidos pelo mesmo squad e pela mesma inteligência. Contrate o que a empresa precisa hoje e amplie quando fizer sentido: cada frente nova dá à Luna mais contexto.",
+     "Mídia paga, SEO &amp; GEO, branding, conteúdo, sites, CRO, CRM, dados e IA: onze serviços em seis frentes, conduzidos pelo mesmo squad e pela mesma inteligência. Contrate o que a sua empresa precisa hoje e amplie quando fizer sentido: cada frente nova dá à Luna mais contexto."),
+    ("Google, Meta, LinkedIn, TikTok e programática, com a verba guiada pela margem.",
+     "Agência parceira, com time certificado em Google, Meta, LinkedIn, TikTok, X, Pinterest, Kwai e programática. A verba é guiada pela margem."),
+    ("Planejamos, operamos e otimizamos campanhas em Google, Meta, LinkedIn, TikTok e programática. O agente de Mídia Paga do Arkhen avalia cada conta todos os dias. O especialista decide o que pede critério.",
+     "Somos agência parceira das principais plataformas, com profissionais certificados, e operamos todos os canais de mídia: Google, Meta, LinkedIn, TikTok, X, Pinterest, Kwai e programática. O agente de Mídia Paga do Arkhen avalia cada conta todos os dias. O especialista decide o que pede critério."),
+]
+
+
+def textos_planilha(rel, s):
+    for a, b in TEXTOS_PLANILHA:
+        s = s.replace(a, b)
+    s = re.sub(r'\n?<p style="[^"]*">\s*' + re.escape(AVISO_ENSAIOS) + r'\s*</p>', "", s)
+    if rel == "servicos/midia-paga.html" and "Kwai Ads" not in s:
+        m = re.search(r'(<span[^>]*>)TikTok Ads(</span>)', s)
+        if m:
+            novas = "".join(f"{m.group(1)}{t}{m.group(2)}" for t in ("X Ads", "Pinterest Ads", "Kwai Ads"))
+            s = s[:m.end()] + novas + s[m.end():]
+    return s
 
 
 BLOG = '<a href="/blog" style="text-decoration: none;">Blog</a>'
