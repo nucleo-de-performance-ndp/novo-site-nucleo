@@ -644,8 +644,10 @@ select.inp{appearance:none;-webkit-appearance:none;text-align:left;text-overflow
     var fim=false; if(pedido) pedido.then(function(){fim=true;},function(){fim=true;});
     for(var i=0;i<rows.length;i++){rows[i].className="run"; if(i===rows.length-1&&pedido)break; var t=PRODUCAO?ETAPAS[i][1]*1000:520; for(var k=0;k<t&&!fim;k+=250) await wait(250); rows[i].className="done";}
     try{ if(pedido) destino=await pedido; rows[rows.length-1].className="done"; }
-    catch(e){ try{(window.dataLayer=window.dataLayer||[]).push({event:"auditoria_falhou"});}catch(err){} show("v-ready"); $("r-title").textContent="Não conseguimos gerar agora"; $("r-sub").textContent="Um especialista vai rodar a auditoria de "+lead.site+" e enviar para "+lead.email+"."; $("r-go").hidden=true; return; }
+    catch(e){ try{(window.dataLayer=window.dataLayer||[]).push({event:"auditoria_falhou"});}catch(err){} try{if(window.nucleoLead)window.nucleoLead({origem:"auditoria_falhou",site:lead.site,marca:lead.marca,palavras_chave:lead.kws,contexto:lead.ctx});}catch(err){} show("v-ready"); $("r-title").textContent="Não conseguimos gerar agora"; $("r-sub").textContent="Um especialista vai rodar a auditoria de "+lead.site+" e enviar para "+lead.email+"."; $("r-go").hidden=true; return; }
     try{(window.dataLayer=window.dataLayer||[]).push({event:"auditoria_gerada"});}catch(err){}
+    // O link da auditoria (ou a falha, acima) vai ao CRM como complemento do lead: anotação no negócio.
+    try{if(window.nucleoLead)window.nucleoLead({origem:"auditoria_gerada",site:lead.site,marca:lead.marca,palavras_chave:lead.kws,contexto:lead.ctx,auditoria_url:PRODUCAO?destino:""});}catch(err){}
     show("v-ready");
     $("r-sub").textContent=PRODUCAO?"Feita para "+lead.site+" no auditor da Núcleo.":"Protótipo: o botão abre uma auditoria de exemplo do auditor. Em produção, abre a de "+lead.site+".";
     $("r-go").href=destino;
