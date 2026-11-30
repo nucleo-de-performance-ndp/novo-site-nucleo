@@ -53,12 +53,12 @@ FONTES = "".join(
 # imagens v1.4: luz suave, sem sombra no rosto, olhar para o título e o botão). Sorteado aqui, o
 # navegador já o baixa com prioridade, sem esperar o React montar a página; no celular vai a
 # versão menor (-m). O canvas ainda traz 12 retratos em v2, com escala por retrato: o passo 4 troca.
-RETRATOS = 18
+RETRATOS = 12  # proposta: retratos da direção tecnológica em img/retratos/v4 (ramo proposta-retratos-tech)
 RETRATO = (
     "<script>(function(){var n=1+Math.floor(Math.random()*" + str(RETRATOS) + "),"
     "m=Math.min(screen.width,window.innerWidth)<=900,l=document.createElement('link');"
     "window.__ndRet=n;window.__ndRetM=m;l.rel='preload';l.as='image';l.fetchPriority='high';"
-    "l.href='/img/retratos/v3/r'+(n<10?'0':'')+n+(m?'-m':'')+'.webp';"
+    "l.href='/img/retratos/v4/r'+(n<10?'0':'')+n+(m?'-m':'')+'.webp';"
     "document.head.appendChild(l)})()</script>\n"
 )
 RET_A = "this._ret = 1 + Math.floor(Math.random() * 12);"
@@ -122,7 +122,7 @@ def pagina(caminho):
         s = RET_VELHO.sub(lambda m: RET_B, s)
         if URL_B not in s:
             s = s.replace(URL_A, URL_B)
-        s = s.replace("/img/retratos/v2/r", "/img/retratos/v3/r")
+        s = s.replace("/img/retratos/v2/r", "/img/retratos/v4/r").replace("/img/retratos/v3/r", "/img/retratos/v4/r")
         s = s.replace(ESCALA_A, ESCALA_B)
     # 5. rodapé: "Conteúdos" leva a /conteudos e "Blog" vem logo depois, levando a /blog
     s = re.sub(r'(<nav aria-label="Rodapé".*?</nav>)', rodape, s, flags=re.S)
