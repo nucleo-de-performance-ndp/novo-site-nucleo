@@ -12,3 +12,5 @@ r09 = T05
 r10 = T06
 r11 = T07
 r12 = T08
+
+Em 30/11/2026 r01, r06, r07, r09, r10, r11 e r12 passaram para as versões sorrindo das mesmas pessoas (tech/sorrindo); r02, r03, r04, r05 e r08 continuam as de antes.
