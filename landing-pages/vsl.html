@@ -448,8 +448,6 @@ class Component extends DCLogic {
     v.conversaPedida = s.done && s.conversa;
     v.pedirConversa = function () {
       try { (window.dataLayer = window.dataLayer || []).push({ event: 'pedido_conversa_vsl_geo', faixa_faturamento: s.faixa }); } catch (err) {}
-      // O pedido vai ao CRM como complemento do lead (anotação no negócio): a página promete o retorno.
-      try { if (window.nucleoLead) window.nucleoLead({ origem: 'pedido_conversa_vsl_geo', faixa_faturamento: s.faixa }); } catch (err) {}
       self.setState({ conversa: true });
     };
     v.tocar = function () { self.setState({ tocando: true }); };

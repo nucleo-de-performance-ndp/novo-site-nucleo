@@ -18,11 +18,7 @@
  *   porque o GA proíbe PII. Parâmetro novo precisa entrar na lista e virar dimensão
  *   personalizada no GA4.
  * - Registra cliques em links de WhatsApp, e-mail e telefone em qualquer página.
- * - Guarda na sessão as UTMs e os IDs de clique da chegada, a página de entrada e de onde a visita
- *   veio, que o js/leads.js manda junto com o lead.
- * - Todo evento de lead ganha um lead_id, o mesmo no GA4, no Google Ads (transaction_id), na Meta
- *   (eventID) e no lead que o js/leads.js entrega ao n8n. O envio que falha vira o evento
- *   envio_lead_falhou.
+ * - Guarda na sessão as UTMs e os IDs de clique da chegada, que o js/leads.js manda junto com o lead.
  * - Visualização de página (inclusive a navegação do blog por pushState), rolagem, cliques
  *   de saída, busca no blog (?q=) e formulários vêm da métrica otimizada do próprio GA4.
  * - Os testes locais também chegam ao GA, com o nome do host "localhost": filtre por ele nos relatórios.
@@ -53,32 +49,20 @@
   var LEADS = { lead_contato_site: 1, lead_direto_geo: 1, lead_vsl_geo: 1, lead_auditoria_geo: 1 };
   // As tags de mídia só disparam nos domínios de produção, para teste não entrar no sinal das
   // campanhas. Em outro host, o que seria enviado aparece no console. ?midia_teste força o envio.
-  // Lead de teste (?lead_teste, ver js/leads.js) não vira negócio no CRM, então também não conta na mídia.
-  var MIDIA = (/(^|\.)somosnucleo\.ai$|^nucleo-lps-geo\.vercel\.app$/.test(location.hostname) &&
-    !/[?&]lead_teste\b/.test(location.search)) || /[?&]midia_teste\b/.test(location.search);
+  var MIDIA = /(^|\.)somosnucleo\.ai$|^nucleo-lps-geo\.vercel\.app$/.test(location.hostname) ||
+    /[?&]midia_teste\b/.test(location.search);
 
   // Campanha da chegada (UTMs e IDs de clique), guardada na sessão para o js/leads.js mandar junto
   // com o lead ao CRM, mesmo que a pessoa navegue antes de preencher. Uma chegada nova com
-  // parâmetros substitui o conjunto inteiro. Junto ficam a página de entrada e de onde a visita
-  // veio (sem a query), que dão o canal ao lead que chega sem UTM: busca orgânica, IA, indicação.
+  // parâmetros substitui o conjunto inteiro.
   try {
     var q = new URLSearchParams(location.search);
-    var CAMPANHA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'];
-    var chegadaNova = CAMPANHA.some(function (k) { return q.get(k); });
-    if (chegadaNova) {
+    var CAMPANHA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid'];
+    if (CAMPANHA.some(function (k) { return q.get(k); })) {
       CAMPANHA.forEach(function (k) {
         var v = q.get(k);
         if (v) sessionStorage.setItem('nucleo_' + k, v.slice(0, 300)); else sessionStorage.removeItem('nucleo_' + k);
       });
-    }
-    if (chegadaNova || !sessionStorage.getItem('nucleo_entrada')) {
-      sessionStorage.setItem('nucleo_entrada', location.pathname.slice(0, 200));
-      var veioDe = '';
-      try {
-        var ref = new URL(document.referrer);
-        if (ref.hostname !== location.hostname) veioDe = (ref.origin + ref.pathname).slice(0, 300);
-      } catch (e2) {}
-      if (veioDe) sessionStorage.setItem('nucleo_referrer', veioDe); else sessionStorage.removeItem('nucleo_referrer');
     }
   } catch (e) {}
 
@@ -123,21 +107,13 @@
     (document.head || document.documentElement).appendChild(solabs);
   }
 
-  // `id` é o lead_id: vai como transaction_id ao Google Ads e como eventID à Meta. Evita contar o
-  // mesmo lead duas vezes e é a chave para o n8n devolver conversões do CRM sem duplicar.
-  function conversao(adsSendTo, metaEvento, metaParams, id) {
+  function conversao(adsSendTo, metaEvento, metaParams) {
     if (!MIDIA) {
-      if (window.console) console.info('[medição] não enviado (host de teste):', adsSendTo, metaEvento, metaParams || {}, id || '');
+      if (window.console) console.info('[medição] não enviado (host de teste):', adsSendTo, metaEvento, metaParams || {});
       return;
     }
-    gtag('event', 'conversion', id ? { send_to: adsSendTo, transaction_id: id } : { send_to: adsSendTo });
-    if (id) window.fbq('track', metaEvento, metaParams || {}, { eventID: id });
-    else window.fbq('track', metaEvento, metaParams || {});
-  }
-
-  function novoId() {
-    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
-    return 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    gtag('event', 'conversion', { send_to: adsSendTo });
+    window.fbq('track', metaEvento, metaParams || {});
   }
 
   function valor(v) {
@@ -161,14 +137,8 @@
     if (p.tem_pergunta === undefined && typeof msg.pergunta_ia === 'string') {
       p.tem_pergunta = valor(!!msg.pergunta_ia.trim());
     }
-    // O id do lead mora no próprio evento do dataLayer: o js/leads.js lê daqui (ou cria, se chegar
-    // antes) e manda o mesmo id ao n8n. No GA4 ele vai como parâmetro do evento, sem virar dimensão.
-    if (LEADS[msg.event]) {
-      if (!msg.lead_id) msg.lead_id = novoId();
-      p.lead_id = String(msg.lead_id).slice(0, 100);
-    }
     gtag('event', msg.event, p);
-    if (LEADS[msg.event]) conversao(ADS_LEAD, 'Lead', { content_name: msg.event }, p.lead_id);
+    if (LEADS[msg.event]) conversao(ADS_LEAD, 'Lead', { content_name: msg.event });
   }
 
   var dl = window.dataLayer = window.dataLayer || [];
