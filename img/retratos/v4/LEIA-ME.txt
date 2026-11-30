@@ -1,0 +1,14 @@
+Proposta de retratos da primeira dobra na direção tecnológica (fundo azul-marinho, luz lateral), recortados no Magnific.
+Origem: ~/Projects/nucleo-identidade-visual/11-retratos-home/tech
+r01 = P01
+r02 = P02
+r03 = P03
+r04 = P04
+r05 = T01
+r06 = T02
+r07 = T03
+r08 = T04
+r09 = T05
+r10 = T06
+r11 = T07
+r12 = T08
