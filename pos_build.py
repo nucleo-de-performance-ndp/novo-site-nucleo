@@ -26,6 +26,7 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   15. em Conteúdos, os cartões ilustrativos viram artigos reais do blog; o link "Área do cliente" sai;
   16. faixa de logos logo abaixo da abertura e, em seguida, os cases da planilha de ajustes (CASOS);
   17. textos da planilha de ajustes (TEXTOS_PLANILHA), etiquetas de canais de Mídia paga e aviso de ensaios.
+  22. na home, a Lua 3D (js/lua.js) vai para trás da palavra "Luna", na seção "Pergunte à Luna".
 O blog: blog_indices.py refaz sitemap, feed e llms.txt a partir de blog/posts.json; depois de mudar
 blog/_app.html ou posts.json, as páginas do blog precisam ser pré-renderizadas de novo.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
@@ -115,6 +116,8 @@ def pagina(caminho):
         bloco += REACT
     if home:
         bloco += RETRATO
+        # a lua da "Pergunte à Luna" vira uma Lua 3D que gira (js/lua.js; texturas em img/lua)
+        bloco += '<script defer src="/js/lua.js"></script>\n'
     rel = os.path.relpath(caminho, D)
     if not rel.startswith("landing-pages/") and rel not in ("404.html", "privacidade.html"):
         bloco += '<script defer src="/js/mobile.js"></script>\n'
@@ -174,11 +177,36 @@ def pagina(caminho):
     # 20. Arkhen: a pergunta sobre acesso aos dados diz que o tratamento respeita a LGPD
     if rel == "arkhen.html":
         s = re.sub(r"usadas apenas na sua operação\.(?! O tratamento)", "usadas apenas na sua operação. O tratamento dos dados respeita a LGPD.", s)
+    # 22. home, "Pergunte à Luna": a Lua sai do canto do cartão e vai para trás da palavra "Luna"
+    if rel == "index.html":
+        s = luna_home(s)
     # 13. SEO: title, description, canonical, Open Graph com imagem (img/og, feita pelo og_imagens.py) e JSON-LD
     s = seo(rel, s)
     if s != o:
         open(caminho, "w", encoding="utf-8").write(s)
     return s != o
+
+
+# 22. Home, "Pergunte à Luna". No canvas, a lua era uma imagem pequena no alto do cartão de perguntas,
+# longe do nome, e a coluna da esquerda descia alinhada pela base, com um vazio rosa em cima. Aqui a
+# lua (agora a Lua 3D do js/lua.js) vai para trás da palavra "Luna", que passa na frente dela; as
+# classes nd-luna-* dão ao css/nucleo.css o resto do desenho (cartão como conversa, emendas do título).
+LUNA_LUA = re.compile(r'<div style="align-self: flex-end; width: 46%; aspect-ratio: 1 / 1; border-radius: 50%; '
+                      r'overflow: hidden; background: #001B2E;">(<img [^>]*' + LUA + r'[^>]*>)</div>\n?')
+LUNA_H2 = re.compile(r'<h2 class="nd-reveal" style="([^"]*)">Luna</h2>')
+
+
+def luna_home(s):
+    if 'class="nd-luna-titulo"' in s:
+        return s
+    m = LUNA_LUA.search(s)
+    assert m, "home: a lua da seção Luna mudou no canvas; refaça o passo 22 (luna_home)"
+    s = s[:m.start()] + s[m.end():]
+    lua = '<div class="nd-luna-lua" aria-hidden="true" style="border-radius: 50%; overflow: hidden; background: #001B2E;">' + m.group(1) + '</div>'
+    s, n = LUNA_H2.subn(lambda h: '<div class="nd-luna-titulo">' + lua + '<h2 class="nd-reveal" style="' + h.group(1) + '">Luna</h2></div>', s, count=1)
+    assert n == 1, "home: o título Luna mudou no canvas; refaça o passo 22 (luna_home)"
+    s = s.replace('<section style="position: relative; background: #FF8DC6; color: #001B2E;', '<section class="nd-luna" style="position: relative; background: #FF8DC6; color: #001B2E;', 1)
+    return s
 
 
 # (arquivo, nome, proporção largura/altura) — as logos ficam em azul-marinho, sem Correios

@@ -239,11 +239,55 @@ footer>p:first-child>span[style*="Instrument Serif"],.nd-manifesto>p:last-child>
 @keyframes nd-pisca{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 @keyframes nd-luna-entra{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 @media (max-width:900px){
-  /* presa no celular, a coluna perde a lua (ela empurraria o cartão para fora da tela) */
-  .nd-luna-col.nd-luna-trava>div:first-child{display:none !important}
   .nd-luna-card{padding:18px !important}
 }
 .nd-luna-percurso{flex:0 0 100%;height:0;margin:0;pointer-events:none}
+/* ---------- Home, "Pergunte à Luna" (passo 22 do pos_build.py) ----------
+   A Lua fica atrás da palavra "Luna": a letra "a" passa na frente do lado iluminado. O tamanho e a
+   posição vêm em em, a partir do corpo do título, então a composição é a mesma do celular ao desktop. */
+.nd-luna>div{align-items:flex-start !important}
+.nd-luna>div>div:last-child{align-self:flex-end}
+.nd-luna-titulo{position:relative;display:inline-block;margin-top:10px;font-size:clamp(150px,22vw,360px);isolation:isolate}
+/* "Luna" tem as letras coladas: com -0.07em as hastes do u e do n só se encostavam e o
+   antisserrilhado deixava um fio rosa entre elas; com -0.082em elas se sobrepõem */
+.nd-luna-titulo>h2{position:relative;z-index:1;margin-top:0 !important;font-size:1em !important;letter-spacing:-.082em !important}
+.nd-luna-titulo>.nd-luna-lua{position:absolute;z-index:0;width:1.04em;aspect-ratio:1;right:-.56em;top:-.21em}
+.nd-luna-lua>img{width:100%;height:100%;object-fit:cover;transform:scale(1.4)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .nd-luna-lua{animation:nd-lua-nasce linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  }
+}
+@keyframes nd-lua-nasce{from{opacity:0;transform:translate(-.18em,.34em) scale(.82)}to{opacity:1;transform:none}}
+/* A Lua 3D (js/lua.js): o canvas cobre a imagem, que some só depois do primeiro quadro desenhado;
+   o fundo azul do círculo sai para a borda da esfera ficar limpa. Dá para girá-la arrastando. */
+.nd-lua3d{position:relative;background:transparent !important}
+.nd-lua3d>img{opacity:0}
+.nd-lua3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;border-radius:50%}
+.nd-lua3d-cv:active{cursor:grabbing}
+/* a Lua passa por cima do vão entre a palavra e o fim da coluna: o título não pode recortá-la */
+.nd-luna>div>div:first-child{overflow:visible}
+
+/* O cartão vira uma conversa: "Pergunte à Luna" com o ponto de presença, perguntas com resposta ao
+   toque e a resposta num balão da Luna, com altura mínima para o cartão não pular de uma para outra. */
+.nd-luna div[style*="border-radius: 28px"]{padding:clamp(20px,2vw,28px) !important;box-shadow:0 40px 80px -30px rgba(0,27,46,.55)}
+.nd-luna div[style*="border-radius: 28px"]>p:first-child{display:flex;align-items:center;gap:9px;color:#EEF3F7 !important;font-size:14.5px !important}
+.nd-luna div[style*="border-radius: 28px"]>p:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF8DC6;box-shadow:0 0 0 0 rgba(255,141,198,.6);animation:nd-luna-viva 2.4s ease-out infinite}
+.nd-luna div[style*="border-radius: 28px"]>p:first-child::after{content:"online";margin-left:auto;font-size:12.5px;color:#9DB4C8}
+@keyframes nd-luna-viva{0%{box-shadow:0 0 0 0 rgba(255,141,198,.55)}70%,100%{box-shadow:0 0 0 9px rgba(255,141,198,0)}}
+.nd-luna div[style*="border-radius: 28px"] button{transition:background-color .3s ease,color .3s ease,border-color .3s ease,translate .3s cubic-bezier(.2,.8,.2,1)}
+.nd-luna div[style*="border-radius: 28px"] button[style*="transparent"]:hover{border-color:#FF8DC6 !important;translate:4px 0}
+.nd-luna div[style*="border-radius: 28px"] button:focus-visible{outline:2px solid #FF8DC6;outline-offset:3px}
+.nd-luna p[aria-live]{background:rgba(238,243,247,.07);border:1px solid rgba(238,243,247,.1);border-radius:22px 22px 22px 6px;padding:16px 18px 18px;min-height:9.6em;box-sizing:border-box}
+.nd-luna p[aria-live]>span:first-child{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+@media (max-width:900px){
+  .nd-luna-titulo{font-size:clamp(132px,38vw,200px)}
+  .nd-luna-titulo>.nd-luna-lua{right:-.5em}
+  .nd-luna p[aria-live]{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .nd-luna div[style*="border-radius: 28px"]>p:first-child::before{animation:none}
+}
 
 /* ---------- Home: "O dia começa à meia-noite" — o cartão da hora fica maior que os outros ----------
    O componente marca o cartão da vez subindo-o 10px (translateY(-10px)); aqui ele também cresce 8%.

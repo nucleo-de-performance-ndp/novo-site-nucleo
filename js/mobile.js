@@ -286,7 +286,6 @@
       col.classList.remove('nd-luna-trava'); linha.classList.remove('nd-luna-trava');
       col.style.top = linha.style.top = '';
       percursoPx = 0;
-      if (celular()) col.classList.add('nd-luna-trava');   // no celular a lua sai antes de medir
       var cabeTudo = !celular() && linha.getBoundingClientRect().height <= window.innerHeight - 24;
       alvo = cabeTudo ? linha : col;
       var esp = cabeTudo ? espSec : espCol;
