@@ -44,6 +44,12 @@ h="$(cabecalhos -H 'Accept-Encoding: gzip' "$NOVO/")"
 grep -q '^x-robots-tag' <<<"$h" && bad "X-Robots-Tag na produção" || ok "sem X-Robots-Tag"
 grep -q '^content-encoding: gzip' <<<"$h" && ok "gzip" || bad "sem gzip"
 grep -q '^cache-control: no-cache' <<<"$h" && ok "HTML revalidado sempre" || bad "cache do HTML"
+# Assinatura de e-mail: 200 direto, tipo certo e o arquivo idêntico ao do git (nada de conversão).
+for a in assinatura-cartao.gif:image/gif assinatura-traco.png:image/png; do
+  f="${a%%:*}"; t="${a#*:}"
+  igual "/assinatura/$f" "$("${C[@]}" -o /dev/null -w '%{http_code} %{content_type}' "$NOVO/assinatura/$f")" "200 $t"
+  [ "$("${C[@]}" "$NOVO/assinatura/$f" | shasum -a 256 | cut -d' ' -f1)" = "$(shasum -a 256 < "$ROOT/assinatura/$f" | cut -d' ' -f1)" ] && ok "/assinatura/$f idêntico ao do git" || bad "/assinatura/$f diferente do git"
+done
 h="$(cabecalhos "$NOVO/fonts/outfit-latin.woff2")"; grep -q '^cache-control: public, max-age=31536000, immutable' <<<"$h" && ok "fontes em cache longo" || bad "cache das fontes"
 if [ "$ESQ" = https ]; then
   h="$(cabecalhos "$NOVO/")"
