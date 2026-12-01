@@ -50,21 +50,23 @@ FONTES = "".join(
     f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n'
     for f in ("bricolage-grotesque-latin", "outfit-latin", "instrument-serif-italic-latin")
 )
-# Home: o retrato do hero é sorteado entre os RETRATOS de img/retratos/v3 (família RH do banco de
+# Home: o retrato do hero era sorteado entre os retratos de img/retratos (família RH do banco de
 # imagens v1.4: luz suave, sem sombra no rosto, olhar para o título e o botão). Sorteado aqui, o
 # navegador já o baixa com prioridade, sem esperar o React montar a página; no celular vai a
 # versão menor (-m). O canvas ainda traz 12 retratos em v2, com escala por retrato: o passo 4 troca.
-RETRATOS = 12  # proposta: retratos da direção tecnológica em img/retratos/v4 (ramo proposta-retratos-tech)
+# Desde 01/12/2026 a home não sorteia mais: fica só o r01 (a loira de cabelo ao vento, sorrindo).
+# Os outros 11 continuam em img/retratos/v4 e no banco de imagens, fora do ar.
+RETRATO_FIXO = 1
 RETRATO = (
-    "<script>(function(){var n=1+Math.floor(Math.random()*" + str(RETRATOS) + "),"
+    "<script>(function(){var n=" + str(RETRATO_FIXO) + ","
     "m=Math.min(screen.width,window.innerWidth)<=900,l=document.createElement('link');"
     "window.__ndRet=n;window.__ndRetM=m;l.rel='preload';l.as='image';l.fetchPriority='high';"
     "l.href='/img/retratos/v4/r'+(n<10?'0':'')+n+(m?'-m':'')+'.webp';"
     "document.head.appendChild(l)})()</script>\n"
 )
 RET_A = "this._ret = 1 + Math.floor(Math.random() * 12);"
-RET_B = "this._ret = window.__ndRet || (1 + Math.floor(Math.random() * " + str(RETRATOS) + "));"
-RET_VELHO = re.compile(r"this\._ret = window\.__ndRet \|\| \(1 \+ Math\.floor\(Math\.random\(\) \* \d+\)\);")
+RET_B = "this._ret = window.__ndRet || " + str(RETRATO_FIXO) + ";"
+RET_VELHO = re.compile(r"this\._ret = window\.__ndRet \|\| (?:\(1 \+ Math\.floor\(Math\.random\(\) \* \d+\)\)|\d+);")
 ESCALA_A = "background-size: auto \" + ({ 5: 89, 9: 89, 2: 90, 4: 90, 12: 90 }[this._ret] || 94) + \"%;"
 ESCALA_B = "background-size: auto 86%;"
 URL_A = """this._ret + ".webp');"""

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/css/nucleo.css">
 <link rel="preload" as="script" href="/_dc/react.js" crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z">
 <link rel="preload" as="script" href="/_dc/react-dom.js" crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1">
-<script>(function(){var n=1+Math.floor(Math.random()*12),m=Math.min(screen.width,window.innerWidth)<=900,l=document.createElement('link');window.__ndRet=n;window.__ndRetM=m;l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/img/retratos/v4/r'+(n<10?'0':'')+n+(m?'-m':'')+'.webp';document.head.appendChild(l)})()</script>
+<script>(function(){var n=1,m=Math.min(screen.width,window.innerWidth)<=900,l=document.createElement('link');window.__ndRet=n;window.__ndRetM=m;l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/img/retratos/v4/r'+(n<10?'0':'')+n+(m?'-m':'')+'.webp';document.head.appendChild(l)})()</script>
 <script defer src="/js/lua.js"></script>
 <script defer src="/js/mobile.js"></script>
 <!--/nucleo:head-->
@@ -514,7 +514,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { tick: 0, q: 0, step: 3, clock: '24h', cur: 99, squadOn: true, isStatic: true };
     // retrato do primeiro frame: um dos 12, sorteado a cada carregamento
-    this._ret = window.__ndRet || (1 + Math.floor(Math.random() * 12));
+    this._ret = window.__ndRet || 1;
     this.onScroll = this.onScroll.bind(this);
   }
   eventos() {
