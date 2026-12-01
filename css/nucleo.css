@@ -74,14 +74,18 @@
 @media (max-width:900px){
   /* Arkhen: a tela trava, a linha se desenha com a rolagem e aparece um passo de cada vez. */
   .nd-cenas #nd-arkhen{height:300svh !important}
-  .nd-cenas #nd-arkhen>div{height:100svh !important;flex-direction:column;flex-wrap:nowrap !important;justify-content:flex-start;align-items:stretch !important;gap:10px !important;padding-top:var(--nd-r) !important;padding-bottom:24px !important}
+  .nd-cenas #nd-arkhen>div{height:100svh !important;flex-direction:column;flex-wrap:nowrap !important;justify-content:center;align-items:stretch !important;gap:10px !important;padding-top:var(--nd-r) !important;padding-bottom:24px !important}
   .nd-cenas #nd-arkhen>div>div:first-of-type{flex:0 0 auto !important}
+  /* celular: o N vem antes dos passos 01-04, logo abaixo do título */
+  .nd-cenas #nd-arkhen>div>div:first-of-type{display:contents !important}
+  .nd-cenas #nd-arkhen>div>div:first-of-type>ol{order:2 !important}
+  .nd-cenas #nd-arkhen div[style*="aspect-ratio: 84 / 98"]{order:1 !important}
   .nd-cenas #nd-arkhen>div>div:first-of-type>p:nth-of-type(3){display:none}
   .nd-cenas #nd-arkhen h2{font-size:min(19vw,11svh) !important}
   .nd-cenas #nd-arkhen ol{margin-top:14px !important;min-height:104px}
   .nd-cenas #nd-arkhen ol>li{display:none !important;opacity:1 !important;border-left-color:#FF8DC6 !important}
   .nd-cenas #nd-arkhen ol>li.nd-cur,.nd-cenas #nd-arkhen ol:not(:has(.nd-cur))>li:first-child{display:grid !important;animation:nd-entra .35s ease both}
-  .nd-cenas #nd-arkhen div[style*="aspect-ratio: 84 / 98"]{flex:0 0 auto !important;min-width:0 !important;width:min(66vw,36svh) !important;margin:0 auto !important}
+  .nd-cenas #nd-arkhen div[style*="aspect-ratio: 84 / 98"]{flex:0 0 auto !important;min-width:0 !important;width:min(82vw,46svh) !important;margin:0 auto !important}
   .nd-m #nd-arkhen span[style*="left: 85.12%"]{top:43% !important;left:84% !important}
   .nd-m:not(.nd-cenas) #nd-arkhen div[style*="aspect-ratio: 84 / 98"]{flex:0 1 300px !important;min-width:0 !important;width:min(74vw,300px);margin-top:8px !important}
 
