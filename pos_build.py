@@ -27,7 +27,7 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   16. faixa de logos logo abaixo da abertura e, em seguida, os cases da planilha de ajustes (CASOS);
   17. textos da planilha de ajustes (TEXTOS_PLANILHA), etiquetas de canais de Mídia paga e aviso de ensaios.
   22. na home, a Lua 3D (js/lua.js) vai para trás da palavra "Luna", na seção "Pergunte à Luna".
-  23. no rodapé, os ícones do Instagram e do LinkedIn ao lado do © (REDES), e sameAs no JSON-LD da organização.
+  23. no rodapé, os ícones do Instagram, LinkedIn, TikTok e X ao lado do © (REDES), e sameAs no JSON-LD da organização.
 O blog: blog_indices.py refaz sitemap, feed e llms.txt a partir de blog/posts.json; depois de mudar
 blog/_app.html ou posts.json, as páginas do blog precisam ser pré-renderizadas de novo.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
@@ -310,13 +310,17 @@ SEO_DADOS = {
 SITE = "https://somosnucleo.ai"
 
 # 23. redes sociais da Núcleo: ícones no rodapé (junto do ©) e sameAs no JSON-LD da organização.
-#     Só entram perfis conferidos (11/12/2026). O Instagram antigo (@onucleop) não existe mais.
+#     Só entram perfis conferidos (11/12/2026; TikTok e X confirmados pelo usuário). O Instagram antigo (@onucleop) não existe mais.
 REDES = [
     ("Instagram", "https://www.instagram.com/somosnucleo.ai/",
      '<rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle>'
      '<circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>'),
     ("LinkedIn", "https://www.linkedin.com/company/somos-nucleo/",
      '<path fill="currentColor" stroke="none" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path>'),
+    ("TikTok", "https://www.tiktok.com/@somosnucleo.ai",
+     '<path fill="currentColor" stroke="none" transform="translate(3 3) scale(.75)" d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path>'),
+    ("X", "https://x.com/somosnucleoai",
+     '<path fill="currentColor" stroke="none" transform="translate(3 3) scale(.75)" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"></path>'),
 ]
 REDES_NAV = ('<nav aria-label="Redes sociais" style="display: flex; gap: 10px;">' + "".join(
     f'<a href="{u}" target="_blank" rel="noopener" aria-label="Núcleo no {n}" title="{n}" style="display: inline-flex; '
@@ -329,7 +333,10 @@ COPYRIGHT = re.compile(r"<span[^>]*>© \d{4} Núcleo[^<]*</span>")
 
 def redes_rodape(s):
     """Põe os ícones das redes ao lado do © no rodapé (páginas com o menu do rodapé, fora as landings)."""
-    if 'aria-label="Rodapé"' not in s or 'aria-label="Redes sociais"' in s:
+    if 'aria-label="Rodapé"' not in s:
+        return s
+    s = re.sub(r'<nav aria-label="Redes sociais".*?</nav>', lambda m: REDES_NAV, s, count=1, flags=re.S)
+    if 'aria-label="Redes sociais"' in s:
         return s
     return COPYRIGHT.sub(lambda m: '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;">'
                          + REDES_NAV + m.group(0) + "</div>", s, count=1)
@@ -337,9 +344,9 @@ def redes_rodape(s):
 
 def redes_ld_blog(s):
     """sameAs na organização do JSON-LD do blog: no <script> estático e no ORG que o JS do blog usa."""
-    lista = json.dumps([u for _, u, _ in REDES])
-    s = s.replace('"addressCountry":"BR"}}', '"addressCountry":"BR"},"sameAs":' + lista + "}")
-    return s.replace('addressCountry:"BR"}};', 'addressCountry:"BR"},sameAs:' + lista + "};")
+    lista = json.dumps([u for _, u, _ in REDES], separators=(",", ":"))
+    s = re.sub(r'"addressCountry":"BR"\}(?:,"sameAs":\[[^\]]*\])?\}', lambda m: '"addressCountry":"BR"},"sameAs":' + lista + "}", s)
+    return re.sub(r'addressCountry:"BR"\}(?:,sameAs:\[[^\]]*\])?\};', lambda m: 'addressCountry:"BR"},sameAs:' + lista + "};", s)
 SEO = {rel: {"url": SITE + v[0], "titulo": v[1], "desc": v[2], "og": v[3], "rotulo": v[4], "tipo": v[5],
              "img": "home" if rel == "index.html" else os.path.splitext(rel)[0].replace("landing-pages/", "").replace("/", "-")}
        for rel, v in SEO_DADOS.items()}
