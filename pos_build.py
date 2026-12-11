@@ -489,18 +489,19 @@ def secao_casos(conteudo, extra=""):
 
 
 DHL = "DHL Express"
+CASE_DHL = ' <a class="nd-caso-link" href="/cases/dhl-geo">Ver o case completo →</a>'
 CASOS = {
     "servicos/midia-paga.html": secao_casos(caso_numeros("bblend", "B.blend", [("2,09×", "Aumento do ROAS em 4 meses de trabalho", "")])),
     "servicos/seo.html": secao_casos(caso_numeros("dhl", DHL, [
         ("29,2×", "termos no top 3 do Google", "20 → 584"), ("10×", "visitas por dia", "34,9 → 350,7"),
         ("7,5×", "impressões por dia", "4.262 → 31.976"), ("11×", "sites com link", "4 → 44")],
-        apoio="57 de 59 artigos novos no Google em 11 dias. 81% das visitas já vêm do conteúdo novo.",
+        apoio="57 de 59 artigos novos no Google em 11 dias. 81% das visitas já vêm do conteúdo novo." + CASE_DHL,
         fonte="Google Search Console, julho a novembro de 2026 · Ahrefs, 24/09 a 27/11/2026")),
     "servicos/geo.html": secao_casos(caso_numeros("dhl", DHL, [
         ("14,7×", "citações em respostas de IA", "91 → 1.335"), ("4,4×", "páginas citadas pela IA", "29 → 129"),
         ("1.727", "citações em IA, mais que as duas maiores concorrentes globais (693 e 205)", ""),
         ("+175%", "de citações em 24 dias, contra +35% da principal concorrente", "")],
-        titulo="O maior case de GEO do Brasil", fonte="Ahrefs, 24/09 a 27/11/2026")),
+        titulo="O maior case de GEO do Brasil", apoio=CASE_DHL.strip(), fonte="Ahrefs, 24/09 a 27/11/2026")),
     "servicos/sites-ecommerce.html": secao_casos(caso_numeros("dream-store", "Dream Store", [("+107%", "na taxa de conversão do e-commerce", "")])),
     "servicos/crm-automacao.html": secao_casos(caso_numeros("taipe", "Taípe", [("CRM integrado de ponta a ponta",
         "Integração do CRM de um empreendimento imobiliário de altíssimo padrão, com terrenos acima de R$ 10 milhões, "

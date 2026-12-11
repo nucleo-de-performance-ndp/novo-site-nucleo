@@ -449,3 +449,7 @@ img.nd-caso-logo{display:block;height:var(--h);width:auto;opacity:.9}
 .nd-res-logo{padding:72px 0 40px}.nd-res-logo img{height:96px}.nd-res-azul .nd-res-logo img{height:84px}
 .nd-res-valor{font-size:76px}.nd-res-valor.nd-res-frase{font-size:46px}.nd-res-valor.nd-res-longa{font-size:38px}.nd-res-cta{min-height:48px}}
 @media (prefers-reduced-motion:reduce){.nd-res-arco,.nd-res-arco:hover{transition:none;transform:none}}
+
+/* link do card de case para a página completa */
+.nd-caso-link{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.nd-caso-link:hover{opacity:.75}
