@@ -453,3 +453,10 @@ img.nd-caso-logo{display:block;height:var(--h);width:auto;opacity:.9}
 /* link do card de case para a página completa */
 .nd-caso-link{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .nd-caso-link:hover{opacity:.75}
+
+/* Rodapé: redes sociais (Instagram e LinkedIn) ao lado do ©, postas pelo pos_build.py (passo 23).
+   A linha do menu fica centrada na altura dos ícones, e os ícones (40px) ficam fora do ajuste de
+   área de toque dos links de texto do rodapé no celular. */
+footer div:has(>nav[aria-label="Rodapé"]){align-items:center}
+footer nav[aria-label="Redes sociais"] a{padding:0 !important;margin:0 !important;transition:background .2s,border-color .2s}
+footer nav[aria-label="Redes sociais"] a:hover{background:#FF8DC6;border-color:#FF8DC6 !important;color:#001B2E !important;opacity:1}

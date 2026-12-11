@@ -27,6 +27,7 @@ Roda depois do build.py (que o chama no fim) e depois de regenerar o blog ou as 
   16. faixa de logos logo abaixo da abertura e, em seguida, os cases da planilha de ajustes (CASOS);
   17. textos da planilha de ajustes (TEXTOS_PLANILHA), etiquetas de canais de Mídia paga e aviso de ensaios.
   22. na home, a Lua 3D (js/lua.js) vai para trás da palavra "Luna", na seção "Pergunte à Luna".
+  23. no rodapé, os ícones do Instagram e do LinkedIn ao lado do © (REDES), e sameAs no JSON-LD da organização.
 O blog: blog_indices.py refaz sitemap, feed e llms.txt a partir de blog/posts.json; depois de mudar
 blog/_app.html ou posts.json, as páginas do blog precisam ser pré-renderizadas de novo.
 Os ajustes de layout para celular ficam em /css/nucleo.css.
@@ -182,6 +183,10 @@ def pagina(caminho):
     # 22. home, "Pergunte à Luna": a Lua sai do canto do cartão e vai para trás da palavra "Luna"
     if rel == "index.html":
         s = luna_home(s)
+    # 23. redes sociais: ícones no rodapé e sameAs no JSON-LD do blog (o das páginas do canvas vem do ORG)
+    s = redes_rodape(s)
+    if rel.startswith("blog/"):
+        s = redes_ld_blog(s)
     # 13. SEO: title, description, canonical, Open Graph com imagem (img/og, feita pelo og_imagens.py) e JSON-LD
     s = seo(rel, s)
     if s != o:
@@ -303,6 +308,38 @@ SEO_DADOS = {
 }
 
 SITE = "https://somosnucleo.ai"
+
+# 23. redes sociais da Núcleo: ícones no rodapé (junto do ©) e sameAs no JSON-LD da organização.
+#     Só entram perfis conferidos (11/12/2026). O Instagram antigo (@onucleop) não existe mais.
+REDES = [
+    ("Instagram", "https://www.instagram.com/somosnucleo.ai/",
+     '<rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle>'
+     '<circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>'),
+    ("LinkedIn", "https://www.linkedin.com/company/somos-nucleo/",
+     '<path fill="currentColor" stroke="none" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path>'),
+]
+REDES_NAV = ('<nav aria-label="Redes sociais" style="display: flex; gap: 10px;">' + "".join(
+    f'<a href="{u}" target="_blank" rel="noopener" aria-label="Núcleo no {n}" title="{n}" style="display: inline-flex; '
+    'align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; '
+    'border: 1px solid rgba(238,243,247,0.22); color: #EEF3F7; text-decoration: none;">'
+    f'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">{d}</svg></a>'
+    for n, u, d in REDES) + "</nav>")
+COPYRIGHT = re.compile(r"<span[^>]*>© \d{4} Núcleo[^<]*</span>")
+
+
+def redes_rodape(s):
+    """Põe os ícones das redes ao lado do © no rodapé (páginas com o menu do rodapé, fora as landings)."""
+    if 'aria-label="Rodapé"' not in s or 'aria-label="Redes sociais"' in s:
+        return s
+    return COPYRIGHT.sub(lambda m: '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;">'
+                         + REDES_NAV + m.group(0) + "</div>", s, count=1)
+
+
+def redes_ld_blog(s):
+    """sameAs na organização do JSON-LD do blog: no <script> estático e no ORG que o JS do blog usa."""
+    lista = json.dumps([u for _, u, _ in REDES])
+    s = s.replace('"addressCountry":"BR"}}', '"addressCountry":"BR"},"sameAs":' + lista + "}")
+    return s.replace('addressCountry:"BR"}};', 'addressCountry:"BR"},sameAs:' + lista + "};")
 SEO = {rel: {"url": SITE + v[0], "titulo": v[1], "desc": v[2], "og": v[3], "rotulo": v[4], "tipo": v[5],
              "img": "home" if rel == "index.html" else os.path.splitext(rel)[0].replace("landing-pages/", "").replace("/", "-")}
        for rel, v in SEO_DADOS.items()}
@@ -312,7 +349,8 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Núcleo", "alter
        "url": SITE + "/", "logo": SITE + "/logo.png", "description": "AI Marketing Agency com sede em São Paulo.",
        "address": {"@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR"},
        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": "+55-32-9923-7426",
-                        "url": SITE + "/contato", "availableLanguage": "pt-BR"}}
+                        "url": SITE + "/contato", "availableLanguage": "pt-BR"},
+       "sameAs": [u for _, u, _ in REDES]}
 
 
 def esc_attr(t):
