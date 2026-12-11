@@ -498,10 +498,11 @@ CASOS = {
         apoio="57 de 59 artigos novos no Google em 11 dias. 81% das visitas já vêm do conteúdo novo." + CASE_DHL,
         fonte="Google Search Console, julho a novembro de 2026 · Ahrefs, 24/09 a 27/11/2026")),
     "servicos/geo.html": secao_casos(caso_numeros("dhl", DHL, [
-        ("14,7×", "citações em respostas de IA", "91 → 1.335"), ("4,4×", "páginas citadas pela IA", "29 → 129"),
-        ("1.727", "citações em IA, mais que as duas maiores concorrentes globais (693 e 205)", ""),
-        ("+175%", "de citações em 24 dias, contra +35% da principal concorrente", "")],
-        titulo="O maior case de GEO do Brasil", apoio=CASE_DHL.strip(), fonte="Ahrefs, 24/09 a 27/11/2026")),
+        ("20×", "mais citações em respostas de IA em menos de 3 meses", "91 → 1.794"),
+        ("1,9×", "as citações da principal concorrente global", "1.335 contra 693"),
+        ("5×", "o ritmo de crescimento da principal concorrente", "+175% contra +35%"),
+        ("50%", "das respostas de IA do Google que citam a DHL usam o conteúdo trabalhado pela Núcleo", "326 de 651")],
+        titulo="O maior case de GEO do Brasil", apoio=CASE_DHL.strip())),
     "servicos/sites-ecommerce.html": secao_casos(caso_numeros("dream-store", "Dream Store", [("+107%", "na taxa de conversão do e-commerce", "")])),
     "servicos/crm-automacao.html": secao_casos(caso_numeros("taipe", "Taípe", [("CRM integrado de ponta a ponta",
         "Integração do CRM de um empreendimento imobiliário de altíssimo padrão, com terrenos acima de R$ 10 milhões, "
