@@ -460,3 +460,74 @@ img.nd-caso-logo{display:block;height:var(--h);width:auto;opacity:.9}
 footer div:has(>nav[aria-label="Rodapé"]){align-items:center}
 footer nav[aria-label="Redes sociais"] a{padding:0 !important;margin:0 !important;transition:background .2s,border-color .2s}
 footer nav[aria-label="Redes sociais"] a:hover{background:#FF8DC6;border-color:#FF8DC6 !important;color:#001B2E !important;opacity:1}
+
+/* Home · parceiros e apoiadores */
+#parceiros {
+  margin:0 clamp(16px,3.5vw,48px);
+  padding-bottom:clamp(48px,5vw,84px);
+  break-inside:avoid;
+  scroll-margin-top:100px;
+}
+#parceiros h2 {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  margin:0;
+  font:500 16px/1.3 'Outfit',sans-serif;
+  color:#4a6275;
+}
+#parceiros h2::before, #parceiros h2::after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:#c9d6e0;
+}
+#parceiros h2 span::before {
+  content:"";
+  display:inline-block;
+  width:18px;
+  height:3px;
+  margin:0 12px 4px 0;
+  transform:rotate(-43deg);
+  background:#ff8dc6;
+}
+#parceiros ul {
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  max-width:1200px;
+  margin:clamp(32px,3.5vw,54px) auto 0;
+  padding:0;
+  list-style:none;
+}
+#parceiros li {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  font:400 22px/1 'Outfit',sans-serif;
+  letter-spacing:-.035em;
+  color:#454d54;
+}
+#parceiros li:last-child {font-size:26px}
+#parceiros img {display:block;height:auto;flex:none}
+#parceiros img[alt="ElevenLabs Grants"] {width:11.6em}
+#parceiros img[alt=""] {width:1.36em}
+#parceiros img[alt="Claude"] {width:5.1em}
+#parceiros img[alt="Google"] {width:3.85em}
+@media(max-width:930px) {
+  #parceiros li {font-size:18px}
+  #parceiros li:last-child {font-size:21px}
+}
+@media(max-width:740px) {
+  #parceiros h2 {gap:14px;font-size:15px}
+  #parceiros ul {flex-direction:column;gap:30px;margin-top:36px}
+  #parceiros li {font-size:19px}
+  #parceiros li:last-child {font-size:22px}
+}
+@media print {
+  #parceiros {margin:0;padding:24px 0}
+  #parceiros ul {flex-direction:row;gap:0}
+  #parceiros li {font-size:15px}
+  #parceiros li:last-child {font-size:18px}
+}

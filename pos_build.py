@@ -168,9 +168,9 @@ def pagina(caminho):
         s = textos_planilha(rel, s)
         s = topo_com_casos(rel, s)
     # 18. home: "Resultados que já assinamos" refeita (arcos com o logo do cliente) e levada para o fim,
-    #     logo antes de "Fale com a Núcleo"
+    #     antes de "Fale com a Núcleo". Os parceiros aparecem antes do Arkhen.
     if rel == "index.html":
-        s = resultados_home(s)
+        s = parceiros_home(resultados_home(s))
     # 19. faixas de faturamento das landings sem sobreposição (50 a 99 mil, 100 a 499 mil, 500 a 999 mil…)
     if rel.startswith("landing-pages/"):
         s = faixas_landings(s)
@@ -744,6 +744,25 @@ def faixas_landings(s):
     s = s.replace('FAIXAS=["Até R$ 50 mil","R$ 50 a 99 mil","R$ 100 a 500 mil","R$ 500 mil a 1 mi","R$ 1 a 5 mi","Acima de R$ 5 mi"]',
                   'FAIXAS=["Até R$ 49 mil","R$ 50 a 99 mil","R$ 100 a 499 mil","R$ 500 a 999 mil","R$ 1 a 4,9 mi","R$ 5 mi ou mais"]')
     return s
+
+
+PARCEIROS_HOME = """<section id="parceiros" aria-labelledby="nd-parceiros-titulo">
+<h2 id="nd-parceiros-titulo"><span>Parceiros e apoiadores</span></h2>
+<ul role="list">
+<li><img src="/img/parceiros/elevenlabs-grants.webp" width="255" height="23" alt="ElevenLabs Grants"></li>
+<li><img src="/img/parceiros/claude-simbolo.svg" width="30" height="30" alt=""><img src="/img/parceiros/claude.svg" width="112" height="28" alt="Claude"> for Startups</li>
+<li><img src="/img/parceiros/google.svg" width="100" height="40" alt="Google"> for Startups</li>
+</ul>
+</section>
+"""
+
+
+def parceiros_home(s):
+    marcador = '<!-- 03 ARKHEN' if '<!-- 03 ARKHEN' in s else '<section id="nd-arkhen"'
+    if marcador not in s:
+        return s
+    s = re.sub(r'<section id="parceiros".*?</section>\n*', '', s, flags=re.S)
+    return s.replace(marcador, PARCEIROS_HOME + "\n" + marcador, 1)
 
 
 def resultados_home(s):
